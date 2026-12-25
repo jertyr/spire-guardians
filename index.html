@@ -204,6 +204,9 @@ h1,h2,h3,.big,#bNext,#top,.tb .c,.ub .c,.uh button,.uh .nm b,.seg button,.mapb b
 .ctw small{color:var(--dim);font-size:10px}
 .best{font-family:var(--px);font-size:9px;line-height:1.6;color:#fff7b0 !important}
 .trow+.trow{margin-top:-2px}
+#noSave{color:#ffcf7a !important;background:#2a0a1c;box-shadow:inset 0 0 0 2px #ff5f7a;padding:8px 10px}
+#tCont small,#mCont small{display:block;font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:auto;font-size:13px;line-height:1.3;color:#e3d8ff;margin-top:4px}
+#mWarn{color:#ffcf7a !important;font-weight:600}
 #credit{margin-bottom:14px}#ver{line-height:1.6;margin-bottom:6px}
 .tb.lock .c{white-space:nowrap}
 @media (orientation:landscape) and (max-height:560px){.tb.lock .c{font-size:5px}}
@@ -279,10 +282,11 @@ h1,h2,h3,.big,#bNext,#top,.tb .c,.ub .c,.uh button,.uh .nm b,.seg button,.mapb b
   <canvas id="titleArt" width="32" height="32"></canvas>
   <h1>Spire<br>Guardians</h1>
   <div id="credit">Made by Jack T</div>
-  <div id="ver">Jerry's version 2, from Jack's version 20</div>
+  <div id="ver">Jerry's version 3, from Jack's version 20</div>
   <p>Shadow monsters are coming for the Crystal Spire. Build magic towers to stop them!</p>
+  <p id="noSave" style="display:none">This browser isn't letting the game save. Open it in a normal Chrome or Safari tab, not a private one.</p>
+  <button class="big" id="tCont" style="display:none"></button>
   <button class="big" id="tCamp"><i class="ic i-flag"></i>Campaign</button>
-  <button class="big alt" id="tCont" style="display:none"><i class="ic i-resume"></i>Continue</button>
   <button class="big alt" id="tPlay"><i class="ic i-play"></i>Free Play</button>
   <div class="trow"><button class="big alt" id="tHero"></button><button class="big alt" id="tStats"><i class="ic i-chart"></i>Stats</button></div>
   <div class="trow"><button class="big alt" id="tScores"><i class="ic i-trophy"></i>Scores</button><button class="big alt" id="tHelp"><i class="ic i-book"></i>Help</button><button class="big alt" id="tSnd"></button></div>
@@ -292,6 +296,8 @@ h1,h2,h3,.big,#bNext,#top,.tb .c,.ub .c,.uh button,.uh .nm b,.seg button,.mapb b
   <h2>Choose a Map</h2>
   <div class="seg" id="diffSeg"><button data-d="0"><i class="ic i-easy"></i>Easy</button><button data-d="1" class="on"><i class="ic i-normal"></i>Normal</button><button data-d="2"><i class="ic i-hard"></i>Hard</button></div>
   <button id="clBtn" aria-pressed="false"></button>
+  <button class="big" id="mCont" style="display:none"></button>
+  <p id="mWarn" style="display:none"></p>
   <div class="maps" id="mapList"></div>
   <button class="big alt" data-back><i class="ic i-back"></i>Back</button>
  </div></div>
@@ -336,6 +342,7 @@ h1,h2,h3,.big,#bNext,#top,.tb .c,.ub .c,.uh button,.uh .nm b,.seg button,.mapb b
    <li>Tips and news show for a moment just above the map, then fade away. Tap one to close it sooner.</li>
    <li>Don't let monsters reach the Crystal Spire. In Free Play you have 20 lives and one second chance.</li>
    <li>New towers unlock every 2 waves.</li>
+   <li>The game saves by itself all the time, even in the middle of a wave. Press <b>Continue</b> on the title screen to pick up where you left off.</li>
   </ul>
   <h3><i class="ic i-sshard"></i>New in Jerry's version</h3>
   <ul>
@@ -758,13 +765,22 @@ function newGame(mapI,diff,o){
  {const r=$('#pRestart');r.innerHTML=ic('restart')+(o?(o.rep?'Restart Replay':'Restart Chapter'):'Restart Map');r.style.display=o&&o.cd===3&&!o.rep?'none':''}
  resize();buildBar();refreshPanel();reservePanel(true);resize();
 }
-function snapshot(){return{v:1,classic:G.classic?1:0,shards:G.shards||0,shF:G.shF||0,camp:G.camp,cd:G.cd,hxp:G.hero?G.hero.xp:0,map:G.map,diff:G.diff,gold:G.gold,lives:G.lives,wave:G.wave,cleared:G.cleared,retry:G.retry,score:G.score,unl:G.unl,seen:G.seen,seed:G.seed,bossTrait:G.bossTrait,share:G.share,adapt:G.adapt,
- towers:G.towers.map(t=>({k:t.k,c:t.c,r:t.r,up:t.up,mode:t.mode,spent:t.spent,leg:t.leg||0}))}}
-function save(){metaSave();if(G&&!G.over&&!G.rep&&fieldClear()){ls.set(G.camp!=null?'sg.campSave':'sg.save2',snapshot());ls.set('sg.last',G.camp!=null?'camp':'free')}}
+function snapshot(){return{v:1,classic:G.classic?1:0,shards:G.shards||0,shF:G.shF||0,camp:G.camp,cd:G.cd,hxp:G.hero?G.hero.xp:0,map:G.map,diff:G.diff,gold:G.gold,lives:G.camp==null&&G.lives<=0?10:G.lives,wave:G.wave,cleared:G.cleared,retry:G.retry,score:G.score,unl:G.unl,seen:G.seen,seed:G.seed,bossTrait:G.bossTrait,share:G.share,adapt:G.adapt,
+ rp:G.rep?{rec:G.rec||0,pool0:G.pool0||0,recLost:G.recLost||0,h0:G.h0||0}:null,h:G.hero?{x:G.hero.x,y:G.hero.y,tx:G.hero.tx,ty:G.hero.ty,hp:G.hero.hp,down:G.hero.down}:null,mid:fieldClear()?null:midSnap(),
+ towers:G.towers.map(t=>({k:t.k,c:t.c,r:t.r,up:t.up,mode:t.mode,spent:t.spent,leg:t.leg||0,cd:t.cd,lcd:t.lcd||0,ch:t.ch,hex:t.hex||0,mins:t.mins}))}}
+// Jerry's version: the save also holds the wave in progress (monsters, what is still to come), so leaving in the middle of a
+// wave, or sending every wave early, loses nothing. At 0 hearts in Free Play the monsters are saved already pushed back
+const MIDSKIP=new Set(['def','w','blk','cov','cb','blinkTo','sickP']);
+function midSnap(){const back=G.lives<=0?5:0;
+ return{t:G.t,tm:G.tm||0,bigW:G.bigW,dmgBy:G.dmgBy,waves:G.waves.map(w=>({n:w.n,i:w.i,q:w.q,t:w.t,big:w.big})),
+  en:G.enemies.filter(e=>!e.dead).map(e=>{const o={};for(const k in e)if(!MIDSKIP.has(k)&&(typeof e[k]!=='object'||e[k]===null)&&e[k]!==undefined)o[k]=typeof e[k]==='number'?Math.round(e[k]*1e4)/1e4:e[k];o.wi=G.waves.indexOf(e.w);if(e.sickT>0&&e.sickP)o.sickP=e.sickP;o.d=Math.max(0,e.d-back);return o})}}
+function midLoad(m){G.t=m.t||0;G.tm=m.tm||0;G.bigW=m.bigW;G.dmgBy=m.dmgBy||{};G.waves=m.waves.map(w=>({...w,q:w.q.slice(),alive:0}));
+ for(const o of m.en){const w=G.waves[o.wi],def=EN[o.type];if(!w||!def)continue;const e={...o,def,w,blk:null,cov:null,cb:{},blinkTo:null};delete e.wi;w.alive++;EID=Math.max(EID,e.id||0);G.enemies.push(e);setPos(e)}}
+const saveKey=()=>G.rep?'sg.repSave':G.camp!=null?'sg.campSave':'sg.save2';
+let svT=0;
+function save(){metaSave();svT=0;if(G&&!G.over&&(G.wave>0||G.towers.length)){ls.set(saveKey(),snapshot());ls.set('sg.last',G.rep?'rep':G.camp!=null?'camp':'free')}}
 // hearts lost in the middle of a wave go into the save right away, so quitting and pressing Continue can't undo them
-function saveHearts(){if(!G||G.over||G.rep)return;const k=G.camp!=null?'sg.campSave':'sg.save2',s=ls.get(k,null);if(!s||(G.camp!=null&&s.camp!==G.camp))return;
- // Free Play at 0 hearts: the second chance is used up, even if you quit before pressing the button
- s.lives=G.lives>0?G.lives:10;s.retry=G.retry;ls.set(k,s)}
+const saveHearts=()=>save();
 // portrait: give the panel the height of its tallest view (the upgrade view), so the board
 // keeps the same size and place when a tower is tapped
 let resvKey='';
@@ -776,11 +792,14 @@ function reservePanel(force){const P=$('#panel');if(!G)return;
  const fake=mkTower('bolt',-9,-9);ui.sel=fake;refreshUp();show(true);const b=P.offsetHeight;
  ui.sel=sel;P.style.minHeight=Math.max(a,b)+'px';refreshPanel()}
 function loadGame(s){
- const pc=prefs.classic;prefs.classic=!!s.classic;META.games--;newGame(s.map,s.diff,s.camp!=null?{ch:s.camp,cd:s.cd,hearts:s.lives,score:s.score,seen:s.seen,xp:s.hxp||0}:null);prefs.classic=pc;G.shards=s.shards||0;G.shF=s.shF||0;if(s.camp==null&&G.hero&&s.hxp){G.hero=mkHero(s.hxp);G.xp0=s.hxp}Object.assign(G,{gold:s.gold,lives:s.lives,wave:s.wave,cleared:s.cleared,retry:s.retry,score:s.score,unl:s.unl,seen:s.seen||{}});if(s.seed)G.seed=s.seed;if(s.bossTrait)G.bossTrait=s.bossTrait;if(s.share)G.share=s.share;if(s.adapt)G.adapt=s.adapt;
- for(const o of s.towers){const t=mkTower(o.k,o.c,o.r);t.up=o.up||{};t.mode=o.mode||0;t.spent=o.spent||TW[o.k].cost;t.leg=o.leg||0;G.towers.push(t);if(t.k==='summon')anchor(t)}
+ const pc=prefs.classic;prefs.classic=!!s.classic;META.games--;newGame(s.map,s.diff,s.camp!=null?{ch:s.camp,cd:s.cd,hearts:s.lives,score:s.score,seen:s.seen,xp:s.hxp||0,rep:s.rp?1:0}:null);prefs.classic=pc;if(s.rp&&s.rp.rec)Object.assign(G,s.rp);G.shards=s.shards||0;G.shF=s.shF||0;if(s.camp==null&&G.hero&&s.hxp){G.hero=mkHero(s.hxp);G.xp0=s.hxp}Object.assign(G,{gold:s.gold,lives:s.lives,wave:s.wave,cleared:s.cleared,retry:s.retry,score:s.score,unl:s.unl,seen:s.seen||{}});if(s.seed)G.seed=s.seed;if(s.bossTrait)G.bossTrait=s.bossTrait;if(s.share)G.share=s.share;if(s.adapt)G.adapt=s.adapt;
+ for(const o of s.towers){const t=mkTower(o.k,o.c,o.r);t.up=o.up||{};t.mode=o.mode||0;t.spent=o.spent||TW[o.k].cost;t.leg=o.leg||0;if(o.cd!=null){t.cd=o.cd;t.lcd=o.lcd;t.hex=o.hex;if(o.ch!=null)t.ch=o.ch;t.mins=o.mins||[]}G.towers.push(t);if(t.k==='summon')anchor(t)}
+ if(s.h&&G.hero){Object.assign(G.hero,s.h);G.hero.hp=Math.min(G.hero.hp,G.hero.max)}
+ if(s.mid)midLoad(s.mid);
  buildBar();refreshPanel();
 }
 const fieldClear=()=>G.waves.length===0&&G.enemies.length===0;
+function afterLoad(txt){if(fieldClear())closeOv();else openOvFresh('oPause');banner('Welcome back!',txt)}
 
 // ---------------- towers ----------------
 function mkTower(k,c,r){return{id:++TID,k,c,r,x:c+.5,y:r+.5,up:{},cd:0,mode:TW[k].snipe?2:0,spent:TW[k].cost,ramp:{},beams:[],mins:[],buf:null,ad:null,fireT:0}}
@@ -2005,7 +2024,7 @@ const togSnd=()=>{prefs.mute=!prefs.mute;savePrefs();syncSnd();if(!prefs.mute)sf
 $('#tSnd').onclick=togSnd;$('#pSnd').onclick=togSnd;
 $('#tPlay').onclick=()=>{buildMapList();openOv('oMap')};
 $('#tCamp').onclick=()=>openCamp();
-$('#tCont').onclick=()=>{const w=contWhat();if(w==='camp'){resumeCamp();return}const s=ls.get('sg.save2',null);if(s){loadGame(s);ls.set('sg.last','free');closeOv();banner('Welcome back!',`Wave ${s.wave} on <b>${MAPS[s.map].name}</b>.`)}};
+$('#tCont').onclick=()=>{const w=contWhat();if(w==='camp')resumeCamp();else if(w==='rep'){const s=ls.get('sg.repSave',null);loadGame(s);afterLoad(`Chapter ${s.camp+1} again, wave ${s.wave}.`)}else contFree()};
 $('#tScores').onclick=()=>{showScores();openOv('oScores')};
 // Jerry's version: hero boosts, stats and the Classic switch
 function syncTitle(){$('#tHero').innerHTML=ic('sshard')+'Hero '+(META.shards?META.shards:'')}
@@ -2034,9 +2053,13 @@ $('#rGo').onclick=()=>{G.lives=10;saveHearts();for(const e of G.enemies){e.d=Mat
 $('#eAgain').onclick=()=>{const m=G.map,d=G.diff;newGame(m,d);closeOv()};
 $('#eTitleB').onclick=toTitle;
 document.querySelectorAll('#diffSeg button').forEach(b=>b.onclick=()=>{prefs.diff=+b.dataset.d;savePrefs();document.querySelectorAll('#diffSeg button').forEach(x=>x.classList.toggle('on',x===b))});
-function toTitle(){setTimeout(titleArt,50);metaSave();syncTitle();$('#tCont').style.display=contWhat()?'':'none';G=null;openOvFresh('oTitle')}
+function toTitle(){setTimeout(titleArt,50);save();syncTitle();syncCont();G=null;openOvFresh('oTitle')}
 function openOvFresh(id){ovStack=[];openOv(id)}
+let mapSure=-1;
+function syncMCont(){mapSure=-1;const s=ls.get('sg.save2',null);$('#mWarn').style.display='none';$('#mCont').style.display=s?'':'none';if(s)$('#mCont').innerHTML=`${ic('resume')}<span>Continue<small>${freeTxt(s)}</small></span>`}
+$('#mCont').onclick=()=>contFree();
 function buildMapList(){
+ syncMCont();
  document.querySelectorAll('#diffSeg button').forEach(x=>x.classList.toggle('on',+x.dataset.d===prefs.diff));
  const L=$('#mapList');if(L.children.length){syncClassic();return}
  MAPS.forEach((M,i)=>{if(M.camp)return;const b=document.createElement('button');b.className='mapb';if(M.jt)b.dataset.jt=1;b.innerHTML=`<canvas width="${COLS}" height="${ROWS}"></canvas><div><b>${M.name}</b><small>${ic('star',1).repeat(M.stars)}${ic('starOff',1).repeat(5-M.stars)}</small><em>${M.blurb}</em></div>`;
@@ -2044,7 +2067,8 @@ function buildMapList(){
   for(const key of mp.path){const [x,y]=key.split(',').map(Number);c.fillStyle=M.edge;c.fillRect(x,y,1,1)}
   for(const [key,kind] of mp.deco){const [x,y]=key.split(',').map(Number);c.fillStyle=kind?'#55507a':M.deco;c.fillRect(x,y,1,1)}
   const [ex,ey]=M.pts[M.pts.length-1];c.fillStyle='#9a4dff';for(const [sx,sy] of [M.pts[0]].concat(M.pts2?[M.pts2[0]]:[]))c.fillRect(Math.max(0,Math.min(COLS-1,sx)),Math.max(0,Math.min(ROWS-1,sy)),1,1);c.fillStyle='#ffffff';c.fillRect(ex,ey,1,1);
-  b.onclick=()=>{ls.set('sg.save2',null);ls.set('sg.last','free');newGame(i,prefs.diff);closeOv();banner(M.name,`${DIFFS[prefs.diff].name}. Pick a tower below, tap the map to build it, then press <b>${ic('play',1)} Start</b>!`,{ms:6000})};L.appendChild(b)});
+  b.onclick=()=>{const old=ls.get('sg.save2',null);if(old&&old.wave>0&&mapSure!==i){mapSure=i;const q=$('#mWarn');q.style.display='';q.innerHTML=`Starting over erases your saved game (${freeTxt(old)}). Tap <b>${M.name}</b> again to start over, or press Continue.`;$('#oMap .card').scrollTop=0;sfx('no');return}
+   ls.set('sg.save2',null);ls.set('sg.last','free');newGame(i,prefs.diff);closeOv();banner(M.name,`${DIFFS[prefs.diff].name}. Pick a tower below, tap the map to build it, then press <b>${ic('play',1)} Start</b>!`,{ms:6000})};L.appendChild(b)});
  syncClassic();
 }
 function scores(){return ls.get('sg.scores',[])}
@@ -2077,7 +2101,12 @@ function campSv(){const s=ls.get('sg.campSave',null);return s&&CS&&s.camp===CS.c
 function curHearts(){const s=campSv();return s?s.lives:CS.start}
 function heartsAdd(d){CS.start=Math.max(0,CS.start+d);CS.hearts=CS.start;const s=campSv();if(s){s.lives=Math.max(0,s.lives+d);ls.set('sg.campSave',s)}saveCS()}
 function recLeak(n){G.recLost+=n;CS.lost[G.camp]+=n;heartsAdd(-n)}
-function contWhat(){const camp=!!(CS&&!CS.done),free=!!ls.get('sg.save2',null);if(camp&&(ls.get('sg.last','')==='camp'||!free))return 'camp';return free?'free':null}
+function contWhat(){const has={camp:!!(CS&&!CS.done),free:!!ls.get('sg.save2',null),rep:!!(CS&&!CS.done&&ls.get('sg.repSave',null))},last=ls.get('sg.last','');return has[last]?last:has.camp?'camp':has.free?'free':null}
+const freeTxt=s=>`${MAPS[s.map].name}, ${s.classic?'Classic ':''}${DIFFS[s.diff].name}, wave ${s.wave}`;
+function syncCont(){const w=contWhat(),b=$('#tCont');b.style.display=w?'':'none';$('#tCamp').classList.toggle('alt',!!w);if(!w)return;
+ const s=ls.get(w==='free'?'sg.save2':w==='rep'?'sg.repSave':'sg.campSave',null);
+ b.innerHTML=`${ic('resume')}<span>Continue<small>${w==='free'?freeTxt(s):w==='rep'?`Replay of chapter ${s.camp+1}, wave ${s.wave}`:`Chapter ${CS.ch+1}: ${CAMP[CS.ch].n}${s&&s.camp===CS.ch?`, wave ${s.wave}`:''}`}</small></span>`}
+function contFree(){const s=ls.get('sg.save2',null);if(s){loadGame(s);ls.set('sg.last','free');afterLoad(`Wave ${s.wave} on <b>${MAPS[s.map].name}</b>.`)}}
 // ---------------- campaign world map ----------------
 // Each chapter is a region painted with the ground, road colours and decorations of its own level.
 const WM={W:160,H:128,T:8,sel:0,walk:null,run:0,bg:null,key:'',
@@ -2229,16 +2258,16 @@ function renderCamp(){
  B.innerHTML=h;wmLabels();
  $('#campBtns').innerHTML=`<div class="crow"><button class="big alt" id="cBack" aria-label="Back">${ic('back')}</button>${act?`<button class="big" id="cCont">${ic('play')}Chapter ${CS.ch+1}</button>`:`<button class="big" id="cStart">${ic('flag')}Start Campaign</button>`}</div>${act?`<button class="big alt" id="cNew">${ic('restart')}${campSure?'Sure? Tap again':'New Campaign'}</button>`:''}`;
  $('#cBack').onclick=backOv;
- if(act){campMain();$('#cNew').onclick=()=>{if(!campSure){campSure=1;renderCamp();return}campSure=0;CS=null;saveCS();ls.set('sg.campSave',null);WM.sel=0;WM.walk=null;renderCamp()}}
+ if(act){campMain();$('#cNew').onclick=()=>{if(!campSure){campSure=1;renderCamp();return}campSure=0;CS=null;saveCS();ls.set('sg.campSave',null);ls.set('sg.repSave',null);WM.sel=0;WM.walk=null;renderCamp()}}
  else{B.querySelectorAll('#cdSeg button').forEach(b=>b.onclick=()=>{campPick=+b.dataset.i;renderCamp()});$('#cStart').onclick=()=>{newCamp(campPick);startChapter()}}}
-function newCamp(cd){CS={v:1,cd,ch:0,hearts:CAMPD[cd].hearts,start:CAMPD[cd].hearts,xp:0,score0:0,seen:{},done:0,lost:CAMP.map(()=>0),unl:[]};saveCS();ls.set('sg.campSave',null)}
+function newCamp(cd){CS={v:1,cd,ch:0,hearts:CAMPD[cd].hearts,start:CAMPD[cd].hearts,xp:0,score0:0,seen:{},done:0,lost:CAMP.map(()=>0),unl:[]};saveCS();ls.set('sg.campSave',null);ls.set('sg.repSave',null)}
 function startChapter(){const C=CAMP[CS.ch];ls.set('sg.campSave',null);ls.set('sg.last','camp');CS.hearts=CS.start;saveCS();
  newGame(C.map,CAMPD[CS.cd].d,{ch:CS.ch,cd:CS.cd,hearts:CS.start,score:CS.score0,seen:CS.seen,xp:CS.xp});chapIntro()}
-function startReplay(k){ls.set('sg.last','camp');const rec=recOn();
+function startReplay(k){ls.set('sg.last','camp');ls.set('sg.repSave',null);const rec=recOn();
  newGame(CAMP[k].map,CAMPD[CS.cd].d,{ch:k,cd:CS.cd,hearts:rec?Math.max(1,curHearts()):20,score:0,seen:CS.seen,xp:CS.xp,rep:1});
  if(rec)Object.assign(G,{rec:1,pool0:CS.lost[k],recLost:0,h0:G.lives});chapIntro()}
 function resumeCamp(){const s=ls.get('sg.campSave',null);ls.set('sg.last','camp');
- if(s&&s.camp===CS.ch){loadGame(s);closeOv();banner('Welcome back!',`Chapter ${CS.ch+1}: <b>${CAMP[CS.ch].n}</b>, wave ${s.wave}.`)}else startChapter()}
+ if(s&&s.camp===CS.ch){loadGame(s);afterLoad(`Chapter ${CS.ch+1}: <b>${CAMP[CS.ch].n}</b>, wave ${s.wave}.`)}else startChapter()}
 function chapCard(title,body,go,alt){$('#cTitle').innerHTML=title;$('#cBody').innerHTML=body+(G&&G.over?shardLine():'');$('#cGo').innerHTML=go[0];chapGo=go[1];const a=$('#cAlt');a.style.display=alt?'':'none';if(alt){a.innerHTML=alt[0];chapAlt=alt[1]}openOvFresh('oChap')}
 $('#cGo').onclick=()=>chapGo&&chapGo();$('#cAlt').onclick=()=>chapAlt&&chapAlt();
 function chapIntro(){const C=CHP(),i=G.camp,nw=G.rep?[]:Object.keys(C.tw).filter(k=>!CAMP.slice(0,i).some(P=>P.tw[k]));
@@ -2248,7 +2277,7 @@ function chapIntro(){const C=CHP(),i=G.camp,nw=G.rep?[]:Object.keys(C.tw).filter
 function chapterWon(){
  G.over=true;metaEnd(1);const C=CHP(),i=G.camp,lost=(G.rep?20:CS.start)-G.lives,L0=heroLvl(G.xp0||0),x0=G.xp0||0;
  heroXP(lost?20:30);
- if(G.rep){CS.xp=G.hero.xp;let msg='',won=0;
+ if(G.rep){ls.set('sg.repSave',null);ls.set('sg.last','camp');CS.xp=G.hero.xp;let msg='',won=0;
   if(G.rec){if(!G.recLost&&G.pool0>0){won=G.pool0;CS.lost[i]-=won;heartsAdd(won)}else if(G.recLost)msg=`You lost ${pl(G.recLost)}. ${G.recLost>1?'They wait':'It waits'} here to be won back (${CS.lost[i]} in all). `;else msg='No hearts lost! ';
    if(won)msg=`<b>You won back ${pl(won)}!</b> `}
   saveCS();sfx('win');for(let k=0;k<4;k++)setTimeout(()=>G&&sparkle(Math.random()*COLS,Math.random()*ROWS,['#F0E442','#56B4E9','#CC79A7','#2fd3a0'][k%4],30),k*250);
@@ -2265,7 +2294,7 @@ function chapterWon(){
   else chapCard(`${ic('crown')}Chapter ${i+1} cleared!`,`<p class="cname">${C.n}</p><p>${lost>0?`You lost ${pl(lost)}.${recOn()?` Win ${lost>1?'them':'it'} back later from the map.`:''}`:'No hearts lost!'} Your hero got ${G.hero.xp-x0} XP.${lv}</p>${stat}`,[ic('flag')+'Onward!',()=>{toTitle();openCamp(i)}],[ic('home')+'Title',toTitle])},1800)}
 function chapterLost(){
  G.over=true;metaEnd(0);const i=G.camp;CS.xp=G.hero.xp;
- if(G.rep){let msg='It was only a replay, so your campaign hearts are safe.';
+ if(G.rep){ls.set('sg.repSave',null);ls.set('sg.last','camp');let msg='It was only a replay, so your campaign hearts are safe.';
   if(G.rec){// every heart brought is lost (counted as they leaked); keep 5 to carry on, taken from this chapter's stash first
    const give=Math.max(0,5-curHearts()),take=Math.min(give,CS.lost[i]);CS.lost[i]-=take;heartsAdd(give);
    msg=`You lost all ${pl(G.h0)} you brought. You keep ${pl(curHearts())} so you can carry on${CS.lost[i]?`, and ${CS.lost[i]} wait here to be won back`:''}.`}
@@ -2289,7 +2318,7 @@ function frame(now){
  const dt=Math.min(.1,(now-last)/1000);last=now;FX.now+=dt;fxTick(dt);
  const sm=FX.slow>0?.3:1;
  if(FX.stop<=0){FX.rt+=dt*sm;
-  if(G&&!G.over&&!anyOv()){acc+=dt*G.speed*sm;let n=0;while(acc>=DT&&n<12){step(DT);acc-=DT;n++}if(n>=12)acc=0}else acc=0;
+  if(G&&!G.over&&!anyOv()){acc+=dt*G.speed*sm;let n=0;while(acc>=DT&&n<12){step(DT);acc-=DT;n++}if(n>=12)acc=0;svT+=dt;if(svT>2)save()}else acc=0;
   if(G&&G.over&&!anyOv()){const d=dt*sm;for(const p of G.parts)movePart(p,d);G.parts=G.parts.filter(p=>p.life>0);for(const o of G.texts)o.life-=d;G.texts=G.texts.filter(o=>o.life>0);G.booms.forEach(o=>o.life-=d);G.booms=G.booms.filter(o=>o.life>0)}
  }else acc=0;
  draw();hud();requestAnimationFrame(frame);
@@ -2297,7 +2326,8 @@ function frame(now){
 addEventListener('resize',()=>{reservePanel();resize();if(MP)drawBg()});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{reservePanel(true);resize()});
 new ResizeObserver(()=>{resize()}).observe($('#stage'));
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&!G.over&&!anyOv()){openOv('oPause')}});
+addEventListener('pagehide',()=>save());
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save();if(document.hidden&&G&&!G.over&&!anyOv()){openOv('oPause')}});
 
 // keep the page still on phones: no pinch zoom, no double-tap zoom, no sliding around
 // (iPhone Safari ignores user-scalable=no, so the gestures are blocked here)
@@ -2318,12 +2348,15 @@ if(window.visualViewport){let zt=0;visualViewport.addEventListener('resize',()=>
 // boot
 MP=buildMap(0);
 G=null;resize();
-$('#tCont').style.display=contWhat()?'':'none';syncSnd();syncTitle();titleArt();
+syncCont();syncSnd();syncTitle();titleArt();
+// ask the browser to keep the save for good, and say so if it can't save at all (private tab, blocked storage)
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+try{localStorage.setItem('sg.test','1');if(localStorage.getItem('sg.test')!=='1')throw 0;localStorage.removeItem('sg.test')}catch(e){$('#noSave').style.display=''}
 requestAnimationFrame(frame);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 // test hooks
 window.__dc=drawCrystal;
-window.SG={infect,sickStats,META,spawn,addShards,boost,buyBoost,renderStats,renderHero,canBuild,buyLegend,isFly,ls,prefs,startReplay,xpTxt,get HPX(){return HPX},set HPX(v){HPX=v},WM,wmDraw,get G(){return G},get CS(){return CS},set CS(v){CS=v},CAMP,newCamp,startChapter,resumeCamp,openCamp,heroXP,unlockAt,loadGame,snapshot,get FX(){return FX},pop,hitStop,impStar,debris,get MP(){return MP},TW,EN,MAPS,newGame,build,upgrade,callWave,step,stats,sell,ui,refreshPanel};
+window.SG={save,infect,sickStats,META,spawn,addShards,boost,buyBoost,renderStats,renderHero,canBuild,buyLegend,isFly,ls,prefs,startReplay,xpTxt,get HPX(){return HPX},set HPX(v){HPX=v},WM,wmDraw,get G(){return G},get CS(){return CS},set CS(v){CS=v},CAMP,newCamp,startChapter,resumeCamp,openCamp,heroXP,unlockAt,loadGame,snapshot,get FX(){return FX},pop,hitStop,impStar,debris,get MP(){return MP},TW,EN,MAPS,newGame,build,upgrade,callWave,step,stats,sell,ui,refreshPanel};
 </script>
 </body>
 </html>

@@ -6,6 +6,10 @@ This is Jerry's version of [Spire Guardians, made by Jack T](https://github.com/
 
 # Spire Guardians: Jerry's version
 
+## New in version 3
+
+- **Saving fixed:** the game saves every couple of seconds, in the middle of a wave too. Continue says which game it goes back to, and starting a new Free Play game asks before it erases the old one.
+
 ## New in version 2
 
 - **Plague Doctor:** a sickness tower. Sickness starts weak, gets worse, and jumps from monster to monster. Upgrades: Fever, Long Illness, Cough, then Contagion or Mutation, and the Outbreak legend. Healers cure it unless they are sick too, and Wind on a sick monster makes it SNEEZE.
@@ -80,7 +84,7 @@ A magic tower defense game for iPhone and iPad. Shadow monsters pour out of a po
   - Sun Beam on a cursed monster: ECLIPSE
   - Wind on a sick monster: SNEEZE
 - **10 kinds of monsters** plus a final boss: Shadow Blob, Speedy Imp, Armor Brute, Ghost, Bat Swarm, Splitter, Healer, Invisible, Thief, Shieldbearer and the Shadow Titan.
-- **Also:** game speeds of 1×, 2× and 3×, sound effects with a mute button, a high score list, and auto-save between waves.
+- **Also:** game speeds of 1×, 2× and 3×, sound effects with a mute button, a high score list, and auto-save all the time.
 
 ## Play it on a phone or iPad
 
