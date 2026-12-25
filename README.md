@@ -6,6 +6,10 @@ This is Jerry's version of [Spire Guardians, made by Jack T](https://github.com/
 
 # Spire Guardians: Jerry's version
 
+## New in version 2
+
+- **Plague Doctor:** a sickness tower. Sickness starts weak, gets worse, and jumps from monster to monster. Upgrades: Fever, Long Illness, Cough, then Contagion or Mutation, and the Outbreak legend. Healers cure it unless they are sick too, and Wind on a sick monster makes it SNEEZE.
+
 ## New in version 1
 
 - **Star shards:** you earn some every game, even when you lose. Spend them on small hero boosts that last for good.
@@ -47,7 +51,7 @@ A magic tower defense game for iPhone and iPad. Shadow monsters pour out of a po
 - **A hero:** the Spire Knight. Tap its button, then tap the map to move it. It fights and holds up monsters on the road (one at a time, more as it levels up). It starts out weak and levels up slowly, learning new powers (Shockwave, Rally, Hero's Eye and Blade Storm). It looks tougher as it levels up (a plume, a cape, gold trim), and at level 10 it turns into its golden **Final Form** and heals all the way. Replay cleared chapters from the map to train it: it keeps every bit of XP it earns.
 - **6 Free Play maps:** Moonlit Meadow, Crystal Caves, Twin Falls, Ember Rift and Void Spiral, each harder than the last, plus Twin Gates.
 - **3 difficulties:** Easy, Normal and Hard. Harder modes give more points. On Normal and Hard, monsters adapt to the tower type that does most of the work.
-- **15 towers:** you start with Magic Bolt, Lightning and Fire, and a new one unlocks every 2 waves.
+- **16 towers:** you start with Magic Bolt, Lightning and Fire, and a new one unlocks every 2 waves.
 
   | Tower | What it does |
   |---|---|
@@ -66,6 +70,7 @@ A magic tower defense game for iPhone and iPad. Shadow monsters pour out of a po
   | Summoner | Guardians that block the road |
   | Rune Trap | Goes on the road and explodes when stepped on |
   | Magnet | Pulls bats down, rips off armor and shields |
+  | Plague Doctor | Makes monsters sick, and the sickness spreads |
 
 - **Upgrades:** each tower picks one of two paths (like Exploding or Pierce). Max the path to unlock its **Legend** upgrade.
 - **Magic combos:**
@@ -73,6 +78,7 @@ A magic tower defense game for iPhone and iPad. Shadow monsters pour out of a po
   - Lightning on a poisoned monster: SPREAD
   - Wind on a burning monster: FIRESTORM
   - Sun Beam on a cursed monster: ECLIPSE
+  - Wind on a sick monster: SNEEZE
 - **10 kinds of monsters** plus a final boss: Shadow Blob, Speedy Imp, Armor Brute, Ghost, Bat Swarm, Splitter, Healer, Invisible, Thief, Shieldbearer and the Shadow Titan.
 - **Also:** game speeds of 1×, 2× and 3×, sound effects with a mute button, a high score list, and auto-save between waves.
 

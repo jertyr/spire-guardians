@@ -49,7 +49,7 @@ h1,h2,h3,.big,#bNext,#top,.tb .c,.ub .c,.uh button,.uh .nm b,.seg button,.mapb b
 #panel{grid-area:panel;padding:6px 8px 8px;display:flex;flex-direction:column;gap:7px;min-height:0;overflow:auto}
 #bNext{gap:5px;min-width:62px}
 #top #bNext:disabled{opacity:.45}
-#bar{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+#bar{display:grid;grid-template-columns:repeat(9,1fr);gap:5px}
 #bar.cl{grid-template-columns:repeat(7,1fr)}
 @media (orientation:landscape){#bar{grid-template-columns:repeat(6,1fr)}#bar.cl{grid-template-columns:repeat(5,1fr)}}
 .tb{position:relative;padding:5px 0;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
@@ -101,7 +101,7 @@ h1,h2,h3,.big,#bNext,#top,.tb .c,.ub .c,.uh button,.uh .nm b,.seg button,.mapb b
 /* phones held upright: slimmer controls so the map gets the room */
 @media (orientation:portrait) and (max-width:699px){
  #panel{padding:5px 7px 7px;gap:5px}
- #bar{gap:4px}#bar:not(.cl) .tb.lock .c{font-size:5px}.tb{padding:4px 0 3px}.tb canvas{width:28px;height:35px}
+ #bar{gap:4px}#bar:not(.cl){gap:3px}#bar:not(.cl) .tb .c{font-size:7px}#bar:not(.cl) .tb.lock .c{font-size:6px}.tb{padding:4px 0 3px}.tb canvas{width:28px;height:35px}
  #upv{gap:5px}.uh{gap:4px}.uh canvas{width:24px;height:30px}.uh button{height:32px}
  .uh .nm b{font-size:9px;line-height:1.4}.uh .nm small{font-size:12px;line-height:1.3}
  #ug{gap:4px}
@@ -279,7 +279,7 @@ h1,h2,h3,.big,#bNext,#top,.tb .c,.ub .c,.uh button,.uh .nm b,.seg button,.mapb b
   <canvas id="titleArt" width="32" height="32"></canvas>
   <h1>Spire<br>Guardians</h1>
   <div id="credit">Made by Jack T</div>
-  <div id="ver">Jerry's version 1, from Jack's version 20</div>
+  <div id="ver">Jerry's version 2, from Jack's version 20</div>
   <p>Shadow monsters are coming for the Crystal Spire. Build magic towers to stop them!</p>
   <button class="big" id="tCamp"><i class="ic i-flag"></i>Campaign</button>
   <button class="big alt" id="tCont" style="display:none"><i class="ic i-resume"></i>Continue</button>
@@ -343,6 +343,7 @@ h1,h2,h3,.big,#bNext,#top,.tb .c,.ub .c,.uh button,.uh .nm b,.seg button,.mapb b
    <li><i class="ic i-hero0 x1"></i> The <b>Spire Knight</b> now fights in Free Play too. It starts at level 1 each game and learns faster.</li>
    <li><i class="ic i-t-trap x1"></i> The <b>Rune Trap</b> goes <b>on the road</b>. It blows up when a monster steps on it, then needs a few seconds to reset.</li>
    <li><i class="ic i-t-magnet x1"></i> The <b>Magnet</b> pulls bats down so Stone Golem and Rune Traps can hit them, and rips off armor and shields.</li>
+   <li><i class="ic i-t-sick x1"></i> The <b>Plague Doctor</b> makes a monster sick. Sickness starts weak, gets worse, and jumps to monsters close by, so it is best against a crowd. A <b>Healer</b> cures others, unless it is sick too.</li>
    <li><i class="ic i-thief0 x1"></i> A <b>Thief</b> takes your gold, not your hearts. Beat it on its way back to the portal and you get the gold back.</li>
    <li><i class="ic i-shield0 x1"></i> A <b>Shieldbearer</b> takes most of the hits for monsters right behind it. A blue ring shows who is covered.</li>
    <li><b>Twin Gates</b> has two portals. The roads meet in the middle, so that is a good spot for your best towers.</li>
@@ -361,6 +362,7 @@ h1,h2,h3,.big,#bNext,#top,.tb .c,.ub .c,.uh button,.uh .nm b,.seg button,.mapb b
    <li><i class="ic i-t-zap x1"></i> Lightning hits a <b>poisoned</b> monster: <b>SPREAD!</b> (poison jumps to others)</li>
    <li><i class="ic i-t-wind x1"></i> Wind hits a <b>burning</b> monster: <b>FIRESTORM!</b> (fire spreads)</li>
    <li><i class="ic i-t-sun x1"></i> Sun Beam on a <b>cursed</b> monster: <b>ECLIPSE!</b> (beam powers up twice as fast)</li>
+   <li><i class="ic i-t-wind x1"></i> Wind hits a <b>sick</b> monster: <b>SNEEZE!</b> (everyone near it gets sick)</li>
   </ul>
   <h3><i class="ic i-blob0"></i>Monsters</h3>
   <ul id="monList"></ul>
@@ -443,6 +445,7 @@ const TW={
  // Jerry's version (jt: not in Classic)
  trap:{name:'Rune Trap',cost:90,unlock:4,col:'#ff8a3c',range:.95,rate:.22,dmg:44,trap:1,ground:1,jt:1,desc:'Goes ON the road. Blows up under monsters, even invisible ones, then resets.'},
  magnet:{name:'Magnet',cost:110,unlock:6,col:'#ff4d5e',range:2.1,rate:.45,dmg:6,mag:1,jt:1,desc:'Pulls bats down to the ground and rips off armor and shields.'},
+ sick:{name:'Plague Doctor',cost:120,unlock:8,col:'#c3e83a',range:2.4,rate:.55,dmg:7,proj:6,sick:1,jt:1,desc:'Makes a monster sick. It gets worse with time and spreads to monsters close by!'},
 };
 const ORDER=Object.keys(TW);
 for(const k of ORDER)TW[k].k=k;
@@ -473,9 +476,14 @@ const UPG={
  twin:{n:'Extra blast',e:'multi',d:'Blows up one more time before it has to reset.'},
  strip:{n:'Rip Armor',e:'shield',d:'Pulls off more armor and tears shields apart faster.'},
  crush:{n:'Crush',e:'dmg',d:'Slams monsters to the ground: more damage and a short stun.'},
+ last:{n:'Long Illness',e:'restart',d:'Monsters stay sick longer, so it gets worse.'},
+ cough:{n:'Cough',e:'cloud',d:'Sickness reaches monsters farther away.'},
+ contag:{n:'Contagion',e:'germ',d:'Each sick monster infects one more, and it jumps one more time.'},
+ mutate:{n:'Mutation',e:'skull',d:'Gets stronger every time it jumps to a new monster.'},
 };
 // some towers word a shared upgrade their own way
 const UPGX={sniper:{crit:{n:'Steady aim',e:'crit',d:'+10% chance to CRIT.'},pierce:{n:'Pierce',e:'pierce',d:'The bullet flies on through one more monster.'}},
+ sick:{dmg:{n:'Fever',e:'dmg',d:'Sickness hurts more.'}},
  trap:{speed:{n:'Quick reset',e:'ffwd',d:'Gets ready again sooner.'},range:{n:'Big blast',e:'range',d:'A bigger explosion.'}},
  sun:{multi:{n:'More beams',e:'multi',d:'Fires one more laser at a second monster.'},pierce:{n:'Pierce',e:'pierce',d:'The laser also burns monsters behind its target.'}}};
 const UG=(k,u)=>(UPGX[k]&&UPGX[k][u])||UPG[u];
@@ -496,6 +504,7 @@ const UPS={
  summon:{core:['range','quick'],path:['guard','more']},
  trap:{core:['dmg','speed','range'],path:['chill','twin']},
  magnet:{core:['dmg','speed','range'],path:['strip','crush']},
+ sick:{core:['dmg','last','cough'],path:['contag','mutate']},
 };
 const upsFor=k=>UPS[k].core.concat(UPS[k].path);
 const isPath=(k,u)=>UPS[k].path.includes(u);
@@ -519,6 +528,7 @@ const LEG={
  summon:{n:'Champion',d:'A guardian becomes a huge Champion that smashes all near it.'},
  trap:{n:'Eruption',d:'A much bigger blast that leaves burning lava on the road.'},
  magnet:{n:'Black Hole',d:'Every 7s it drags all monsters near it back and holds them.'},
+ sick:{n:'Outbreak',d:'A sick monster that is beaten bursts and infects everyone near it.'},
 };
 const legCost=t=>Math.round((400+4*TW[t.k].cost)/50)*50;
 const legNeed=t=>t.k==='gold'?'cash':pathOf(t);
@@ -588,8 +598,8 @@ const CAMP=[
   boss:{type:'brute',trait:'swift',name:'Stampede King'},goal:'Tough and <b>fast</b> monsters charge in! Slow them with <b>Frost Nova</b>, stun them with <b>Stone Golem</b> and blow them back with <b>Wind</b>.'},
  {n:'Bat Storm',tag:'Bats that fly around towers',map:3,waves:10,tough:[0.5, 2],off:12,gold:1150,amt:1.3,tw:{sun:3,magnet:1},mon:{bat:1,blob:1,imp:4,ghost:6},focus:['bat'],el:['tough','swift'],elFrom:5,dodge:1,
   boss:{type:'bat',trait:'tough',name:'Bat Queen'},goal:'Bats fly <b>around your towers</b> to reach the crystal! Spread towers all over the map, use far-shooting towers and <b>Lightning</b>, and pull bats down with a <b>Magnet</b>.'},
- {n:'The Hive',tag:'Splitters, healers, spawners',map:4,waves:10,tough:[0.7, 1.3],off:14,gold:1600,amt:1.25,tw:{summon:1},mon:{split:1,heal:2,blob:1,brute:4,inv:6},focus:['split'],el:['brood','blink','hex'],elFrom:3,
-  boss:{type:'split',trait:'brood',name:'Hive Mother'},goal:'Splitters, healers and spawners fill the road. Beat the <b>healers</b> first, and use towers that hit lots of monsters at once.'},
+ {n:'The Hive',tag:'Splitters, healers, spawners',map:4,waves:10,tough:[0.7, 1.3],off:14,gold:1600,amt:1.25,tw:{summon:1,sick:2},mon:{split:1,heal:2,blob:1,brute:4,inv:6},focus:['split'],el:['brood','blink','hex'],elFrom:3,
+  boss:{type:'split',trait:'brood',name:'Hive Mother'},goal:'Splitters, healers and spawners fill the road. Beat the <b>healers</b> first, and use towers that hit lots of monsters at once. The <b>Plague Doctor</b> loves a crowd!'},
  // Jerry's version
  {n:'Twin Gates',tag:'Two roads, thieves and shields',map:6,waves:10,tough:[0.7, 1.2],off:15,gold:2100,amt:1.25,tw:{},mon:{blob:1,imp:1,shield:2,thief:3,brute:4,ghost:5,heal:6},focus:['shield','thief'],el:['tough','swift','blink','hex'],elFrom:4,
   boss:{type:'shield',trait:'tough',name:'Gate Warden'},goal:'<b>Two portals</b> are open, and the roads meet in the middle. <b>Shieldbearers</b> block shots for the monsters behind them: use explosions, <b>Rune Traps</b> or a <b>Magnet</b>. <b>Thieves</b> grab your gold and run. Stop them before they get back to a portal!'},
@@ -680,6 +690,8 @@ const SFX={
  magnet:(a,t)=>{osc(a,t,'sine',90,220,.22,.06);osc(a,t+.02,'triangle',440,180,.16,.02)},
  clang:(a,t)=>{osc(a,t,'square',1250,1180,.22,.04);osc(a,t,'triangle',2110,1900,.3,.04);noise(a,t,.08,.08,8000)},
  steal:(a,t)=>{[880,740,622,523].forEach((f,i)=>osc(a,t+i*.05,'square',f,0,.08,.035))},
+ sick:(a,t)=>{osc(a,t,'sine',420,210,.16,.045);osc(a,t+.07,'triangle',260,340,.1,.03)},
+ cough:(a,t)=>{noise(a,t,.07,.05,1500);noise(a,t+.1,.06,.035,1100)},
  // True Sight: a deep brass swell ("BWAAA")
  eye:(a,t)=>{for(const [f,v] of [[55,.08],[82.4,.06],[110,.045],[164.8,.03]]){const o=a.createOscillator(),lp=a.createBiquadFilter(),g=a.createGain();o.type='sawtooth';o.frequency.setValueAtTime(f*.96,t);o.frequency.linearRampToValueAtTime(f,t+.3);
   lp.type='lowpass';lp.frequency.setValueAtTime(250,t);lp.frequency.linearRampToValueAtTime(1500,t+.35);lp.frequency.exponentialRampToValueAtTime(380,t+1.5);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.12);g.gain.setValueAtTime(v,t+.75);g.gain.exponentialRampToValueAtTime(.0008,t+1.6);
@@ -936,6 +948,7 @@ function hit(e,dmg,src,child){
  if((D.fire||D.k==='stone')&&e.frz>0){m*=2.5;e.frz=0;combo(e,'SHATTER!','#9fe6ff');shards(e.x,e.y)}
  if(D.k==='zap'&&e.poisT>0&&!child){let n=0;for(const o of G.enemies){if(o===e||o.dead||dist(o,e)>1.6)continue;o.poisD=Math.max(o.poisD,e.poisD);o.poisT=Math.max(o.poisT,3);n++}if(n)combo(e,'SPREAD!','#2fd3a0')}
  if(D.push&&e.burnT>0){let n=0;for(const o of G.enemies){if(o===e||o.dead||dist(o,e)>1.4)continue;o.burnD=Math.max(o.burnD,e.burnD);o.burnT=Math.max(o.burnT,2.5);n++}combo(e,'FIRESTORM!','#ff8a3c')}
+ if(D.push&&e.sickT>0){let n=0;for(const o of G.enemies)if(o!==e&&dist(o,e)<=1.4&&infect(o,e.sickP,e.sickD,Math.max(1,e.hop)))n++;if(n)combo(e,'SNEEZE!','#c3e83a')}
  let crit=false;const hs=D.k==='sniper';if(s.crit&&Math.random()<s.crit){crit=true;if(hs)META.heads++;m*=s.critX||3;if(!child){pop(e.x,e.y-.35,hs?'HEADSHOT!':'CRIT!',hs?'#ff3d6e':'#F0E442',hs);impStar(e.x,e.y,hs?9:6,hs?'#ff3d6e':'#F0E442');hitStop(.035,.5);if(hs)G.booms.push({x:e.x,y:e.y,life:.45,max:.45,xh:1})}}
  const rs=G.adapt[D.k]||0;if(rs)m*=1-rs;
  let a=dmg*m;const ar=Math.max(0,(e.armor||0)-(e.stripT>0?e.strip:0));if(ar)a=Math.max(a*.25,a-ar);
@@ -966,7 +979,8 @@ function kill(e){
  burst(e.x,e.y,e.def.col,e.def.boss?60:10);sfx('pop');if(e.type!=='mini'&&!e.def.boss)impStar(e.x,e.y,4+Math.round((e.def.r||.3)*8),e.def.col,.1);
  if(e.type==='brute'){pop(e.x,e.y-.4,'POW!','#ff8a3c');hitStop(.04,.4);debris(e.x,e.y,'#6e5a48',6)}
  if(e.plague&&e.poisT>0)plague(e);
- if(e.def.split)for(let i=0;i<2;i++){const m=spawn('mini',e.w,Math.max(0,e.d-.25*i),null,null,e.road);m.hp=m.max=EN.mini.hp*hpMul(e.w.n)}
+ if(e.sickT>0&&e.sickP.leg){G.booms.push({x:e.x,y:e.y,r:1.5,life:.45,max:.45,col:'#c3e83a',ring:1});if(sickSpread(e,1.5,99,Math.max(e.hop,SICK.hops)))combo(e,'OUTBREAK!','#c3e83a')}
+ if(e.def.split)for(let i=0;i<2;i++){const m=spawn('mini',e.w,Math.max(0,e.d-.25*i),null,null,e.road);m.hp=m.max=EN.mini.hp*hpMul(e.w.n);if(e.sickT>0)infect(m,e.sickP,e.sickD,e.hop)}
  if(e.def.boss||e.guard)bossDeath(e);
 }
 function shoot(t,s,e){
@@ -1000,6 +1014,7 @@ function impact(p,e){
  if(p.k==='poison'||p.k==='ice'||p.k==='shadow')sparkle(e.x,e.y,D.col,3);
  if(p.k==='fire'&&p.src.t&&p.src.t.leg&&!e.def.fly)lava(e.x,e.y,p.src);
  if(p.k==='poison'&&p.src.t&&lvl(p.src.t,'cloud'))cloud(e.x,e.y,p.src);
+ if(p.k==='sick'&&p.src.t){const q=sickStats(p.src.t);infect(e,q,s.dmg,q.hops)}
 }
 function stepProj(dt){
  for(const p of G.proj){
@@ -1069,9 +1084,10 @@ function step(dt){
   if(e.dead)continue;
   if(e.burnT>0){e.burnT-=dt;dot(e,e.burnD*dt*(e.def.ghost?1.6:1),'fire');if(Math.random()<.15)G.parts.push({x:e.x+(Math.random()-.5)*.3,y:e.y,vx:0,vy:-.6,life:.4,max:.4,col:'#ff8a3c',sz:.06})}
   if(e.poisT>0){e.poisT-=dt;dot(e,e.poisD*dt,'poison');if(Math.random()<.1)G.parts.push({x:e.x+(Math.random()-.5)*.3,y:e.y,vx:0,vy:-.4,life:.5,max:.5,col:'#2fd3a0',sz:.05})}else e.poisD=0;
+  if(!e.dead)stepSick(e,dt);
   if(e.dead)continue;
   e.curse=Math.max(0,e.curse-dt);e.slowT=Math.max(0,e.slowT-dt);e.frz=Math.max(0,e.frz-dt);if(e.frzCd>0)e.frzCd-=dt;e.stun=Math.max(0,e.stun-dt);e.chillT=Math.max(0,e.chillT-dt);e.hitT=Math.max(0,e.hitT-dt);e.sq=Math.max(0,(e.sq||0)-dt);
-  if(e.def.heal){e.hcd-=dt;if(e.hcd<=0){e.hcd=2;G.booms.push({x:e.x,y:e.y,r:1.5,life:.5,max:.5,col:'#7dffa0',ring:1});for(const o of G.enemies){if(o.dead||dist(o,e)>1.5)continue;o.hp=Math.min(o.max,o.hp+o.max*(o.def.boss?.02:.1))}}}
+  if(e.def.heal){e.hcd-=dt;if(e.hcd<=0){e.hcd=2;G.booms.push({x:e.x,y:e.y,r:1.5,life:.5,max:.5,col:'#7dffa0',ring:1});for(const o of G.enemies){if(o.dead||dist(o,e)>1.5)continue;o.hp=Math.min(o.max,o.hp+o.max*(o.def.boss?.02:.1));if(o!==e&&o.sickT>0&&!(e.sickT>0)){o.sickT=0;o.imm=SICK.imm;sparkle(o.x,o.y,'#7dffa0',5)}}}}
   if(e.blink&&!e.back){const held=e.frz>0||e.stun>0||e.curse>0||(e.blk&&!e.def.fly);
    if(held){if(e.blinkTo){e.blinkTo=null;e.blinkCd=Math.max(e.blinkCd,BLINK.warn+.4)}}
    else{e.blinkCd-=dt;if(e.blinkCd<=BLINK.warn&&!e.blinkTo)e.blinkTo=blinkTarget(e)||{none:1};if(e.blinkCd<=0)doBlink(e)}}
@@ -1115,7 +1131,7 @@ function step(dt){
   }
   t.cd-=dt;
   if(D.snipe)t.aim=t.cd<1.2?targets(t,s,1)[0]||null:null;// the laser sight shows who it will hit
-  if(t.cd<=0){const tg=targets(t,s,s.n);if(tg.length){tg.forEach(e=>shoot(t,s,e));t.cd=1/s.rate}else t.cd=0}
+  if(t.cd<=0){const tg=D.sick?targets(t,s,99).filter(e=>!(e.sickT>0)&&!(e.imm>0)&&!G.proj.some(p=>p.k==='sick'&&p.e===e)).slice(0,1):targets(t,s,s.n);if(tg.length){tg.forEach(e=>shoot(t,s,e));t.cd=1/s.rate}else t.cd=0}
  }
  stepProj(dt);
  stepZones(dt);
@@ -1230,6 +1246,22 @@ function legStep(t,dt){
  else if(k==='wind'){if(!targets(t,s,1).length){t.lcd=0;return}let st=null;for(const q of MP.samples)if(dist(q,t)<=s.range&&(!st||q.d>st.d))st=q;if(!st){t.lcd=0;return}t.lcd=5;
   G.zones.push({k:'tornado',rd:MP.roads.length>1&&st.d>=MP.merge?Math.random()*2|0:st.rd,d:st.d,end:Math.max(0,st.d-7),sp:3.2,hit:new Set(),dmg:s.dmg*4,src,x:st.x,y:st.y,life:9,max:9});sfx('wind');gold()}
 }
+// ---------------- Jerry's version: sickness ----------------
+// Weak at first, worse the longer it lasts (up to 3x), and it jumps to healthy monsters close by. hop: jumps it has left.
+// A monster that gets better can't get sick again for a few seconds. A Healer cures others, unless it is sick itself
+const SICK={dur:5,reach:.9,every:.8,hops:3,grow:.4,max:2,imm:3};
+const sickStats=t=>({dur:SICK.dur+1.5*lvl(t,'last'),reach:SICK.reach+.2*lvl(t,'cough'),n:1+lvl(t,'contag'),hops:SICK.hops+lvl(t,'contag'),mut:.2*lvl(t,'mutate'),leg:!!t.leg});
+function infect(e,p,dps,hop){if(e.dead||e.sickT>0||e.imm>0)return false;
+ e.sickT=p.dur;e.sickA=0;e.sickD=dps;e.sickP=p;e.hop=hop;e.sickN=SICK.every*(.8+Math.random()*.4);META.sick=(META.sick||0)+1;sparkle(e.x,e.y,'#c3e83a',4);return true}
+function sickSpread(e,r,n,hop){const p=e.sickP,near=G.enemies.filter(o=>o!==e&&!o.dead&&!(o.sickT>0)&&!(o.imm>0)&&dist(o,e)<=r).sort((a,b)=>dist(a,e)-dist(b,e)).slice(0,n);
+ for(const o of near)if(infect(o,p,e.sickD*(1+p.mut),hop))G.bolts.push({a:{x:e.x,y:e.y},b:{x:o.x,y:o.y},life:.22,max:.22,col:'#c3e83a',line:1});
+ return near.length}
+function stepSick(e,dt){
+ if(!(e.sickT>0)){if(e.imm>0)e.imm-=dt;return}
+ e.sickT-=dt;e.sickA+=dt;dot(e,e.sickD*(1+Math.min(SICK.max,e.sickA*SICK.grow))*dt,'sick');if(e.dead)return;
+ if(Math.random()<.09)G.parts.push({x:e.x+(Math.random()-.5)*.35,y:e.y-.15,vx:(Math.random()-.5)*.3,vy:-.5,life:.55,max:.55,col:'#c3e83a',sz:.06});
+ e.sickN-=dt;if(e.sickN<=0&&e.hop>0){e.sickN=SICK.every;if(sickSpread(e,e.sickP.reach,e.sickP.n,e.hop-1))sfx('cough')}
+ if(e.sickT<=0)e.imm=SICK.imm}
 // ---------------- Jerry's version: Rune Trap, Magnet, Shieldbearer and Thief ----------------
 function stepTrap(t,D,s,dt){
  const max=1+lvl(t,'twin');if(t.ch==null)t.ch=max;
@@ -1303,6 +1335,7 @@ const MX={};function mixHex(a,b,t){const key=a+b+t;if(MX[key])return MX[key];con
 
 // ---------------- pixel art ----------------
 const PAL={
+ 'l':'#c3e83a','L':'#7fa01c','i':'#f0ffb0',
  '0':'#0a0614','1':'#1d1642','2':'#342a6b','3':'#4d3f86','4':'#7462c4','5':'#a99fd6',
  'w':'#ffffff','W':'#e4ecff','h':'#c8c3e6','g':'#8a84a8','G':'#55507a','D':'#2e2a45',
  'r':'#ff3d6e','R':'#a0244a','p':'#ff8fa3','P':'#5a1030',
@@ -1342,6 +1375,8 @@ const ART={
  trapOff:['..KKKKKKKK..','.KjjjjjjjjK.','KjjjDDDDjjjK','KjjDjjjjDjjK','KjDjjDDjjDjK','KjDjjDDjjDjK','KjjDjjjjDjjK','KjjjDDDDjjjK','.KjjjjjjjjK.','..KKKKKKKK..'],
  magnet0:['hhhy..yhhh','hWh.yy.hWg','rrr....rrR','rpr....rrR','rpr....rrR','rprr..rrrR','.rprrrrrR.','..rrrrrR..','...RRRR...'],
  magnet1:['hhh.yy.hhh','hWhy..yhWg','rrr....rrR','rpr....rrR','rpr....rrR','rprr..rrrR','.rprrrrrR.','..rrrrrR..','...RRRR...'],
+ sick0:['...3333...','...3333...','...llll...','.33333333.','..WWWWW...','..WlWWWWh.','..WWWWhhhW','.44WWW...h','.4444444.i','44444444ll','4444444.Ll'],
+ sick1:['...3333...','...3333...','...llll...','.33333333.','..WWWWW...','..WiWWWWh.','..WWWWhhhW','.44WWW..ih','.4444444..','44444444ll','4444444.lL'],
  // ---- monsters ----
  blob0:['...vvvv...','..vVVVVv..','.vVVVVVVV.','.VyyVVyyV.','.VyxVVyxV.','.VVVVVVVV.','VVVVVVVVVV','.VVV.VVVV.'],
  blob1:['..........','...vvvv...','.vvVVVVvv.','vVyyVVyyVV','vVyxVVyxVV','VVVVVVVVVV','VVVVVVVVVV','.VV.VVV.VV'],
@@ -1381,6 +1416,7 @@ const ART={
  ppoison:['.n.','nNn','.N.'],
  pshadow:['.v.','vWv','.v.'],
  pstone:['.kk.','kkkK','kKKK','.KK.'],
+ psick:['.li.','lill','llLl','.LL.'],
  pwind0:['tt.','..t','tt.'],
  pwind1:['.tt','t..','.tt'],
  // ---- UI icons ----
@@ -1409,6 +1445,7 @@ const ART={
  skull:['..hhhhh..','.hwwwwwh.','hwwwwwwwh','hwxxwxxwh','hwxxwxxwh','.hwwxwwh.','..hwwwh..','..h.h.h..'],
  lock:['..ggg...','.g...g..','.g...g..','oooooooo','oyyyyyyo','oyyOOyyo','oyyyOyyo','oooooooo'],
  sshard:['....y....','...yYy...','...YwY...','..yYwYo..','.yyYwYyo.','.yYYwYyo.','..yYYyo..','...yyo...','....o....'],
+ germ:['l...l...l','.l.lll.l.','..lllll..','.llxllll.','llllllxll','.lllxlll.','..lllll..','.l.lll.l.','l...l...l'],
  chart:['.......hh','.......hW','....yy.hW','....yo.hW','bb..yo.hW','bB..yo.hW','bB..yo.hW','bB..yo.hW','ggggggggg'],
  eye:['....www....','..wwwwwww..','.wwwbBbwww.','wwwbB0Bbwww','.wwwbBbwww.','..wwwwwww..','....www....'],
  shard:['bbbbbbb','bcWcWcb','.bcWcb.','.bcWcb.','..bWb..','..bcb..','...b...'],
@@ -1503,7 +1540,7 @@ function iconURL(c,sc=6){return hdOf(c,sc).toDataURL()}
 const icW=c=>(c.width+2*Math.max(1,Math.round(6*.3))/6).toFixed(2),icH=c=>(c.height+2*Math.max(1,Math.round(6*.3))/6).toFixed(2);
 (function(){
  let css='';const add=(n,c)=>{css+=`.i-${n}{--im:url(${iconURL(c)});--iw:${icW(c)};--ih:${icH(c)}}`};
- for(const n of ['cloud','heart','coin','star','starOff','pause','play','ffwd','freeze','resume','trophy','book','sndOn','sndOff','restart','home','back','check','easy','normal','hard','sparkle','crown','broken','skull','lock','target','close','range','multi','dmg','boom','bounce','pierce','crit','bag','shield','more','wave','eye','shard','crystal','blob0','imp0','brute0','ghost0','bat0','split0','heal0','inv0','thief0','shield0','boss0','hero0','flag','sshard','chart'])add(n,SPR[n]);
+ for(const n of ['cloud','heart','coin','star','starOff','pause','play','ffwd','freeze','resume','trophy','book','sndOn','sndOff','restart','home','back','check','easy','normal','hard','sparkle','crown','broken','skull','lock','target','close','range','multi','dmg','boom','bounce','pierce','crit','bag','shield','more','wave','eye','shard','crystal','blob0','imp0','brute0','ghost0','bat0','split0','heal0','inv0','thief0','shield0','boss0','hero0','flag','sshard','chart','germ'])add(n,SPR[n]);
  for(const k of [...ORDER,'hero'])add('t-'+k,TWS[k][0]);
  css+=`.tb{--lockim:url(${iconURL(SPR.lock)})}`;
  const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
@@ -1649,6 +1686,8 @@ function drawEnemy(c,e,t){
  let qx=x,qy=y+bob,dw=0,dh=0;if(e.sq>0){const k=e.sq/.14,kp=e.kp||1,[vx,vy]=land?[e.ky||0,e.kx||0]:[e.kx||0,e.ky||0];qx+=Math.round(vx*2*kp*k);qy+=Math.round(vy*2*kp*k);if(k>.45){dw=2*kp;dh=-2*kp}else{dw=-1;dh=1}}
  if(e.guard){dw+=s.width>>1;dh+=s.height>>1}
  c.globalAlpha=a;shadow(c,x+.5,y+hh+(fly?5:0),hw+(d.boss?4:1.5),d.boss?4:2.2,fly?.45:.85);sprSq(c,s,qx,qy,dw,dh);if(e.hitT>0){c.globalAlpha=a*(d.boss?.45:1);sprSq(c,s,qx,qy,dw,dh,'#ffffff')}c.globalAlpha=1;
+ if(e.sickT>0){c.globalAlpha=a*(.3+.12*Math.sin(t*5+e.ph));sprSq(c,s,qx,qy,dw,dh,'#c3e83a');c.globalAlpha=a;
+  for(let i=0;i<2;i++){const q=(t*.9+i*.5+e.ph)%1;c.globalAlpha=a*(1-q);pdisc(c,x-hw+1+((i*7+e.ph*3)%(hw*2)),y-hh-q*6,.5+q*.8,i?'#c3e83a':'#f0ffb0')}c.globalAlpha=1}
  if(e.shT>G.t&&e.sh>0){c.globalAlpha=.55;sprSq(c,s,qx,qy,dw,dh,'#c4f1ff');c.globalAlpha=1}
  if(e.cov){c.globalAlpha=a*(.4+.15*Math.sin(t*6+e.ph));pring(c,x-.5,y-.5,Math.max(hw,hh)+3,'#56B4E9',.35,t*2,1.2);c.globalAlpha=1}
  if(e.mag>0){c.globalAlpha=.8;for(const q of [-1,1])pline(c,x+q*(hw+2),y-3,x+q*(hw+2),y+2,'#ff5f7a',1.2);c.globalAlpha=1}
@@ -1749,7 +1788,7 @@ function vignette(){const key=CW+'x'+CH+'@'+K;if(VG&&VG.key===key)return VG.c;co
  const mx=CW/2,my=CH*.46,M=Math.hypot(CW,CH)/2,gr=g.createRadialGradient(mx,my,M*.38,mx,my,M*1.02);gr.addColorStop(0,'rgba(6,2,20,0)');gr.addColorStop(1,'rgba(6,2,20,.55)');g.fillStyle=gr;g.fillRect(0,0,CW,CH);
  g.fillStyle='rgba(6,2,20,.42)';for(let y=0;y<CH+3;y+=3)for(let x=(y/3)%2?1.5:0;x<CW+3;x+=3){const f=(Math.hypot((x-mx)/CW,(y-my)/CH)-.5)/.24;if(f<=0)continue;g.beginPath();g.arc(x,y,Math.min(1.25,f*1.1),0,6.2832);g.fill()}
  VG={key,c};return c}
-const PSP={bolt:'pbolt',fire:'pfire',ice:'pice',poison:'ppoison',shadow:'pshadow',stone:'pstone'};
+const PSP={bolt:'pbolt',fire:'pfire',ice:'pice',poison:'ppoison',shadow:'pshadow',stone:'pstone',sick:'psick'};
 function draw(){
  if(!G||!MP)return;
  const t=FX.rt,c=cx;RK=K;c.setTransform(K,0,0,K,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.imageSmoothingEnabled=false;c.clearRect(0,0,CW,CH);
@@ -1836,7 +1875,7 @@ function refreshBar(){
   const txt=un?String(D.cost):lockTxt(k);const c=b.querySelector('.c');if(c.textContent!==txt)c.textContent=txt}
  heroKey='';heroBtn();
 }
-const lockTxt=k=>{const w=unlockAt(k);return w<99?(!land&&innerWidth<360?'W ':'Wave ')+w:'Ch '+(chapOf(k)+1)};
+const lockTxt=k=>{const w=unlockAt(k);return w<99?(!land&&innerWidth<440&&!G.classic?'W ':'Wave ')+w:'Ch '+(chapOf(k)+1)};
 let heroKey='';
 function heroBtn(){const h=G&&G.hero;if(!h)return;const b=$('#bar .tb.hero');if(!b)return;const key=[h.lvl,Math.ceil(h.down),Math.round(h.hp/h.max*20),ui.hero].join('|');if(key===heroKey)return;heroKey=key;
  b.classList.toggle('sel',!!ui.hero);b.classList.toggle('down',h.down>0);b.querySelector('.c').textContent=h.down>0?Math.ceil(h.down)+'s':'Lv '+h.lvl;b.querySelector('.hp i').style.width=(h.down>0?0:Math.round(h.hp/h.max*100))+'%'}
@@ -1883,6 +1922,7 @@ function refreshUp(){
  else if(D.nova)info=`${ic('dmg',1)}${nf(s.dmg)} ${ic('ffwd',1)}${s.rate.toFixed(1)}/s · slow ${Math.round(s.slow*100)}%`;
  else if(D.summon)info=`${t.leg?'Champion'+(lvl(t,'more')?' + '+lvl(t,'more')+' guardian'+(lvl(t,'more')>1?'s':''):''):(1+lvl(t,'more'))+' guardian'+(lvl(t,'more')?'s':'')} · strength ${1+lvl(t,'guard')}`;
  else if(D.trap)info=`${ic('dmg',1)}${nf(s.dmg)} blast ${ic('range',1)}${s.range.toFixed(1)} · resets in ${(1/s.rate).toFixed(1)}s`;
+ else if(D.sick){const q=sickStats(t);info=`${ic('dmg',1)}${nf(s.dmg)}/s, up to ${nf(s.dmg*(1+Math.min(SICK.max,q.dur*SICK.grow)))} · lasts ${q.dur}s · infects ${q.n}, ${q.hops} jumps`}
  else if(D.mag)info=`${ic('dmg',1)}${nf(s.dmg)} ${ic('ffwd',1)}${s.rate.toFixed(1)}/s ${ic('range',1)}${s.range.toFixed(1)} · -${2+1.5*lvl(t,'strip')} armor`;
  else info=`${ic('dmg',1)}${nf(s.dmg)}${s.n>1?' ×'+s.n:''} ${ic('ffwd',1)}${s.rate.toFixed(1)}/s ${ic('range',1)}${s.range.toFixed(1)}`;
  if(G.adapt[t.k]>0)info+=` <span class="rs">${ic('shield',1)}-${Math.round(G.adapt[t.k]*100)}%</span>`;
@@ -1976,7 +2016,7 @@ $('#tHero').onclick=()=>{renderHero();openOv('oHero')};
 $('#tStats').onclick=()=>{renderStats();openOv('oStats')};
 const big=n=>n>=1e6?(n/1e6).toFixed(n>=1e7?0:1)+'M':n>=1e4?Math.round(n/1e3)+'k':Math.round(n).toLocaleString();
 function renderStats(){const M=META,tm=M.time>=3600?(M.time/3600).toFixed(1)+' h':Math.round(M.time/60)+' min',sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
- const box=[[M.games,'games started'],[M.waves,'waves cleared'],[M.wins,'Free Play wins'],[M.chaps,'chapters won'],[sum(M.kills),'monsters beaten'],[M.heads,'headshots'],[M.combos,'magic combos'],[M.shields,'shields broken'],[M.leaks,'hearts lost'],[M.saved+' / '+M.stolen,'stolen gold won back'],[M.heroKills,'beaten by your hero'],[M.heroKO,'times hero knocked out'],[M.earned,'star shards earned'],[tm,'time in battle']];
+ const box=[[M.games,'games started'],[M.waves,'waves cleared'],[M.wins,'Free Play wins'],[M.chaps,'chapters won'],[sum(M.kills),'monsters beaten'],[M.heads,'headshots'],[M.combos,'magic combos'],[M.shields,'shields broken'],[M.leaks,'hearts lost'],[M.saved+' / '+M.stolen,'stolen gold won back'],[M.heroKills,'beaten by your hero'],[M.heroKO,'times hero knocked out'],[M.sick||0,'monsters made sick'],[sum(M.built),'towers built'],[M.earned,'star shards earned'],[tm,'time in battle']];
  const top=ORDER.concat('hero').map(k=>[k,M.dmg[k]||0]).filter(q=>q[1]>0).sort((a,b)=>b[1]-a[1]),mx=top.length?top[0][1]:1;
  const row=(m,i)=>`<tr><td>${m.name}</td>${[0,1,2].map(d=>{const b=M.best[i+'-'+d];return `<td${b?'':' class="no"'}>${b?(b>=30?ic('crown',1):b):'-'}</td>`}).join('')}</tr>`;
  $('#stBody').innerHTML=`<div class="stg">${box.map(([v,l])=>`<div><b>${typeof v==='number'?big(v):v}</b><small>${l}</small></div>`).join('')}</div>`
@@ -2283,7 +2323,7 @@ requestAnimationFrame(frame);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 // test hooks
 window.__dc=drawCrystal;
-window.SG={META,spawn,addShards,boost,buyBoost,renderStats,renderHero,canBuild,buyLegend,isFly,ls,prefs,startReplay,xpTxt,get HPX(){return HPX},set HPX(v){HPX=v},WM,wmDraw,get G(){return G},get CS(){return CS},set CS(v){CS=v},CAMP,newCamp,startChapter,resumeCamp,openCamp,heroXP,unlockAt,loadGame,snapshot,get FX(){return FX},pop,hitStop,impStar,debris,get MP(){return MP},TW,EN,MAPS,newGame,build,upgrade,callWave,step,stats,sell,ui,refreshPanel};
+window.SG={infect,sickStats,META,spawn,addShards,boost,buyBoost,renderStats,renderHero,canBuild,buyLegend,isFly,ls,prefs,startReplay,xpTxt,get HPX(){return HPX},set HPX(v){HPX=v},WM,wmDraw,get G(){return G},get CS(){return CS},set CS(v){CS=v},CAMP,newCamp,startChapter,resumeCamp,openCamp,heroXP,unlockAt,loadGame,snapshot,get FX(){return FX},pop,hitStop,impStar,debris,get MP(){return MP},TW,EN,MAPS,newGame,build,upgrade,callWave,step,stats,sell,ui,refreshPanel};
 </script>
 </body>
 </html>
