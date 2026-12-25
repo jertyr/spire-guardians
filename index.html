@@ -25,11 +25,11 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 h1,h2,h3,.big,#bNext,#top,.tb .c,.ub .c,.uh button,.uh .nm b,.seg button,.mapb b,.sc td:nth-child(2),#eScore,#eBest,#credit,.tb.new::before{font-family:var(--px);-webkit-font-smoothing:none;font-weight:400;letter-spacing:0}
 #top b{font-weight:400}
 /* pixel buttons: dark outline, light top-left edge, dark bottom-right edge, notched corners */
-:is(#top button,.tb,.ub,.uh button,.big,.seg button,.mapb){--b:3px;border:0;border-radius:0;background:var(--btn);color:var(--ink);
+:is(#top button,.tb,.ub,.uh button,.big,.seg button,.mapb,.bst button,#clBtn){--b:3px;border:0;border-radius:0;background:var(--btn);color:var(--ink);
  box-shadow:inset 0 0 0 var(--b) var(--ol),inset var(--b) var(--b) 0 var(--b) var(--hi),inset calc(var(--b)*-1) calc(var(--b)*-1) 0 var(--b) var(--lo);
  clip-path:polygon(0 var(--b),var(--b) var(--b),var(--b) 0,calc(100% - var(--b)) 0,calc(100% - var(--b)) var(--b),100% var(--b),100% calc(100% - var(--b)),calc(100% - var(--b)) calc(100% - var(--b)),calc(100% - var(--b)) 100%,var(--b) 100%,var(--b) calc(100% - var(--b)),0 calc(100% - var(--b)))}
-:is(#top button,.tb,.ub,.uh button,.big,.seg button,.mapb):active{box-shadow:inset 0 0 0 var(--b) var(--ol),inset var(--b) var(--b) 0 var(--b) var(--lo);transform:translateY(1px)}
-:is(.tb,.ub,#top button,.uh button){--b:2px}
+:is(#top button,.tb,.ub,.uh button,.big,.seg button,.mapb,.bst button,#clBtn):active{box-shadow:inset 0 0 0 var(--b) var(--ol),inset var(--b) var(--b) 0 var(--b) var(--lo);transform:translateY(1px)}
+:is(.tb,.ub,#top button,.uh button,.bst button){--b:2px}
 .big:not(.alt),#bNext{--btn:#6b3fd0;--hi:#a98bff;--lo:#3a1f86;color:#fff}
 /* icons */
 .ic{display:inline-block;flex:none;vertical-align:middle;font-style:normal;width:calc(var(--iw)*var(--is,2)*1px);height:calc(var(--ih)*var(--is,2)*1px);background:var(--im) center/100% 100% no-repeat}
@@ -49,8 +49,9 @@ h1,h2,h3,.big,#bNext,#top,.tb .c,.ub .c,.uh button,.uh .nm b,.seg button,.mapb b
 #panel{grid-area:panel;padding:6px 8px 8px;display:flex;flex-direction:column;gap:7px;min-height:0;overflow:auto}
 #bNext{gap:5px;min-width:62px}
 #top #bNext:disabled{opacity:.45}
-#bar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
-@media (orientation:landscape){#bar{grid-template-columns:repeat(5,1fr)}}
+#bar{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+#bar.cl{grid-template-columns:repeat(7,1fr)}
+@media (orientation:landscape){#bar{grid-template-columns:repeat(6,1fr)}#bar.cl{grid-template-columns:repeat(5,1fr)}}
 .tb{position:relative;padding:5px 0;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
 .tb canvas,.uh canvas{width:32px;height:40px;flex:none}
 .tb .c{font-size:8px;color:var(--gold);height:11px;line-height:11px}
@@ -100,7 +101,7 @@ h1,h2,h3,.big,#bNext,#top,.tb .c,.ub .c,.uh button,.uh .nm b,.seg button,.mapb b
 /* phones held upright: slimmer controls so the map gets the room */
 @media (orientation:portrait) and (max-width:699px){
  #panel{padding:5px 7px 7px;gap:5px}
- #bar{gap:4px}.tb{padding:4px 0 3px}.tb canvas{width:28px;height:35px}
+ #bar{gap:4px}#bar:not(.cl) .tb.lock .c{font-size:5px}.tb{padding:4px 0 3px}.tb canvas{width:28px;height:35px}
  #upv{gap:5px}.uh{gap:4px}.uh canvas{width:24px;height:30px}.uh button{height:32px}
  .uh .nm b{font-size:9px;line-height:1.4}.uh .nm small{font-size:12px;line-height:1.3}
  #ug{gap:4px}
@@ -202,6 +203,48 @@ h1,h2,h3,.big,#bNext,#top,.tb .c,.ub .c,.uh button,.uh .nm b,.seg button,.mapb b
 .ctw span{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--ink);width:60px;line-height:1.2}
 .ctw small{color:var(--dim);font-size:10px}
 .best{font-family:var(--px);font-size:9px;line-height:1.6;color:#fff7b0 !important}
+.trow+.trow{margin-top:-2px}
+#credit{margin-bottom:14px}#ver{line-height:1.6;margin-bottom:6px}
+.tb.lock .c{white-space:nowrap}
+@media (orientation:landscape) and (max-height:560px){.tb.lock .c{font-size:5px}}
+/* two more buttons on the title: on shorter screens the picture and gaps shrink so they all fit */
+@media (max-height:700px){#titleArt{width:96px;height:96px;margin:-8px auto -6px}#oTitle .card{padding-top:12px;padding-bottom:8px}#oTitle .card h1{font-size:20px;margin:2px 0 8px}#oTitle .card p{margin:4px 0;font-size:13px}#oTitle .big{margin-top:7px;margin-bottom:7px;padding:11px 8px}#oTitle .trow{margin:7px 0}#oTitle .trow .big{margin:0;padding:8px 2px}}
+@media (orientation:landscape) and (max-height:480px){#titleArt{display:none!important}}
+/* star shards, hero boosts and stats */
+#hShards{display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--px);font-size:16px;color:#ffe9a0;text-shadow:0 2px 0 var(--ol);margin:0 0 4px}
+#hInfo{font-size:13px;margin:4px 0 10px}
+.bst{display:flex;align-items:center;gap:10px;padding:7px 8px 7px 10px;margin:0 0 5px;background:#1b1442;box-shadow:inset 0 0 0 2px #2a2160;text-align:left}
+.bst>div{flex:1;min-width:0}
+.bst b{display:block;font-family:var(--px);font-weight:400;font-size:9px;line-height:1.5;color:#fff}
+.bst small{display:block;color:var(--dim);font-size:12px;line-height:1.3}
+.bst .p{display:flex;gap:2px;margin-top:4px}
+.bst .p i{width:9px;height:5px;background:#342a6b;box-shadow:0 0 0 1px var(--ol)}
+.bst .p i.on{background:#ffd96a}
+.bst button{flex:none;width:66px;height:40px;font-family:var(--px);font-size:9px;display:flex;align-items:center;justify-content:center;gap:5px;color:#ffe9a0}
+.bst button:disabled{opacity:.45}
+.shl{color:#ffe9a0 !important;font-weight:700}.shl small{color:var(--dim);font-weight:400}
+#clBtn{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 10px;padding:9px 12px;text-align:left}
+#clBtn b{display:block;font-family:var(--px);font-weight:400;font-size:9px;line-height:1.6}
+#clBtn small{display:block;color:var(--dim);font-size:12px;line-height:1.3}
+#clBtn .sw{flex:none;width:34px;height:18px;background:#110c2b;box-shadow:0 0 0 2px var(--ol),inset 0 0 0 2px #3d3180;position:relative}
+#clBtn .sw::after{content:"";position:absolute;top:4px;left:4px;width:12px;height:10px;background:#8a84a8}
+#clBtn.on .sw{background:#5430b0}#clBtn.on .sw::after{left:18px;background:#ffd96a}
+.stg{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:0 0 4px}
+.stg div{background:#1b1442;box-shadow:inset 0 0 0 2px #2a2160;padding:8px 10px;text-align:left}
+.stg b{display:block;font-family:var(--px);font-weight:400;font-size:11px;line-height:1.4;color:#fff}
+.stg small{display:block;color:var(--dim);font-size:12px;line-height:1.3}
+#stBody h3{font-size:10px;line-height:1.5;color:#fff;text-align:left;margin:16px 0 7px}
+.stk{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.stk div{background:#1b1442;box-shadow:inset 0 0 0 2px #2a2160;padding:7px 2px 6px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;font-family:var(--px);font-size:8px;color:var(--gold)}
+.stb{display:flex;align-items:center;gap:8px;margin:0 0 4px;text-align:left;font-size:12px}
+.stb .ic{--is:1.3}.stb .nm{width:86px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stb .br{flex:1;height:8px;background:#110c2b;box-shadow:0 0 0 1px var(--ol)}.stb .br i{display:block;height:100%}
+.stb .v{width:44px;flex:none;text-align:right;font-family:var(--px);font-size:8px;color:var(--gold)}
+.stm{width:100%;border-collapse:collapse;font-size:13px}
+.stm th{font-weight:400;color:var(--dim);font-size:12px;padding:2px 4px;text-align:right}
+.stm td{padding:6px 4px;border-bottom:2px solid #2a2160;text-align:right;font-family:var(--px);font-size:9px;color:var(--gold)}
+.stm th:first-child,.stm td:first-child{text-align:left}.stm td:first-child{font-family:inherit;font-size:13px;color:var(--ink)}
+.stm .no{color:#55507a}
 .tb.hero{--btn:#4a3410;--hi:#c99a3a;--lo:#271a05}
 .tb.hero .c{color:#ffe9a0}
 .tb.hero.sel{--ol:#ffffff;--btn:#6a4a14}
@@ -236,17 +279,19 @@ h1,h2,h3,.big,#bNext,#top,.tb .c,.ub .c,.uh button,.uh .nm b,.seg button,.mapb b
   <canvas id="titleArt" width="32" height="32"></canvas>
   <h1>Spire<br>Guardians</h1>
   <div id="credit">Made by Jack T</div>
-  <div id="ver">Version 20</div>
+  <div id="ver">Jerry's version 1, from Jack's version 20</div>
   <p>Shadow monsters are coming for the Crystal Spire. Build magic towers to stop them!</p>
   <button class="big" id="tCamp"><i class="ic i-flag"></i>Campaign</button>
   <button class="big alt" id="tCont" style="display:none"><i class="ic i-resume"></i>Continue</button>
   <button class="big alt" id="tPlay"><i class="ic i-play"></i>Free Play</button>
+  <div class="trow"><button class="big alt" id="tHero"></button><button class="big alt" id="tStats"><i class="ic i-chart"></i>Stats</button></div>
   <div class="trow"><button class="big alt" id="tScores"><i class="ic i-trophy"></i>Scores</button><button class="big alt" id="tHelp"><i class="ic i-book"></i>Help</button><button class="big alt" id="tSnd"></button></div>
  </div></div>
 
  <div class="ov" id="oMap"><div class="card">
   <h2>Choose a Map</h2>
   <div class="seg" id="diffSeg"><button data-d="0"><i class="ic i-easy"></i>Easy</button><button data-d="1" class="on"><i class="ic i-normal"></i>Normal</button><button data-d="2"><i class="ic i-hard"></i>Hard</button></div>
+  <button id="clBtn" aria-pressed="false"></button>
   <div class="maps" id="mapList"></div>
   <button class="big alt" data-back><i class="ic i-back"></i>Back</button>
  </div></div>
@@ -292,9 +337,20 @@ h1,h2,h3,.big,#bNext,#top,.tb .c,.ub .c,.uh button,.uh .nm b,.seg button,.mapb b
    <li>Don't let monsters reach the Crystal Spire. In Free Play you have 20 lives and one second chance.</li>
    <li>New towers unlock every 2 waves.</li>
   </ul>
+  <h3><i class="ic i-sshard"></i>New in Jerry's version</h3>
+  <ul>
+   <li><i class="ic i-sshard x1"></i> <b>Star shards:</b> you earn some every game, even when you lose. Spend them under <b>Hero</b> on the title screen. Every boost is small, and it lasts for good.</li>
+   <li><i class="ic i-hero0 x1"></i> The <b>Spire Knight</b> now fights in Free Play too. It starts at level 1 each game and learns faster.</li>
+   <li><i class="ic i-t-trap x1"></i> The <b>Rune Trap</b> goes <b>on the road</b>. It blows up when a monster steps on it, then needs a few seconds to reset.</li>
+   <li><i class="ic i-t-magnet x1"></i> The <b>Magnet</b> pulls bats down so Stone Golem and Rune Traps can hit them, and rips off armor and shields.</li>
+   <li><i class="ic i-thief0 x1"></i> A <b>Thief</b> takes your gold, not your hearts. Beat it on its way back to the portal and you get the gold back.</li>
+   <li><i class="ic i-shield0 x1"></i> A <b>Shieldbearer</b> takes most of the hits for monsters right behind it. A blue ring shows who is covered.</li>
+   <li><b>Twin Gates</b> has two portals. The roads meet in the middle, so that is a good spot for your best towers.</li>
+   <li><b>Classic</b> (on the map screen) turns all of this off, so you can compare scores with Jack.</li>
+  </ul>
   <h3><i class="ic i-flag"></i>Campaign</h3>
   <ul>
-   <li>Six chapters, each on its own map with its own problem to beat: invisible monsters, tough and fast monsters, bats that fly around your towers, splitters and healers, and then the Shadow Titan.</li>
+   <li>Seven chapters, each on its own map with its own problem to beat: invisible monsters, tough and fast monsters, bats that fly around your towers, splitters and healers, two roads at once, and then the Shadow Titan.</li>
    <li>Your <b>hearts</b> carry on from chapter to chapter: 60 on Easy, 40 on Normal, 20 on Hard. Lose them all and you play that chapter again. <b>Elite</b> gives you 20 hearts for the whole campaign and no retries!</li>
    <li><i class="ic i-heart x1"></i> Hearts you lose wait on the map at the chapter where you lost them (not on Elite). Replay that chapter without losing a heart to <b>win them back</b>. A replay uses your real hearts, so any you lose there wait there too. You can use every tower you have unlocked so far.</li>
    <li><i class="ic i-hero0 x1"></i> Your hero, the <b>Spire Knight</b>, fights by your side. Tap its button next to your towers, then tap the map to move it. Standing on the road, it holds up one monster at a time (more as it levels up). It starts out weak. It levels up over the whole campaign, and you can replay cleared chapters to train it. It learns new powers: <b>Shockwave</b>, <b>Rally</b>, <b>Hero's Eye</b> (sees invisible monsters) and <b>Blade Storm</b>. It looks tougher as it levels up, and at level 10 it turns into its golden <b>Final Form</b> and heals all the way.</li>
@@ -317,6 +373,20 @@ h1,h2,h3,.big,#bNext,#top,.tb .c,.ub .c,.uh button,.uh .nm b,.seg button,.mapb b
   <button class="big" data-back><i class="ic i-back"></i>Back</button>
  </div></div>
 
+ <div class="ov" id="oHero"><div class="card">
+  <h2><i class="ic i-hero0"></i>Your Hero</h2>
+  <div id="hShards"></div>
+  <p id="hInfo">Clear waves to earn star shards, win or lose. Spend them here to make the Spire Knight a little stronger for good.</p>
+  <div id="hList"></div>
+  <button class="big alt" data-back><i class="ic i-back"></i>Back</button>
+ </div></div>
+
+ <div class="ov" id="oStats"><div class="card">
+  <h2><i class="ic i-chart"></i>Stats</h2>
+  <div id="stBody"></div>
+  <button class="big alt" data-back><i class="ic i-back"></i>Back</button>
+ </div></div>
+
  <div class="ov" id="oRetry"><div class="card">
   <h2><i class="ic i-crystal"></i>Second Chance!</h2>
   <p>The crystal is cracking... but it has one last burst of magic! Monsters get blasted back and you get 10 lives.</p>
@@ -328,6 +398,7 @@ h1,h2,h3,.big,#bNext,#top,.tb .c,.ub .c,.uh button,.uh .nm b,.seg button,.mapb b
   <p id="eMsg"></p>
   <p id="eScore"></p>
   <p id="eBest"></p>
+  <div id="eShard"></div>
   <button class="big" id="eAgain"><i class="ic i-restart"></i>Play Again</button>
   <button class="big alt" id="eTitleB"><i class="ic i-home"></i>Title</button>
  </div></div>
@@ -350,6 +421,8 @@ const MAPS=[
  {name:'Void Spiral',stars:5,hp:1.4,sc:1.6,pts:[[2,-1],[2,4],[9,4],[9,9],[5,9],[5,12]],g1:'#0d0b22',g2:'#050414',path:'#2a2152',edge:'#7a7cff',deco:'#9a8cff',blurb:'The shortest road. Good luck!'},
  // campaign only
  {name:"Titan's Throne",stars:5,hp:1.3,sc:1.6,camp:1,pts:[[6,-1],[6,2],[1,2],[1,6],[10,6],[10,10],[4,10],[4,12]],g1:'#2a0f1c',g2:'#160610',path:'#4a2238',edge:'#ff5f7a',deco:'#ff8fa3',blurb:'Where the Shadow Titan waits.'},
+ // Jerry's version: two portals, two roads of the same length that meet in the middle (jt: not in Classic)
+ {name:'Twin Gates',stars:4,hp:1.25,sc:1.5,jt:1,merge:[6,8],pts:[[1,-1],[1,2],[4,2],[4,5],[1,5],[1,8],[6,8],[6,10],[2,10],[2,12],[6,12]],pts2:[[11,-1],[11,2],[8,2],[8,5],[11,5],[11,8],[6,8],[6,10],[2,10],[2,12],[6,12]],g1:'#10283a',g2:'#091722',path:'#38476b',edge:'#ffb84d',deco:'#ffd27a',blurb:'Two portals! The roads meet in the middle.'},
 ];
 const DIFFS=[{name:'Easy',hp:.6,gold:1.3,start:1.25,sc:.6},{name:'Normal',hp:1,gold:1,sc:1},{name:'Hard',hp:1.35,gold:.9,sc:1.6}];
 
@@ -367,6 +440,9 @@ const TW={
  wind:{name:'Wind',cost:130,unlock:17,col:'#9ff0e0',range:2.4,rate:.5,dmg:6,proj:7,push:1.2,pierce:3,desc:'Blows monsters back down the road.'},
  rune:{name:'Rune Circle',cost:150,unlock:19,col:'#ff9ad5',range:1.6,aura:1,desc:'Boosts nearby towers, or helps them see invisible monsters.'},
  summon:{name:'Summoner',cost:160,unlock:21,col:'#56e39f',range:2,summon:1,desc:'Calls guardians that block the road near it.'},
+ // Jerry's version (jt: not in Classic)
+ trap:{name:'Rune Trap',cost:90,unlock:4,col:'#ff8a3c',range:.95,rate:.22,dmg:44,trap:1,ground:1,jt:1,desc:'Goes ON the road. Blows up under monsters, even invisible ones, then resets.'},
+ magnet:{name:'Magnet',cost:110,unlock:6,col:'#ff4d5e',range:2.1,rate:.45,dmg:6,mag:1,jt:1,desc:'Pulls bats down to the ground and rips off armor and shields.'},
 };
 const ORDER=Object.keys(TW);
 for(const k of ORDER)TW[k].k=k;
@@ -393,9 +469,14 @@ const UPG={
  head:{n:'Headshot',e:'skull',d:'Crits hit even harder: +15× damage.'},
  cloud:{n:'Poison cloud',e:'cloud',d:'Shots leave a cloud that poisons monsters in it.'},
  focus:{n:'Focus',e:'sparkle',d:'The laser powers up faster and higher on one monster.'},
+ chill:{n:'Frost Rune',e:'freeze',d:'The blast freezes monsters. Fire and Stone can shatter them!'},
+ twin:{n:'Extra blast',e:'multi',d:'Blows up one more time before it has to reset.'},
+ strip:{n:'Rip Armor',e:'shield',d:'Pulls off more armor and tears shields apart faster.'},
+ crush:{n:'Crush',e:'dmg',d:'Slams monsters to the ground: more damage and a short stun.'},
 };
 // some towers word a shared upgrade their own way
 const UPGX={sniper:{crit:{n:'Steady aim',e:'crit',d:'+10% chance to CRIT.'},pierce:{n:'Pierce',e:'pierce',d:'The bullet flies on through one more monster.'}},
+ trap:{speed:{n:'Quick reset',e:'ffwd',d:'Gets ready again sooner.'},range:{n:'Big blast',e:'range',d:'A bigger explosion.'}},
  sun:{multi:{n:'More beams',e:'multi',d:'Fires one more laser at a second monster.'},pierce:{n:'Pierce',e:'pierce',d:'The laser also burns monsters behind its target.'}}};
 const UG=(k,u)=>(UPGX[k]&&UPGX[k][u])||UPG[u];
 // each tower: core upgrades anyone can buy, plus two paths. Buying one path locks the other.
@@ -413,6 +494,8 @@ const UPS={
  gold:{core:['cash','lucky','range'],path:[]},
  rune:{core:['range'],path:['power','sight']},
  summon:{core:['range','quick'],path:['guard','more']},
+ trap:{core:['dmg','speed','range'],path:['chill','twin']},
+ magnet:{core:['dmg','speed','range'],path:['strip','crush']},
 };
 const upsFor=k=>UPS[k].core.concat(UPS[k].path);
 const isPath=(k,u)=>UPS[k].path.includes(u);
@@ -434,6 +517,8 @@ const LEG={
  wind:{n:'Tornado',d:'Every 5s a tornado runs back down the road, pushing monsters.'},
  rune:{n:'Ley Nexus',d:'Bigger circle: +80% speed and damage, and towers see invisible.'},
  summon:{n:'Champion',d:'A guardian becomes a huge Champion that smashes all near it.'},
+ trap:{n:'Eruption',d:'A much bigger blast that leaves burning lava on the road.'},
+ magnet:{n:'Black Hole',d:'Every 7s it drags all monsters near it back and holds them.'},
 };
 const legCost=t=>Math.round((400+4*TW[t.k].cost)/50)*50;
 const legNeed=t=>t.k==='gold'?'cash':pathOf(t);
@@ -450,6 +535,9 @@ const EN={
  mini:{name:'Mini Splitter',hp:16,spd:1.35,gold:2,lives:1,r:.19,col:'#2fd3a0',atk:3,info:''},
  heal:{name:'Healer',hp:50,spd:.9,gold:7,lives:1,r:.29,col:'#7dffa0',heal:1,atk:4,info:'Heals monsters near it. Beat it first!'},
  inv:{name:'Invisible',hp:40,spd:1.2,gold:6,lives:1,r:.26,col:'#bfaeff',inv:1,atk:6,info:'Flickers in and out. Shadow Curse towers can always see it!'},
+ // Jerry's version (jt: not in Classic)
+ thief:{name:'Thief',hp:44,spd:1.55,gold:8,lives:0,r:.25,col:'#c98f66',thief:1,atk:5,jt:1,info:'Grabs your gold at the crystal and runs back to the portal. Beat it to get the gold back!'},
+ shield:{name:'Shieldbearer',hp:75,spd:.8,gold:9,lives:2,r:.34,col:'#56B4E9',shield:1,armor:1,atk:12,jt:1,info:'Its shield blocks shots at monsters right behind it. Explosions, poison and traps get around it, and a Magnet rips it off.'},
  boss:{name:'Shadow Titan',hp:2400,spd:.33,gold:250,lives:10,r:.6,col:'#ff3d6e',armor:5,boss:1,atk:120,info:'The final boss on wave 30!'},
 };
 const TRAITS={
@@ -478,13 +566,17 @@ function applyTrait(e,tr,boss){e.trait=tr;
 const bossName=()=>G.bossTrait&&TRAITS[G.bossTrait]?TRAITS[G.bossTrait].boss:EN.boss.name;
 // the Phantom Titan gets no tip on purpose: players work out for themselves how to see it
 const bossInfo=()=>G.bossTrait==='phantom'?'':G.bossTrait&&TRAITS[G.bossTrait]?TRAITS[G.bossTrait].info:'The final boss. Huge and armored!';
-const DEBUT={blob:1,imp:3,bat:5,brute:7,ghost:9,split:11,inv:15,heal:17};
-const UNIT={blob:1,imp:.7,bat:1.2,brute:3.5,ghost:1.3,split:2,heal:2.5,inv:2};
-const GAP={blob:.8,imp:.45,bat:.5,brute:1.6,ghost:.9,split:1.2,heal:1.5,inv:1};
+const DEBUT={blob:1,imp:3,bat:5,brute:7,ghost:9,split:11,inv:15,heal:17,thief:13,shield:19};
+const UNIT={blob:1,imp:.7,bat:1.2,brute:3.5,ghost:1.3,split:2,heal:2.5,inv:2,thief:2.2,shield:3.5};
+const GAP={blob:.8,imp:.45,bat:.5,brute:1.6,ghost:.9,split:1.2,heal:1.5,inv:1,thief:1.6,shield:2};
+// a Shieldbearer's shield: its strength (times the monster's health), how far behind it covers, how much it takes for them
+const SHD_={k:1.5,back:1.5,cut:.75};
+const isFly=e=>!!e.def.fly&&!(e.mag>0);// a Magnet pulls flying monsters down
+const DEBUT1=DEBUT,DEBUT0=Object.fromEntries(Object.entries(DEBUT).filter(([k])=>!EN[k].jt));// Classic keeps Jack's monsters
 const TARG=['First','Last','Strong','Close'];
 
 // ---------------- campaign ----------------
-// Six chapters on their own maps, each with its own problem to beat. Hearts and the hero carry on from chapter to
+// Seven chapters on their own maps, each with its own problem to beat. Hearts and the hero carry on from chapter to
 // chapter. off: how much stronger the monsters are than in Free Play's first wave. tw: towers and the wave of the
 // chapter they arrive on (towers from earlier chapters are there from the start). mon: monsters and their first wave
 const CAMP=[
@@ -492,13 +584,16 @@ const CAMP=[
   boss:{type:'brute',trait:'armored',name:'Iron Brute'},goal:'Monsters are coming for the Crystal Spire! Build towers next to the road, upgrade them, and stop 10 waves.'},
  {n:'The Unseen',tag:'Invisible monsters',map:1,waves:10,off:5,gold:525,amt:1.3,tw:{shadow:1,rune:2,poison:6},mon:{blob:1,inv:2,ghost:4,imp:5},focus:['inv','ghost'],el:['phantom'],elFrom:5,fog:1,
   boss:{type:'ghost',trait:'phantom',name:'Phantom King'},goal:'These monsters are <b>invisible</b> most of the time, and towers only hit what they can see. <b>Shadow Curse</b> always sees them. A <b>Rune Circle</b> with <b>True Sight</b> helps towers near it see them too.'},
- {n:'Stampede',tag:'Tough and fast monsters',map:2,waves:10,tough:[0.75, 1.15],off:9,gold:800,amt:1.3,tw:{stone:1,wind:4},mon:{imp:1,brute:1,blob:3,split:7},focus:['imp','brute'],el:['swift','tough'],elFrom:3,rush:1.15,
+ {n:'Stampede',tag:'Tough and fast monsters',map:2,waves:10,tough:[0.75, 1.15],off:9,gold:800,amt:1.3,tw:{stone:1,wind:4,trap:2},mon:{imp:1,brute:1,blob:3,split:7},focus:['imp','brute'],el:['swift','tough'],elFrom:3,rush:1.15,
   boss:{type:'brute',trait:'swift',name:'Stampede King'},goal:'Tough and <b>fast</b> monsters charge in! Slow them with <b>Frost Nova</b>, stun them with <b>Stone Golem</b> and blow them back with <b>Wind</b>.'},
- {n:'Bat Storm',tag:'Bats that fly around towers',map:3,waves:10,tough:[0.5, 2],off:12,gold:1150,amt:1.3,tw:{sun:3},mon:{bat:1,blob:1,imp:4,ghost:6},focus:['bat'],el:['tough','swift'],elFrom:5,dodge:1,
-  boss:{type:'bat',trait:'tough',name:'Bat Queen'},goal:'Bats fly <b>around your towers</b> to reach the crystal! Spread towers all over the map, and use far-shooting towers and <b>Lightning</b> to catch them.'},
+ {n:'Bat Storm',tag:'Bats that fly around towers',map:3,waves:10,tough:[0.5, 2],off:12,gold:1150,amt:1.3,tw:{sun:3,magnet:1},mon:{bat:1,blob:1,imp:4,ghost:6},focus:['bat'],el:['tough','swift'],elFrom:5,dodge:1,
+  boss:{type:'bat',trait:'tough',name:'Bat Queen'},goal:'Bats fly <b>around your towers</b> to reach the crystal! Spread towers all over the map, use far-shooting towers and <b>Lightning</b>, and pull bats down with a <b>Magnet</b>.'},
  {n:'The Hive',tag:'Splitters, healers, spawners',map:4,waves:10,tough:[0.7, 1.3],off:14,gold:1600,amt:1.25,tw:{summon:1},mon:{split:1,heal:2,blob:1,brute:4,inv:6},focus:['split'],el:['brood','blink','hex'],elFrom:3,
   boss:{type:'split',trait:'brood',name:'Hive Mother'},goal:'Splitters, healers and spawners fill the road. Beat the <b>healers</b> first, and use towers that hit lots of monsters at once.'},
- {n:"Titan's Throne",tag:'The final boss',map:5,waves:12,bossHp:0.65,tough:[1, 1.25],off:17,gold:2800,amt:1.2,tw:{},mon:{blob:1,imp:1,brute:1,ghost:2,bat:3,split:4,heal:5,inv:6},focus:[],el:['armored','swift','phantom','brood','tough','blink','hex'],elFrom:2,final:1,
+ // Jerry's version
+ {n:'Twin Gates',tag:'Two roads, thieves and shields',map:6,waves:10,tough:[0.7, 1.2],off:15,gold:2100,amt:1.25,tw:{},mon:{blob:1,imp:1,shield:2,thief:3,brute:4,ghost:5,heal:6},focus:['shield','thief'],el:['tough','swift','blink','hex'],elFrom:4,
+  boss:{type:'shield',trait:'tough',name:'Gate Warden'},goal:'<b>Two portals</b> are open, and the roads meet in the middle. <b>Shieldbearers</b> block shots for the monsters behind them: use explosions, <b>Rune Traps</b> or a <b>Magnet</b>. <b>Thieves</b> grab your gold and run. Stop them before they get back to a portal!'},
+ {n:"Titan's Throne",tag:'The final boss',map:5,waves:12,bossHp:0.65,tough:[1, 1.25],off:17,gold:2800,amt:1.2,tw:{},mon:{blob:1,imp:1,brute:1,ghost:2,bat:3,split:4,heal:5,inv:6,shield:4,thief:7},focus:[],el:['armored','swift','phantom','brood','tough','blink','hex'],elFrom:2,final:1,
   goal:'Every kind of monster, and then the <b>Shadow Titan</b> itself on wave 12. Use everything you have learned!'},
 ];
 const CAMPD=[{n:'Easy',d:0,hearts:60,ic:'easy',info:'60 hearts for the whole campaign. Lose them all and you play that chapter again.'},
@@ -511,13 +606,43 @@ const HPOW={2:{n:'Shockwave',d:'Every few seconds a blast stuns monsters close b
 const XPN=[0,0,80,210,390,620,900,1230,1610,2040,2520];// XP needed for each level
 const xpTxt=xp=>{const L=heroLvl(xp);return L>=10?'MAX':`${Math.floor(xp)}/${XPN[L+1]} XP`};
 const heroLvl=xp=>{let L=1;while(L<10&&xp>=XPN[L+1])L++;return L};
-const heroMax=L=>Math.round(HERO.hp*(1+.3*(L-1))*(L>=10?1.5:1));
-const heroDmg=h=>HERO.dmg*(1+.6*(h.lvl-1))*(h.lvl>=10?1.5:1);// weak at first: training it up matters
+const heroMax=L=>Math.round(HERO.hp*(1+.3*(L-1))*(L>=10?1.5:1)*boost('armor'));
+const heroDmg=h=>HERO.dmg*(1+.6*(h.lvl-1))*(h.lvl>=10?1.5:1)*boost('sword');// weak at first: training it up matters
 
 // ---------------- prefs / storage ----------------
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const prefs=Object.assign({mute:false,diff:1},ls.get('sg.prefs',{}));
 const savePrefs=()=>ls.set('sg.prefs',prefs);
+
+// ---------------- Jerry's version: star shards and lifetime stats ----------------
+// META is kept for good, over every game: shards to spend, the hero's permanent boosts, and the numbers on the Stats page
+const META=Object.assign({v:1,shards:0,earned:0,up:{},games:0,wins:0,chaps:0,waves:0,time:0,kills:{},dmg:{},built:{},best:{},heads:0,combos:0,leaks:0,shields:0,stolen:0,saved:0,heroKills:0,heroKO:0},ls.get('sg.meta',{}));
+const metaSave=()=>ls.set('sg.meta',META);
+// permanent hero boosts: 10 small steps each, and every step costs one shard more than the last
+const BOOSTS={
+ sword:{n:'Sharper Sword',e:'dmg',d:'hero damage'},
+ armor:{n:'Thicker Armor',e:'shield',d:'hero health'},
+ blade:{n:'Quick Blade',e:'ffwd',d:'swing speed'},
+ boots:{n:'Swift Boots',e:'range',d:'walking speed'},
+ wind2:{n:'Second Wind',e:'restart',d:'faster comeback'},
+ wisdom:{n:'Wisdom',e:'book',d:'hero XP'},
+};
+const BSTEP=.02,BMAX=10,boostLvl=k=>META.up[k]||0,boostCost=k=>2+boostLvl(k);
+const boost=k=>G&&G.classic?1:1+BSTEP*boostLvl(k);// Classic turns every boost off
+function buyBoost(k){const c=boostCost(k);if(boostLvl(k)>=BMAX||META.shards<c)return false;META.shards-=c;META.up[k]=boostLvl(k)+1;metaSave();return true}
+// shards come from clearing waves (later waves give more), so a lost game still pays
+function addShards(n){if(!G)return 0;G.shF=(G.shF||0)+n;const w=Math.floor(G.shF+1e-6);if(w>0){G.shF-=w;G.shards=(G.shards||0)+w;META.shards+=w;META.earned+=w}return w}
+function metaWave(w){
+ for(const k in G.dmgBy)META.dmg[k]=(META.dmg[k]||0)+G.dmgBy[k];
+ META.waves++;META.time+=Math.max(0,G.t-(G.tm||0));G.tm=G.t;
+ if(G.camp==null){const key=G.map+'-'+G.diff;META.best[key]=Math.max(META.best[key]||0,G.cleared)}
+ const n=addShards((.25+.01*w.n)*[.8,1,1.3][G.diff]*(G.rep?.5:1)*(w.big?1.5:1));
+ if(n){addText(MP.end.x,MP.end.y-1.9,'+'+n+' star shard'+(n>1?'s':''),'#ffe9a0',1.6);sparkle(MP.end.x,MP.end.y-.6,'#ffd96a',8)}
+ metaSave()}
+// end of a game: what is left in the damage counter, plus a win bonus
+function metaEnd(win){for(const k in G.dmgBy)META.dmg[k]=(META.dmg[k]||0)+G.dmgBy[k];G.dmgBy={};META.time+=Math.max(0,G.t-(G.tm||0));G.tm=G.t;
+ if(win){if(G.camp==null)META.wins++;else META.chaps++;addShards(G.camp==null?5:G.rep?1:3)}else if(G.cleared>=2)addShards(1);metaSave()}
+const shardLine=()=>G&&G.shards?`<p class="shl">${ic('sshard',1)} +${G.shards} star shard${G.shards>1?'s':''} <small>(${META.shards} to spend)</small></p>`:'';
 
 // ---------------- sound ----------------
 let AC=null;const lastS={};
@@ -552,6 +677,9 @@ const SFX={
  lose:(a,t)=>{[392,330,262,196].forEach((f,i)=>osc(a,t+i*.2,'triangle',f,0,.35,.07))},
  sell:(a,t)=>osc(a,t,'square',880,440,.12,.03),
  no:(a,t)=>osc(a,t,'square',180,140,.12,.04),
+ magnet:(a,t)=>{osc(a,t,'sine',90,220,.22,.06);osc(a,t+.02,'triangle',440,180,.16,.02)},
+ clang:(a,t)=>{osc(a,t,'square',1250,1180,.22,.04);osc(a,t,'triangle',2110,1900,.3,.04);noise(a,t,.08,.08,8000)},
+ steal:(a,t)=>{[880,740,622,523].forEach((f,i)=>osc(a,t+i*.05,'square',f,0,.08,.035))},
  // True Sight: a deep brass swell ("BWAAA")
  eye:(a,t)=>{for(const [f,v] of [[55,.08],[82.4,.06],[110,.045],[164.8,.03]]){const o=a.createOscillator(),lp=a.createBiquadFilter(),g=a.createGain();o.type='sawtooth';o.frequency.setValueAtTime(f*.96,t);o.frequency.linearRampToValueAtTime(f,t+.3);
   lp.type='lowpass';lp.frequency.setValueAtTime(250,t);lp.frequency.linearRampToValueAtTime(1500,t+.35);lp.frequency.exponentialRampToValueAtTime(380,t+1.5);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.12);g.gain.setValueAtTime(v,t+.75);g.gain.exponentialRampToValueAtTime(.0008,t+1.6);
@@ -567,19 +695,23 @@ addEventListener('pointerdown',()=>au(),{passive:true});
 // ---------------- map ----------------
 let MP=null;
 function buildMap(i){
- const M=MAPS[i],path=new Set();
- for(let k=0;k<M.pts.length-1;k++){let [x,y]=M.pts[k];const [x1,y1]=M.pts[k+1],dx=Math.sign(x1-x),dy=Math.sign(y1-y);
+ const M=MAPS[i],path=new Set(),lines=[M.pts].concat(M.pts2?[M.pts2]:[]);
+ for(const LN of lines)for(let k=0;k<LN.length-1;k++){let [x,y]=LN[k];const [x1,y1]=LN[k+1],dx=Math.sign(x1-x),dy=Math.sign(y1-y);
   for(;;){if(x>=0&&y>=0&&x<COLS&&y<ROWS)path.add(x+','+y);if(x===x1&&y===y1)break;x+=dx;y+=dy}}
- const pts=M.pts.map(([x,y])=>({x:x+.5,y:y+.5}));const segs=[];let L=0;
- for(let k=0;k<pts.length-1;k++){const a=pts[k],b=pts[k+1],l=Math.hypot(b.x-a.x,b.y-a.y);segs.push({a,b,l,s:L});L+=l}
- const end=pts[pts.length-1],start=pts[0];
+ const roads=lines.map(LN=>{const pts=LN.map(([x,y])=>({x:x+.5,y:y+.5})),segs=[];let l0=0;
+  for(let k=0;k<pts.length-1;k++){const a=pts[k],b=pts[k+1],l=Math.hypot(b.x-a.x,b.y-a.y);segs.push({a,b,l,s:l0});l0+=l}return{pts,segs,len:l0,start:pts[0]}});
+ const {pts,segs,len:L}=roads[0],end=pts[pts.length-1],start=pts[0];
+ // where the roads join: past this point both roads are the same (distances match because the roads are equally long)
+ let merge=0;if(M.pts2){const sg=segs.find(s=>s.b.x===M.merge[0]+.5&&s.b.y===M.merge[1]+.5);merge=sg.s+sg.l}
  const R=rng(i*977+13),deco=new Map();let tries=0;
  while(deco.size<10&&tries++<500){const c=R()*COLS|0,r=R()*ROWS|0,key=c+','+r;if(path.has(key)||deco.has(key))continue;if(Math.abs(c+.5-end.x)<2&&Math.abs(r+.5-end.y)<2)continue;deco.set(key,R()<.6?0:1)}
- const samples=[];for(let d=.5;d<L;d+=.1)samples.push({d,...posOn(segs,d)});
- return {i,M,path,pts,segs,len:L,end,start,flyLen:Math.hypot(end.x-start.x,end.y-start.y),deco,samples};
+ const samples=[];roads.forEach((r,rd)=>{for(let d=.5;d<(rd?merge:L);d+=.1)samples.push({d,rd,...posOn(r.segs,d)})});
+ return {i,M,path,pts,segs,roads,merge,len:L,end,start,flyLen:Math.hypot(end.x-start.x,end.y-start.y),deco,samples};
 }
 function posOn(segs,d){for(const s of segs){if(d<=s.s+s.l){const f=(d-s.s)/s.l;return{x:s.a.x+(s.b.x-s.a.x)*f,y:s.a.y+(s.b.y-s.a.y)*f}}}const s=segs[segs.length-1];return{x:s.b.x,y:s.b.y}}
-const posAt=d=>posOn(MP.segs,Math.max(0,d));
+const posAt=(d,rd=0)=>posOn((MP.roads[rd]||MP.roads[0]).segs,Math.max(0,d));
+// same stretch of road? (monsters on the other road can't be blocked or hit by things on this one)
+const sameRoad=(e,rd,d)=>MP.roads.length<2||(e.road||0)===(rd||0)||(e.d>=MP.merge-.3&&d>=MP.merge-.3);
 
 // ---------------- game state ----------------
 let G=null,EID=0,TID=0;
@@ -595,26 +727,28 @@ const toughAt=n=>{const C=CHP(),t=C.tough;return t?t[0]+(t[1]-t[0])*Math.max(0,M
 const LAST=()=>G.camp!=null?CAMP[G.camp].waves:30;
 const effW=()=>G.wave+(G.off||0);// how strong this wave's monsters are
 // the wave a tower unlocks on (99: not in this chapter)
-function unlockAt(k){if(G.camp==null)return TW[k].unlock;if(G.rep&&CS&&CS.unl&&CS.unl.includes(k))return 1;for(let j=0;j<(G.rep&&CS?CS.ch:G.camp);j++)if(CAMP[j].tw[k])return 1;return CAMP[G.camp].tw[k]||99}
+function unlockAt(k){if(G.camp==null)return G.classic&&TW[k].jt?99:TW[k].unlock;if(G.rep&&CS&&CS.unl&&CS.unl.includes(k))return 1;for(let j=0;j<(G.rep&&CS?CS.ch:G.camp);j++)if(CAMP[j].tw[k])return 1;return CAMP[G.camp].tw[k]||99}
 const chapOf=k=>CAMP.findIndex(C=>C.tw[k]);
 function mkHero(xp){const p=posAt(MP.len-2.2),L=heroLvl(xp);return{x:p.x,y:p.y,tx:p.x,ty:p.y,xp,lvl:L,max:heroMax(L),hp:heroMax(L),cd:0,sw:0,sk:3,down:0,face:-1,walk:0,calm:9}}
 // o (campaign): {ch,cd,hearts,score,seen,xp}
 function newGame(mapI,diff,o){
  MP=buildMap(mapI);
- G={map:mapI,diff,gold:300,lives:20,wave:0,cleared:0,retry:false,score:0,speed:1,over:false,t:0,
+ G={classic:!!prefs.classic&&!o,shards:0,shF:0,map:mapI,diff,gold:300,lives:20,wave:0,cleared:0,retry:false,score:0,speed:1,over:false,t:0,
   towers:[],enemies:[],waves:[],proj:[],parts:[],texts:[],bolts:[],booms:[],zones:[],
   unl:Object.keys(TW).filter(k=>TW[k].unlock<=1),seen:{},dmgBy:{},share:{},adapt:{},flash:0,seed:1+(Math.random()*1e6|0),bossTrait:Math.random()<.35?'classic':TRAITK[Math.random()*TRAITK.length|0]};
  ui.fresh.clear();
  if(o){const C=CAMP[o.ch];Object.assign(G,{camp:o.ch,cd:o.cd,rep:!!o.rep,off:C.off,gold:Math.round(C.gold*(DIFFS[diff].start||1)/5)*5,lives:o.hearts,score:o.score||0,seen:Object.assign({},o.seen)});G.unl=ORDER.filter(k=>unlockAt(k)<=1);G.hero=mkHero(o.xp||0);G.xp0=o.xp||0;
   if(!o.rep)campUnl(G.unl);
   if(o.ch>0&&!o.rep)for(const k in C.tw)if(C.tw[k]===1)ui.fresh.add(k)}
+ else if(!G.classic){G.hero=mkHero(0);G.xp0=0}// Jerry's version: the hero fights in Free Play too
+ META.games++;
  ui.buildSel=null;ui.preview=null;ui.sel=null;ui.hero=false;fxReset();popClear();
  {const r=$('#pRestart');r.innerHTML=ic('restart')+(o?(o.rep?'Restart Replay':'Restart Chapter'):'Restart Map');r.style.display=o&&o.cd===3&&!o.rep?'none':''}
  resize();buildBar();refreshPanel();reservePanel(true);resize();
 }
-function snapshot(){return{v:1,camp:G.camp,cd:G.cd,hxp:G.hero?G.hero.xp:0,map:G.map,diff:G.diff,gold:G.gold,lives:G.lives,wave:G.wave,cleared:G.cleared,retry:G.retry,score:G.score,unl:G.unl,seen:G.seen,seed:G.seed,bossTrait:G.bossTrait,share:G.share,adapt:G.adapt,
+function snapshot(){return{v:1,classic:G.classic?1:0,shards:G.shards||0,shF:G.shF||0,camp:G.camp,cd:G.cd,hxp:G.hero?G.hero.xp:0,map:G.map,diff:G.diff,gold:G.gold,lives:G.lives,wave:G.wave,cleared:G.cleared,retry:G.retry,score:G.score,unl:G.unl,seen:G.seen,seed:G.seed,bossTrait:G.bossTrait,share:G.share,adapt:G.adapt,
  towers:G.towers.map(t=>({k:t.k,c:t.c,r:t.r,up:t.up,mode:t.mode,spent:t.spent,leg:t.leg||0}))}}
-function save(){if(G&&!G.over&&!G.rep&&fieldClear()){ls.set(G.camp!=null?'sg.campSave':'sg.save2',snapshot());ls.set('sg.last',G.camp!=null?'camp':'free')}}
+function save(){metaSave();if(G&&!G.over&&!G.rep&&fieldClear()){ls.set(G.camp!=null?'sg.campSave':'sg.save2',snapshot());ls.set('sg.last',G.camp!=null?'camp':'free')}}
 // hearts lost in the middle of a wave go into the save right away, so quitting and pressing Continue can't undo them
 function saveHearts(){if(!G||G.over||G.rep)return;const k=G.camp!=null?'sg.campSave':'sg.save2',s=ls.get(k,null);if(!s||(G.camp!=null&&s.camp!==G.camp))return;
  // Free Play at 0 hearts: the second chance is used up, even if you quit before pressing the button
@@ -630,7 +764,7 @@ function reservePanel(force){const P=$('#panel');if(!G)return;
  const fake=mkTower('bolt',-9,-9);ui.sel=fake;refreshUp();show(true);const b=P.offsetHeight;
  ui.sel=sel;P.style.minHeight=Math.max(a,b)+'px';refreshPanel()}
 function loadGame(s){
- newGame(s.map,s.diff,s.camp!=null?{ch:s.camp,cd:s.cd,hearts:s.lives,score:s.score,seen:s.seen,xp:s.hxp||0}:null);Object.assign(G,{gold:s.gold,lives:s.lives,wave:s.wave,cleared:s.cleared,retry:s.retry,score:s.score,unl:s.unl,seen:s.seen||{}});if(s.seed)G.seed=s.seed;if(s.bossTrait)G.bossTrait=s.bossTrait;if(s.share)G.share=s.share;if(s.adapt)G.adapt=s.adapt;
+ const pc=prefs.classic;prefs.classic=!!s.classic;META.games--;newGame(s.map,s.diff,s.camp!=null?{ch:s.camp,cd:s.cd,hearts:s.lives,score:s.score,seen:s.seen,xp:s.hxp||0}:null);prefs.classic=pc;G.shards=s.shards||0;G.shF=s.shF||0;if(s.camp==null&&G.hero&&s.hxp){G.hero=mkHero(s.hxp);G.xp0=s.hxp}Object.assign(G,{gold:s.gold,lives:s.lives,wave:s.wave,cleared:s.cleared,retry:s.retry,score:s.score,unl:s.unl,seen:s.seen||{}});if(s.seed)G.seed=s.seed;if(s.bossTrait)G.bossTrait=s.bossTrait;if(s.share)G.share=s.share;if(s.adapt)G.adapt=s.adapt;
  for(const o of s.towers){const t=mkTower(o.k,o.c,o.r);t.up=o.up||{};t.mode=o.mode||0;t.spent=o.spent||TW[o.k].cost;t.leg=o.leg||0;G.towers.push(t);if(t.k==='summon')anchor(t)}
  buildBar();refreshPanel();
 }
@@ -644,13 +778,15 @@ const TDM=.75;// all tower damage
 function stats(t){
  const D=TW[t.k],b=t.buf||{rate:1,dmg:1,range:1};
  const pth=pathOf(t),dm=TDM*(1+.35*lvl(t,'dmg'))*(1+.5*lvl(t,'frost'))*(1+(pth?.1*lvl(t,pth):0))*b.dmg;
- return{range:D.range*(1+.12*lvl(t,'range'))*(D.aura||D.eco?1:b.range)*(t.leg&&D.aura?1.4:1),rate:(D.rate||0)*(1+.25*lvl(t,'speed'))*b.rate,dmg:(D.dmg||0)*dm,dmgMul:dm,
+ return{range:D.range*(1+.12*lvl(t,'range'))*(D.aura||D.eco||D.trap?1:b.range)*(t.leg&&(D.aura||D.trap)?1.4:1),rate:(D.rate||0)*(1+.25*lvl(t,'speed'))*b.rate,dmg:(D.dmg||0)*dm,dmgMul:dm,
   n:1+lvl(t,'multi'),splash:(D.splash||0)+(lvl(t,'boom')?.35+.25*lvl(t,'boom'):0),bounce:lvl(t,'bounce'),pierce:(D.pierce||0)+lvl(t,'pierce'),crit:(D.crit||0)+.1*lvl(t,'crit'),critX:(D.critX||3)+15*lvl(t,'head'),
   focusCap:3+1.5*lvl(t,'focus'),focusRate:.8+.3*lvl(t,'focus'),slow:Math.min(.8,(D.slow||0)+.08*lvl(t,'frost')),frzDur:1.3+.4*lvl(t,'deep'),chillNeed:lvl(t,'deep')?2:3};
 }
-const canBuild=(c,r)=>c>=0&&r>=0&&c<COLS&&r<ROWS&&!MP.path.has(c+','+r)&&!MP.deco.has(c+','+r)&&!G.towers.some(t=>t.c===c&&t.r===r);
+// a Rune Trap goes on the road (but not right at a portal or the crystal); every other tower goes next to it
+const roadSpot=(c,r)=>MP.path.has(c+','+r)&&Math.hypot(c+.5-MP.end.x,r+.5-MP.end.y)>1.2&&!MP.roads.some(q=>Math.hypot(c+.5-q.start.x,r+.5-q.start.y)<1.6);
+const canBuild=(c,r,k)=>c>=0&&r>=0&&c<COLS&&r<ROWS&&(k&&TW[k].trap?roadSpot(c,r):!MP.path.has(c+','+r))&&!MP.deco.has(c+','+r)&&!G.towers.some(t=>t.c===c&&t.r===r);
 function build(k,c,r){
- const D=TW[k];if(!G.unl.includes(k)||G.gold<D.cost||!canBuild(c,r))return false;
+ const D=TW[k];if(!G.unl.includes(k)||G.gold<D.cost||!canBuild(c,r,k))return false;META.built[k]=(META.built[k]||0)+1;
  G.gold-=D.cost;const t=mkTower(k,c,r);G.towers.push(t);if(k==='summon'){anchor(t);if(t.ad==null)addText(t.x,t.y-.4,'No road close by!','#ff8fa3')}
  sparkle(t.x,t.y,D.col,16);sfx('build');save();return t;
 }
@@ -665,22 +801,23 @@ function buyLegend(t){
  G.booms.push({x:t.x,y:t.y,r:1.6,life:.7,max:.7,col:'#ffd96a',ring:1});sparkle(t.x,t.y-.2,'#ffd96a',30);pop(t.x,t.y-.9,'LEGEND!','#ffd96a',true);sfx('legend');save();return true;
 }
 function sell(t){const v=Math.floor(t.spent*.7);G.gold+=v;G.towers=G.towers.filter(x=>x!==t);sparkle(t.x,t.y,'#F0C94A',14);addText(t.x,t.y,'+'+v,'#F0C94A');sfx('sell');save();return v}
-function anchor(t){const r=stats(t).range;let best=null,bd=1e9;
+function anchor(t){const r=stats(t).range;let best=null,bd=1e9,rd=0;
  // rally point: the spot on the road closest to the tower (ties: the one further along)
- for(const s of MP.samples){const d=Math.hypot(s.x-t.x,s.y-t.y);if(d>r)continue;if(d<bd-.05||(d<=bd+.05&&s.d>best)){if(d<bd)bd=d;best=s.d}}
- t.ad=best}
+ for(const s of MP.samples){const d=Math.hypot(s.x-t.x,s.y-t.y);if(d>r)continue;if(d<bd-.05||(d<=bd+.05&&s.d>best)){if(d<bd)bd=d;best=s.d;rd=s.rd}}
+ t.ad=best;t.ard=rd}
 const GOFF=[0,-.45,.45,-.9];
 
 // ---------------- waves ----------------
 function makeWave(n){
  if(G.camp!=null)return makeCampWave(G.wave,n);
  const R=rng(n*7919+G.map*31+5+(G.seed||0)),q=[];let t=0,debut=null;const big=n%5===0&&n>=10&&n<30;
+ const DEBUT=G.classic?DEBUT0:DEBUT1;
  const sp=n>20?.8:1;
  const group=(type,units)=>{const c=Math.max(1,Math.round(units/UNIT[type]));for(let i=0;i<c;i++){q.push({type,at:t});t+=GAP[type]*sp}t+=1.3};
  if(n===30){group('blob',10);group('imp',8);q.push({type:'boss',at:t});t+=3;group('brute',10);group('heal',5);group('bat',8);return{q,debut:'boss'}}
  const B=(8+n*1.6)*(big?1.5:1),avail=Object.keys(DEBUT).filter(k=>DEBUT[k]<=n);
  // elites: a stronger monster with a special power. Always one on big waves, sometimes on others
- const elite=()=>{const ty=avail.filter(k=>k!=='imp')[R()*(avail.length-1)|0]||'blob';const ks=[...TRAITK,...(n>=13?['blink']:[]),...(n>=16?['hex']:[])];q.push({type:ty,at:t,elite:n===12?'blink':n===15?'hex':ks[R()*ks.length|0]});t+=1.5};
+ const elite=()=>{const ty=avail.filter(k=>k!=='imp'&&k!=='thief')[R()*(avail.filter(k=>k!=='thief').length-1)|0]||'blob';const ks=[...TRAITK,...(n>=13?['blink']:[]),...(n>=16?['hex']:[])];q.push({type:ty,at:t,elite:n===12?'blink':n===15?'hex':ks[R()*ks.length|0]});t+=1.5};
  for(const k in DEBUT)if(DEBUT[k]===n&&n>1)debut=k;
  if(debut){group('blob',B*.45);group(debut,B*.55);if(big)elite();return{q,debut,big}}
  const k=n<6?2:3;for(let i=0;i<k;i++){group(avail[R()*avail.length|0],B/k);if(i===0&&(big||n===12||(n>=11&&R()<.3)))elite()}
@@ -694,7 +831,7 @@ function makeCampWave(i,n){
  if(C.final&&last){group('blob',10);group('imp',8);q.push({type:'boss',at:t});t+=3;group('brute',10);group('heal',5);group('bat',8);return{q,debut:'boss'}}
  const avail=Object.keys(C.mon).filter(k=>C.mon[k]<=i),pool=avail.concat(avail.filter(k=>C.focus.includes(k))),pick=()=>pool[R()*pool.length|0];
  const B=(8+n*1.6)*(big?1.5:1)*(xe?1.12:1)*(C.amt||1);
- const elite=()=>{const ok=avail.filter(k=>k!=='imp'),ty=ok[R()*ok.length|0]||'blob';q.push({type:ty,at:t,elite:C.el[R()*C.el.length|0]});t+=1.5};
+ const elite=()=>{const ok=avail.filter(k=>k!=='imp'&&k!=='thief'),ty=ok[R()*ok.length|0]||'blob';q.push({type:ty,at:t,elite:C.el[R()*C.el.length|0]});t+=1.5};
  for(const k in C.mon)if(C.mon[k]===i&&k!=='blob'&&!debut)debut=k;
  if(debut){group('blob',B*.45);group(debut,B*.55)}
  else{const k=n<6?2:3;for(let j=0;j<k;j++){group(pick(),B/k);if(j===0&&i>=C.elFrom&&R()<(xe?.6:.35))elite()}}
@@ -708,6 +845,8 @@ function callWave(){
  save();// so there is always a save to keep lost hearts in
  const early=G.waves.length>0||G.enemies.length>0;
  G.wave++;const n=effW(),{q,debut,big}=makeWave(n);
+ // two roads: each group takes one road or splits over both
+ if(MP.roads.length>1){const R=rng(n*131+(G.seed||0)+9);let was='',m=0,j=0;for(const s of q){if(s.type!==was||s.elite){was=s.elite?'':s.type;m=R()*3|0;j=0}s.road=m<2?m:j++%2}}
  G.waves.push({n,i:G.wave,q,t:0,alive:0,big});G.bigW=!!big;
  if(early){const b=Math.round((8+n)*DF().gold);G.gold+=b;addText(MP.end.x,MP.end.y-1,'Early bonus +'+b,'#F0C94A')}
  sfx('wave');const sw=$('#sWave');sw.classList.remove('pulse');void sw.offsetWidth;sw.classList.add('pulse');
@@ -718,10 +857,10 @@ function callWave(){
  else if(big)banner(lbl,'Lots of monsters and an elite. Clear it for double gold!',{red:1});
  ui.preview=null;refreshPanel();
 }
-function spawn(type,w,d=0,elite=null,guard=null){
+function spawn(type,w,d=0,elite=null,guard=null,road=0){
  const def=EN[type],hm=hpMul(w.n),hp=def.hp*hm;
  const e={id:++EID,type,def,hp,max:hp,d,spd:def.spd*(1+.012*w.n),w,atk:def.atk*Math.sqrt(hm),x:0,y:0,prog:0,
-  slowT:0,slowA:0,frz:0,stun:0,burnT:0,burnD:0,poisT:0,poisD:0,curse:0,chillN:0,chillT:0,hcd:2,scd:4,blk:null,rev:false,hitT:0,cb:{},ph:Math.random()*6,armor:def.armor||0,inv:!!def.inv,lives:def.lives,goldM:1};
+  slowT:0,slowA:0,frz:0,stun:0,burnT:0,burnD:0,poisT:0,poisD:0,curse:0,chillN:0,chillT:0,hcd:2,scd:4,blk:null,rev:false,hitT:0,cb:{},ph:Math.random()*6,armor:def.armor||0,inv:!!def.inv,lives:def.lives,goldM:1,road:road||0};
  if(def.boss){if(G.camp!=null&&CHP().bossHp)e.hp=e.max=e.hp*CHP().bossHp;e.name=bossName();if(G.bossTrait&&TRAITS[G.bossTrait])applyTrait(e,G.bossTrait,true)}
  if(G.camp!=null){const C=CHP();if(C.rush)e.spd*=C.rush;if(C.dodge&&def.fly){e.dodge=1;e.off=0;e.offT=0}}
  if(elite){applyTrait(e,elite,false);e.hp*=2.5;e.max=e.hp;e.elite=true;e.goldM=5;e.lives=def.lives+1;
@@ -729,12 +868,13 @@ function spawn(type,w,d=0,elite=null,guard=null){
   if(elite==='blink'&&!G.seen.blink){G.seen.blink=1;banner('Teleporter!',`${ic('crown',1)} It jumps ahead on the road. Freeze, stun or curse it to stop it!`,{red:1,ms:6000})}
   if(elite==='hex'&&!G.seen.hex){G.seen.hex=1;banner('Dark Nova!',`${ic('crown',1)} Its blast stops towers near it from shooting. Far-shooting towers can still hit it!`,{red:1,ms:6000})}}
  if(guard){e.hp*=2.4;e.max=e.hp;e.guard=guard;e.name=guard;e.lives=5;e.goldM=12}
+ if(def.shield)e.sh=e.shM=e.max*SHD_.k;
  w.alive++;G.enemies.push(e);setPos(e);return e;
 }
 function setPos(e){
  if(e.dodge){const p=dodgeAt(e.d,e.off+.3*Math.sin(e.d*2.2+e.ph));e.x=p.x;e.y=p.y;e.prog=Math.min(1,e.d/MP.flyLen);return}
- if(e.def.fly){const f=Math.min(1,e.d/MP.flyLen);e.x=MP.start.x+(MP.end.x-MP.start.x)*f;e.y=MP.start.y+(MP.end.y-MP.start.y)*f;e.prog=f}
- else{const p=posAt(e.d);e.x=p.x;e.y=p.y;e.prog=e.d/MP.len}
+ if(e.def.fly){const f=Math.min(1,e.d/MP.flyLen),st=MP.roads[e.road||0].start;e.x=st.x+(MP.end.x-st.x)*f;e.y=st.y+(MP.end.y-st.y)*f;e.prog=f}
+ else{const p=posAt(e.d,e.road);e.x=p.x;e.y=p.y;e.prog=e.d/MP.len}
 }
 // Bat Storm: bats fly toward the crystal but swerve sideways around towers. o = how far to the side
 function dodgeAt(d,o){const L=MP.flyLen,f=Math.min(1,Math.max(0,d)/L),ux=(MP.end.x-MP.start.x)/L,uy=(MP.end.y-MP.start.y)/L,k=Math.max(0,Math.min(1,(L-d)/2.5));
@@ -757,7 +897,7 @@ function waveDone(w){
  let wells=0;for(const t of G.towers)if(t.k==='gold'){const g=Math.round((20+15*lvl(t,'cash')+(t.leg?50:0))*DF().gold);wells+=g;G.gold+=g;addText(t.x,t.y-.3,'+'+g,'#F0C94A');sparkle(t.x,t.y,'#F0C94A',10)}
  if(wells)sfx('coin');
  G.score+=Math.round(50*w.n*SM());
- adapt();
+ metaWave(w);adapt();
  addText(MP.end.x,MP.end.y-1.3,'Wave '+(w.i||w.n)+' clear! +'+b,'#9fe6ff');
  if(G.hero)heroXP(2);
  checkUnlocks();
@@ -778,7 +918,7 @@ function checkUnlocks(){
 }
 
 // ---------------- combat ----------------
-function targetable(e,D,t){return !e.dead&&!(e.inv&&!e.rev&&!(t&&t.sees))&&!(D.ground&&e.def.fly)}
+function targetable(e,D,t){return !e.dead&&!(e.inv&&!e.rev&&!(t&&t.sees))&&!(D.ground&&isFly(e))}
 function targets(t,s,n){
  const D=TW[t.k],arr=[],r2=s.range*s.range;
  for(const e of G.enemies){if(!targetable(e,D,t))continue;const dx=e.x-t.x,dy=e.y-t.y;if(dx*dx+dy*dy<=r2)arr.push(e)}
@@ -787,7 +927,7 @@ function targets(t,s,n){
  return arr.slice(0,n);
 }
 function nearest(p,r,skip,D,t){let best=null,bd=r;for(const e of G.enemies){if(skip.has(e)||!targetable(e,D,t))continue;const d=dist(e,p);if(d<bd){bd=d;best=e}}return best}
-function combo(e,txt,col){if(G.t-(e.cb[txt]||-9)<1.2)return;e.cb[txt]=G.t;G.cbT=G.cbT||{};const say=G.t-(G.cbT[txt]||-9)>=1.5;if(say)G.cbT[txt]=G.t;if(say){pop(e.x,e.y-.45,txt,col,true);impStar(e.x,e.y,7,col,.12);hitStop(.05,.2);sfx('combo')}sparkle(e.x,e.y,col,say?12:6)}
+function combo(e,txt,col){if(G.t-(e.cb[txt]||-9)<1.2)return;e.cb[txt]=G.t;META.combos++;G.cbT=G.cbT||{};const say=G.t-(G.cbT[txt]||-9)>=1.5;if(say)G.cbT[txt]=G.t;if(say){pop(e.x,e.y-.45,txt,col,true);impStar(e.x,e.y,7,col,.12);hitStop(.05,.2);sfx('combo')}sparkle(e.x,e.y,col,say?12:6)}
 function hit(e,dmg,src,child){
  if(e.dead)return;
  const D=src.D,s=src.s;let m=1;
@@ -796,9 +936,12 @@ function hit(e,dmg,src,child){
  if((D.fire||D.k==='stone')&&e.frz>0){m*=2.5;e.frz=0;combo(e,'SHATTER!','#9fe6ff');shards(e.x,e.y)}
  if(D.k==='zap'&&e.poisT>0&&!child){let n=0;for(const o of G.enemies){if(o===e||o.dead||dist(o,e)>1.6)continue;o.poisD=Math.max(o.poisD,e.poisD);o.poisT=Math.max(o.poisT,3);n++}if(n)combo(e,'SPREAD!','#2fd3a0')}
  if(D.push&&e.burnT>0){let n=0;for(const o of G.enemies){if(o===e||o.dead||dist(o,e)>1.4)continue;o.burnD=Math.max(o.burnD,e.burnD);o.burnT=Math.max(o.burnT,2.5);n++}combo(e,'FIRESTORM!','#ff8a3c')}
- let crit=false;const hs=D.k==='sniper';if(s.crit&&Math.random()<s.crit){crit=true;m*=s.critX||3;if(!child){pop(e.x,e.y-.35,hs?'HEADSHOT!':'CRIT!',hs?'#ff3d6e':'#F0E442',hs);impStar(e.x,e.y,hs?9:6,hs?'#ff3d6e':'#F0E442');hitStop(.035,.5);if(hs)G.booms.push({x:e.x,y:e.y,life:.45,max:.45,xh:1})}}
+ let crit=false;const hs=D.k==='sniper';if(s.crit&&Math.random()<s.crit){crit=true;if(hs)META.heads++;m*=s.critX||3;if(!child){pop(e.x,e.y-.35,hs?'HEADSHOT!':'CRIT!',hs?'#ff3d6e':'#F0E442',hs);impStar(e.x,e.y,hs?9:6,hs?'#ff3d6e':'#F0E442');hitStop(.035,.5);if(hs)G.booms.push({x:e.x,y:e.y,life:.45,max:.45,xh:1})}}
  const rs=G.adapt[D.k]||0;if(rs)m*=1-rs;
- let a=dmg*m;const ar=e.armor||0;if(ar)a=Math.max(a*.25,a-ar);
+ let a=dmg*m;const ar=Math.max(0,(e.armor||0)-(e.stripT>0?e.strip:0));if(ar)a=Math.max(a*.25,a-ar);
+ // Shieldbearers: shots at monsters behind one mostly hit its shield, and its own shield takes hits first
+ if(!child&&e.cov&&!e.cov.dead&&e.cov.sh>0&&D.k!=='hero'){const k=a*SHD_.cut;a-=k;shieldHit(e.cov,k,D.k);if(!(e.covFx>G.t)){e.covFx=G.t+.25;G.bolts.push({a:{x:e.x,y:e.y},b:{x:e.cov.x,y:e.cov.y},life:.12,max:.12,col:'#56B4E9',line:1})}}
+ if(e.sh>0){const k=Math.min(e.sh,a);shieldHit(e,k,D.k);a-=k;if(a<=0){e.hitT=.05;if(!(D.slow||D.poison||D.curse||D.push))return}}
  if(crit&&D.snipe&&src.t&&src.t.leg)a=e.def.boss?a+e.max*.05:Math.max(a,e.hp+1);
  G.dmgBy[D.k]=(G.dmgBy[D.k]||0)+Math.min(a,Math.max(0,e.hp));e.hp-=a;if(!(e.fx>G.t)){e.hitT=.07;e.sq=.14;e.fx=G.t+(e.def.boss?.45:.15)}e.kp=m>=3?2:1;if(src.t){const dx=e.x-src.t.x,dy=e.y-src.t.y,L=Math.hypot(dx,dy)||1;e.kx=dx/L;e.ky=dy/L}
  if(D.burn){e.burnT=2.5;e.burnD=Math.max(e.burnT>0?e.burnD:0,D.burn*(s.dmgMul||1))}
@@ -806,23 +949,24 @@ function hit(e,dmg,src,child){
  if(D.poison){const pl=src.t&&src.t.leg?2:1;e.poisT=4;e.poisD=Math.min(e.poisD+D.poison*(s.dmgMul||1)*pl,D.poison*3*(s.dmgMul||1)*pl);if(pl>1)e.plague=1}
  if(D.stun)e.stun=Math.max(e.stun,e.def.boss?.15:D.stun);
  if(D.curse){e.curse=3;if(e.inv)e.revT=Math.max(e.revT||0,2.5)}
- if(D.push&&(e.pushed||0)<5){const k=e.def.boss?.15:e.type==='brute'?.5:1,amt=Math.min(5-(e.pushed||0),D.push*k);e.pushed=(e.pushed||0)+amt;e.d=Math.max(0,e.d-amt);setPos(e)}
+ if(D.push&&(e.pushed||0)<5){const k=e.def.boss?.15:e.type==='brute'?.5:1,amt=Math.min(5-(e.pushed||0),D.push*k);e.pushed=(e.pushed||0)+amt;e.d=e.back?Math.min(MP.len-.1,e.d+amt):Math.max(0,e.d-amt);setPos(e)}
  if(e.hp<=0){if(crit&&hs&&(e.elite||e.guard||e.def.boss||e.max>=250)){hitStop(.22,0);FX.slow=Math.max(FX.slow,1.2);invFrame(.07);sfx('headshot');impStar(e.x,e.y,14,'#ffffff',.2)}kill(e)}
 }
 function explode(x,y,r,dmg,src,skip){
  const bc=src.D.col||'#D55E00';G.booms.push({x,y,r,life:.5,max:.5,col:bc});sfx('boom');if(r>=.5)debris(x,y,mixHex(bc,'#1d1642',.35),2+Math.round(r*2));
- for(const o of G.enemies){if(o===skip||o.dead)continue;if(src.D.ground&&o.def.fly)continue;if(Math.hypot(o.x-x,o.y-y)<=r+o.def.r*.5)hit(o,dmg,src,true)}
+ for(const o of G.enemies){if(o===skip||o.dead)continue;if(src.D.ground&&isFly(o))continue;if(Math.hypot(o.x-x,o.y-y)<=r+o.def.r*.5)hit(o,dmg,src,true)}
 }
 function dot(e,a,k){if(e.dead)return;a*=(e.curse>0?1.35:1)*(1-(G.adapt[k]||0));G.dmgBy[k]=(G.dmgBy[k]||0)+Math.min(a,Math.max(0,e.hp));e.hp-=a;if(e.hp<=0)kill(e)}
 function kill(e){
- if(e.dead)return;e.dead=true;e.w.alive--;
+ if(e.dead)return;e.dead=true;e.w.alive--;META.kills[e.type]=(META.kills[e.type]||0)+1;
+ if(e.carry>0){G.gold+=e.carry;META.saved+=e.carry;pop(e.x,e.y-.5,'GOT IT BACK!','#F0C94A',true);addText(e.x,e.y-.2,'+'+e.carry,'#F0C94A');sparkle(e.x,e.y,'#F0C94A',20);sfx('coin')}
  const g=Math.round((e.def.gold*(e.goldM||1)+Math.floor(e.w.n/8))*DF().gold);G.gold+=g;if(e.elite||e.gild){addText(e.x,e.y-.5,'+'+g,'#F0C94A');sparkle(e.x,e.y,'#F0C94A',16)}
  for(const t of G.towers)if(t.k==='gold'&&lvl(t,'lucky')&&dist(t,e)<=stats(t).range){G.gold+=lvl(t,'lucky');sparkle(e.x,e.y,'#F0C94A',3)}
  G.score+=Math.round(e.def.gold*(e.goldM||1)*10*SM());
  burst(e.x,e.y,e.def.col,e.def.boss?60:10);sfx('pop');if(e.type!=='mini'&&!e.def.boss)impStar(e.x,e.y,4+Math.round((e.def.r||.3)*8),e.def.col,.1);
  if(e.type==='brute'){pop(e.x,e.y-.4,'POW!','#ff8a3c');hitStop(.04,.4);debris(e.x,e.y,'#6e5a48',6)}
  if(e.plague&&e.poisT>0)plague(e);
- if(e.def.split)for(let i=0;i<2;i++){const m=spawn('mini',e.w,Math.max(0,e.d-.25*i));m.hp=m.max=EN.mini.hp*hpMul(e.w.n)}
+ if(e.def.split)for(let i=0;i<2;i++){const m=spawn('mini',e.w,Math.max(0,e.d-.25*i),null,null,e.road);m.hp=m.max=EN.mini.hp*hpMul(e.w.n)}
  if(e.def.boss||e.guard)bossDeath(e);
 }
 function shoot(t,s,e){
@@ -881,7 +1025,8 @@ function stepProj(dt){
 function step(dt){
  G.t+=dt;
  // waves spawning
- for(const w of G.waves){w.t+=dt;while(w.q.length&&w.q[0].at<=w.t){const s=w.q.shift();spawn(s.type,w,0,s.elite,s.guard)}}
+ for(const w of G.waves){w.t+=dt;while(w.q.length&&w.q[0].at<=w.t){const s=w.q.shift();spawn(s.type,w,0,s.elite,s.guard,s.road)}}
+ coverStep(dt);
  // rune buffs
  const runes=G.towers.filter(t=>t.k==='rune'),invs=G.enemies.filter(e=>e.inv&&!e.dead);
  // a rune with True Sight opens its third eye when an invisible monster comes near; its towers see while the eye is open
@@ -908,14 +1053,14 @@ function step(dt){
   while(t.mins.length<want)t.mins.push({hp:0,max:1,re:0,d:0});
   t.mins.forEach((m,i)=>{
    const ch=!!t.leg&&i===0;m.champ=ch;
-   if(m.hp<=0){m.re-=dt;if(m.re<=0&&t.ad!=null){m.max=90*(1+.6*gl)*wm*(ch?5:1);m.hp=m.max;m.d=Math.max(.8,Math.min(MP.len-.4,t.ad+GOFF[i%4]));const p=posAt(m.d);sparkle(p.x,p.y,'#56e39f',10)}return}
+   if(m.hp<=0){m.re-=dt;if(m.re<=0&&t.ad!=null){m.max=90*(1+.6*gl)*wm*(ch?5:1);m.hp=m.max;m.d=Math.max(.8,Math.min(MP.len-.4,t.ad+GOFF[i%4]));m.road=t.ard||0;const p=posAt(m.d,m.road);sparkle(p.x,p.y,'#56e39f',10)}return}
    const dps=TDM*14*(1+.6*gl)*wm*(t.buf?t.buf.dmg:1)*(ch?2.5:1);let foe=null;
-   for(const e of G.enemies){if(e.dead||e.def.fly)continue;const g=m.d-e.d;if(g>=-.05&&g<=(ch?.45:.34)){e.blk=m;if(!foe||e.d>foe.d)foe=e}}
+   for(const e of G.enemies){if(e.dead||e.def.fly||!sameRoad(e,m.road,m.d))continue;const g=e.back?e.d-m.d:m.d-e.d;if(g>=-.05&&g<=(ch?.45:.34)){e.blk=m;if(!foe||e.d>foe.d)foe=e}}
    if(ch){// the Champion smashes everything close to it, bats too
-    const p=posAt(m.d);let n=0;for(const e of G.enemies){if(e.dead)continue;if(e.blk===m||Math.hypot(e.x-p.x,e.y-p.y)<=1){dot(e,dps*dt,'summon');n++}}
+    const p=posAt(m.d,m.road);let n=0;for(const e of G.enemies){if(e.dead)continue;if(e.blk===m||Math.hypot(e.x-p.x,e.y-p.y)<=1){dot(e,dps*dt,'summon');n++}}
     if(n){m.sw=(m.sw||0)-dt;if(m.sw<=0){m.sw=.5;G.booms.push({x:p.x,y:p.y,r:1,life:.35,max:.35,col:'#ffd96a',ring:1})}}
     for(const e of G.enemies)if(e.blk===m&&!e.dead)m.hp-=e.atk*dt;if(m.hp<=0){m.re=4;burst(p.x,p.y,'#ffd96a',14)}}
-   else if(foe){dot(foe,dps*dt,'summon');for(const e of G.enemies)if(e.blk===m&&!e.dead)m.hp-=e.atk*dt;if(m.hp<=0){m.re=8*(1-.2*lvl(t,'quick'));const p=posAt(m.d);burst(p.x,p.y,'#56e39f',8)}}
+   else if(foe){dot(foe,dps*dt,'summon');for(const e of G.enemies)if(e.blk===m&&!e.dead)m.hp-=e.atk*dt;if(m.hp<=0){m.re=8*(1-.2*lvl(t,'quick'));const p=posAt(m.d,m.road);burst(p.x,p.y,'#56e39f',8)}}
   });
  }
  if(G.hero)stepHero(dt);
@@ -927,17 +1072,19 @@ function step(dt){
   if(e.dead)continue;
   e.curse=Math.max(0,e.curse-dt);e.slowT=Math.max(0,e.slowT-dt);e.frz=Math.max(0,e.frz-dt);if(e.frzCd>0)e.frzCd-=dt;e.stun=Math.max(0,e.stun-dt);e.chillT=Math.max(0,e.chillT-dt);e.hitT=Math.max(0,e.hitT-dt);e.sq=Math.max(0,(e.sq||0)-dt);
   if(e.def.heal){e.hcd-=dt;if(e.hcd<=0){e.hcd=2;G.booms.push({x:e.x,y:e.y,r:1.5,life:.5,max:.5,col:'#7dffa0',ring:1});for(const o of G.enemies){if(o.dead||dist(o,e)>1.5)continue;o.hp=Math.min(o.max,o.hp+o.max*(o.def.boss?.02:.1))}}}
-  if(e.blink){const held=e.frz>0||e.stun>0||e.curse>0||(e.blk&&!e.def.fly);
+  if(e.blink&&!e.back){const held=e.frz>0||e.stun>0||e.curse>0||(e.blk&&!e.def.fly);
    if(held){if(e.blinkTo){e.blinkTo=null;e.blinkCd=Math.max(e.blinkCd,BLINK.warn+.4)}}
    else{e.blinkCd-=dt;if(e.blinkCd<=BLINK.warn&&!e.blinkTo)e.blinkTo=blinkTarget(e)||{none:1};if(e.blinkCd<=0)doBlink(e)}}
   if(e.gildT>0)e.gildT-=dt;
   if(e.doomT>0){e.doomT-=dt;if(e.doomT<=0){e.hp-=e.max*e.doomP;G.booms.push({x:e.x,y:e.y,r:.9,life:.5,max:.5,col:'#b04dff',ring:1});burst(e.x,e.y,'#8f7dff',12);pop(e.x,e.y-.5,'DOOM!','#c77dff');if(e.hp<=0){kill(e);continue}}}
   if(e.hex&&!(e.frz>0||e.stun>0)){e.hexCd-=dt;if(e.hexCd<=0){e.hexCd=e.hex;hexBlast(e)}}
-  if(e.def.boss||e.brood){e.scd-=dt;if(e.scd<=0){e.scd=e.brood||5;for(let i=0;i<(e.broodN||2);i++)spawn('imp',e.w,Math.max(0,e.d-.3*i))}}
+  if(e.def.boss||e.brood){e.scd-=dt;if(e.scd<=0){e.scd=e.brood||5;for(let i=0;i<(e.broodN||2);i++)spawn('imp',e.w,Math.max(0,e.d-.3*i),null,null,e.road)}}
   if(e.dodge)steer(e,dt);
   const stopped=e.frz>0||e.stun>0||(e.blk&&!e.def.fly);
-  if(!stopped){e.d+=e.spd*(e.slowT>0?1-e.slowA:1)*dt;setPos(e)}
-  if(e.d>=(e.def.fly?MP.flyLen:MP.len)){leak(e)}
+  if(e.mag>0)e.mag-=dt;if(e.stripT>0)e.stripT-=dt;
+  if(!stopped){e.d+=e.spd*(e.back?-1.15:1)*(e.slowT>0?1-e.slowA:1)*dt;setPos(e)}
+  if(e.back){if(e.d<=.3)thiefAway(e)}
+  else if(e.d>=(e.def.fly?MP.flyLen:MP.len)){if(e.def.thief)steal(e);else leak(e)}
  }
  G.enemies=G.enemies.filter(e=>!e.dead);
  // towers
@@ -945,6 +1092,8 @@ function step(dt){
   const D=TW[t.k];if(t.leg&&!(t.hex>0))legStep(t,dt);if(D.eco||D.aura||D.summon)continue;
   if(t.hex>0){t.hex-=dt;t.fireT=0;continue}
   const s=stats(t);t.fireT=Math.max(0,t.fireT-dt);
+  if(D.trap){stepTrap(t,D,s,dt);continue}
+  if(D.mag){stepMagnet(t,D,s,dt);continue}
   if(D.nova){t.cd-=dt;if(t.cd<=0){const r2=s.range*s.range,tg=G.enemies.filter(e=>targetable(e,D,t)&&(e.x-t.x)**2+(e.y-t.y)**2<=r2);
    if(tg.length){t.cd=1/s.rate;const src={D,s,t};for(const e of tg)hit(e,s.dmg,src);G.booms.push({x:t.x,y:t.y,r:s.range,life:.45,max:.45,col:'#9fe6ff',ring:1,nova:1});t.fireT=.12;sfx('ice')}else t.cd=0}continue}
   if(D.beam){
@@ -980,14 +1129,15 @@ function step(dt){
  G.flash=Math.max(0,G.flash-dt);G.hurt=Math.max(0,(G.hurt||0)-dt);
 }
 function leak(e){
- e.dead=true;G.leaks=G.leaks||{};G.leaks[e.type+'@'+e.w.n]=(G.leaks[e.type+'@'+e.w.n]||0)+e.lives;e.w.alive--;const lv0=G.lives;G.lives=Math.max(0,G.lives-e.lives);if(G.rec&&!G.over&&lv0>G.lives)recLeak(lv0-G.lives);G.hurt=.5;sfx('leak');hitStop(.05,.3);impStar(MP.end.x,MP.end.y,9,'#ff3d6e',.14);burst(MP.end.x,MP.end.y,'#ff5f7a',12);
+ e.dead=true;G.leaks=G.leaks||{};G.leaks[e.type+'@'+e.w.n]=(G.leaks[e.type+'@'+e.w.n]||0)+e.lives;e.w.alive--;const lv0=G.lives;G.lives=Math.max(0,G.lives-e.lives);META.leaks+=lv0-G.lives;if(G.rec&&!G.over&&lv0>G.lives)recLeak(lv0-G.lives);G.hurt=.5;sfx('leak');hitStop(.05,.3);impStar(MP.end.x,MP.end.y,9,'#ff3d6e',.14);burst(MP.end.x,MP.end.y,'#ff5f7a',12);
  if(G.lives<=0&&!G.over){if(G.camp!=null)chapterLost();else if(!G.retry){G.retry=true;openOv('oRetry')}else gameOver()}
  saveHearts();
 }
 // ---------------- hero ----------------
 const HERO_D={k:'hero',col:'#ffd96a'};
-function heroHit(e,dm){const was=!e.dead;hit(e,dm,{D:HERO_D,s:{},t:G.hero});if(was&&e.dead)heroXP(e.def.boss?30:e.guard?12:e.elite?3:1)}
-function heroXP(n){const h=G.hero;if(!h)return;h.xp+=n;const L=heroLvl(h.xp);if(L<=h.lvl)return;
+function heroHit(e,dm){const was=!e.dead;hit(e,dm,{D:HERO_D,s:{},t:G.hero});if(was&&e.dead)META.heroKills++;if(was&&e.dead)heroXP(e.def.boss?30:e.guard?12:e.elite?3:1)}
+function heroXP(n){const h=G.hero;if(!h)return;h.xp+=Math.round(n*boost('wisdom')*(G.camp==null?5:1)*10)/10;// Free Play: one game to grow, so it learns faster
+ const L=heroLvl(h.xp);if(L<=h.lvl)return;
  const m0=h.max,was=h.lvl;h.lvl=L;h.max=heroMax(L);if(!(h.down>0))h.hp=Math.min(h.max,h.hp+h.max-m0);
  if(L>=10&&was<10)heroFinal(h);else pop(h.x,h.y-.9,'LEVEL UP!','#ffd96a',true);sparkle(h.x,h.y,'#ffd96a',20);sfx('unlock');const p=HPOW[L];
  banner(`Hero level ${L}!`,p?`${ic('hero0',1)} New power: <b>${p.n}.</b> ${p.d}`:`${ic('hero0',1)} The ${HERO.name} gets tougher and hits harder.`,{ms:5000});heroKey=''}
@@ -1003,19 +1153,19 @@ function stepHero(dt){
  const h=G.hero,L=h.lvl;if(h.tf>0)h.tf-=dt;
  if(h.down>0){h.down-=dt;if(h.down<=0){heroHome(h);h.hp=h.max;sparkle(h.x,h.y,'#ffd96a',16);addText(h.x,h.y-.7,'Back!','#ffd96a');heroKey=''}return}
  // walk to where the player tapped
- const dx=h.tx-h.x,dy=h.ty-h.y,d=Math.hypot(dx,dy),st=HERO.spd*dt;
+ const dx=h.tx-h.x,dy=h.ty-h.y,d=Math.hypot(dx,dy),st=HERO.spd*boost('boots')*dt;
  h.moving=d>.02;if(h.moving){if(d<=st){h.x=h.tx;h.y=h.ty}else{h.x+=dx/d*st;h.y+=dy/d*st}if(Math.abs(dx)>.05)h.face=dx>0?1:-1;h.walk+=dt}
  // standing on the road, it blocks ground monsters
- h.rd=null;if(!h.moving){let bd=.5;for(const q of MP.samples){const dd=Math.hypot(q.x-h.x,q.y-h.y);if(dd<bd){bd=dd;h.rd=q.d}}}
+ h.rd=null;if(!h.moving){let bd=.5;for(const q of MP.samples){const dd=Math.hypot(q.x-h.x,q.y-h.y);if(dd<bd){bd=dd;h.rd=q.d;h.road=q.rd}}}
  // it holds 1 monster (2 from level 4, 3 from level 8); the rest walk past
- let hurt=0;if(h.rd!=null){const cap=L>=8?3:L>=4?2:1,cand=[],hd=h.held||new Set();for(const e of G.enemies){if(e.dead||e.def.fly||e.blk)continue;const g=h.rd-e.d;if(g>=-.05&&g<=.36)cand.push(e)}
+ let hurt=0;if(h.rd!=null){const cap=L>=8?3:L>=4?2:1,cand=[],hd=h.held||new Set();for(const e of G.enemies){if(e.dead||e.def.fly||e.blk||!sameRoad(e,h.road,h.rd))continue;const g=e.back?e.d-h.rd:h.rd-e.d;if(g>=-.05&&g<=.36)cand.push(e)}
   cand.sort((a,b)=>(hd.has(b.id)-hd.has(a.id))||(b.d-a.d));const now=cand.slice(0,cap);h.held=new Set(now.map(e=>e.id));for(const e of now){e.blk=h;hurt+=e.atk}}else h.held=null;
  if(hurt){h.hp-=hurt*dt;h.calm=0}else{h.calm+=dt;if(h.calm>2)h.hp=Math.min(h.max,h.hp+h.max*.05*dt)}
- if(h.hp<=0){h.down=HERO.re;h.moving=false;burst(h.x,h.y,'#ffd96a',16);pop(h.x,h.y-.6,'OUCH!','#ff8fa3');sfx('leak');for(const e of G.enemies)if(e.blk===h)e.blk=null;if(ui.hero){ui.hero=false;refreshPanel()}return}
+ if(h.hp<=0){META.heroKO++;h.down=HERO.re/boost('wind2');h.moving=false;burst(h.x,h.y,'#ffd96a',16);pop(h.x,h.y-.6,'OUCH!','#ff8fa3');sfx('leak');for(const e of G.enemies)if(e.blk===h)e.blk=null;if(ui.hero){ui.hero=false;refreshPanel()}return}
  // sword
  const can=e=>!e.dead&&!(e.inv&&!e.rev&&L<6),near=r=>G.enemies.filter(e=>can(e)&&Math.hypot(e.x-h.x,e.y-h.y)<=r);
  h.cd-=dt;h.sw=Math.max(0,h.sw-dt);
- if(h.cd<=0){const tg=h.moving?[]:near(HERO.r);if(tg.length){h.cd=1/HERO.rate;h.sw=.22;
+ if(h.cd<=0){const tg=h.moving?[]:near(HERO.r);if(tg.length){h.cd=1/(HERO.rate*boost('blade'));h.sw=.22;
    const foe=tg.reduce((a,b)=>Math.hypot(b.x-h.x,b.y-h.y)<Math.hypot(a.x-h.x,a.y-h.y)?b:a);h.face=foe.x>=h.x?1:-1;
    for(const e of L>=8?tg:[foe]){heroHit(e,heroDmg(h));if(!e.dead)sparks(e.x,e.y,e.x-h.x,e.y-h.y,'#fff7b0',3)}sfx('bolt')}else h.cd=0}
  // Shockwave
@@ -1036,8 +1186,8 @@ function hitStop(s,gap=.35){if(gap&&FX.now-FX.lastStop<gap)return;if(s>FX.stop){
 function invFrame(s=.05){if(!RM)FX.inv=Math.max(FX.inv,s)}
 function impStar(x,y,r,col,life=.12){if(FX.imp.length<48)FX.imp.push({x,y,r,col,life,max:life,rot:Math.random()*6.28,n:7+(Math.random()*4|0)})}
 function blinkTarget(e){
- if(e.def.fly){const d=Math.min(e.d+BLINK.r,MP.flyLen-.6);if(d<=e.d+.5)return null;const f=d/MP.flyLen;return{d,x:MP.start.x+(MP.end.x-MP.start.x)*f,y:MP.start.y+(MP.end.y-MP.start.y)*f}}
- let best=null;for(const q of MP.samples){if(q.d<=e.d+1||q.d>e.d+BLINK.max||q.d>MP.len-.6)continue;if(Math.hypot(q.x-e.x,q.y-e.y)<=BLINK.r&&(!best||q.d>best.d))best=q}
+ if(e.def.fly){const d=Math.min(e.d+BLINK.r,MP.flyLen-.6);if(d<=e.d+.5)return null;const f=d/MP.flyLen,st=MP.roads[e.road||0].start;return{d,x:st.x+(MP.end.x-st.x)*f,y:st.y+(MP.end.y-st.y)*f}}
+ let best=null;for(const q of MP.samples){if((q.rd!==(e.road||0)&&q.d<MP.merge)||q.d<=e.d+1||q.d>e.d+BLINK.max||q.d>MP.len-.6)continue;if(Math.hypot(q.x-e.x,q.y-e.y)<=BLINK.r&&(!best||q.d>best.d))best=q}
  return best&&{d:best.d,x:best.x,y:best.y}}
 function doBlink(e){const to=e.blinkTo;e.blinkTo=null;e.blinkCd=e.blink;if(!to||to.none||to.d<=e.d+.3)return;
  const poof=(x,y)=>{G.booms.push({x,y,r:.75,life:.35,max:.35,col:'#3ff0ff',ring:1});sparkle(x,y,'#3ff0ff',10);sparkle(x,y,'#ffffff',4)};
@@ -1049,7 +1199,7 @@ function hexBlast(e){
  if(n)pop(e.x,e.y-.8,'HEX!','#c77dff')}
 // ---------------- legends ----------------
 function legStep(t,dt){
- const k=t.k;if(k==='rune'||k==='summon'||k==='fire'||k==='poison'||k==='sniper')return;// those work all the time
+ const k=t.k;if(k==='rune'||k==='summon'||k==='trap'||k==='fire'||k==='poison'||k==='sniper')return;// those work all the time
  t.lcd=(t.lcd||0)-dt;if(t.lcd>0)return;
  const D=TW[k],s=stats(t),src={D,s,t},inR=r=>G.enemies.filter(e=>targetable(e,D,t)&&dist(e,t)<=r),gold=()=>sparkle(t.x,t.y-.4,'#ffd96a',8);
  if(k==='bolt'){const tg=targets(t,s,6);if(!tg.length){t.lcd=0;return}t.lcd=3;const s2={...s,dmg:s.dmg*3};
@@ -1072,9 +1222,47 @@ function legStep(t,dt){
  else if(k==='sun'){const tg=inR(s.range);if(!tg.length){t.lcd=0;return}t.lcd=6;
   for(const e of tg){impStar(e.x,e.y,6,'#fff1a0',.1);hit(e,s.dmg*40,src,true)}
   G.booms.push({x:t.x,y:t.y,r:s.range,life:.6,max:.6,col:'#fff1a0',ring:1,nova:1});sfx('boom');gold()}
+ else if(k==='magnet'){const R=s.range*1.35,tg=inR(R).filter(e=>!e.def.boss);if(!tg.length){t.lcd=0;return}t.lcd=7;
+  let ad=null,bd=9;for(const q of MP.samples){const d=dist(q,t);if(d<bd){bd=d;ad=q}}
+  for(const e of tg){if(!isFly(e)&&!e.def.fly&&ad&&sameRoad(e,ad.rd,ad.d)&&!e.back){const k=Math.min(e.guard?.4:1.6,Math.max(0,e.d-ad.d));if(k>0){e.d-=k;setPos(e)}}
+   if(e.def.fly){e.mag=3;e.d=Math.max(0,e.d-.8);setPos(e)}if(e.sh>0)shieldHit(e,e.shM*(e.guard?.2:.6),'magnet');hit(e,s.dmg*3,src,true);if(!e.dead)e.stun=Math.max(e.stun,e.guard?.4:1.2)}
+  G.booms.push({x:t.x,y:t.y,r:R,life:.7,max:.7,col:'#b04dff',ring:1,pull:1});G.booms.push({x:t.x,y:t.y,r:R,life:.6,max:.6,col:'#b04dff',ring:1,hex:1});sfx('hex');gold()}
  else if(k==='wind'){if(!targets(t,s,1).length){t.lcd=0;return}let st=null;for(const q of MP.samples)if(dist(q,t)<=s.range&&(!st||q.d>st.d))st=q;if(!st){t.lcd=0;return}t.lcd=5;
-  G.zones.push({k:'tornado',d:st.d,end:Math.max(0,st.d-7),sp:3.2,hit:new Set(),dmg:s.dmg*4,src,x:st.x,y:st.y,life:9,max:9});sfx('wind');gold()}
+  G.zones.push({k:'tornado',rd:MP.roads.length>1&&st.d>=MP.merge?Math.random()*2|0:st.rd,d:st.d,end:Math.max(0,st.d-7),sp:3.2,hit:new Set(),dmg:s.dmg*4,src,x:st.x,y:st.y,life:9,max:9});sfx('wind');gold()}
 }
+// ---------------- Jerry's version: Rune Trap, Magnet, Shieldbearer and Thief ----------------
+function stepTrap(t,D,s,dt){
+ const max=1+lvl(t,'twin');if(t.ch==null)t.ch=max;
+ if(t.gap>0)t.gap-=dt;
+ if(t.ch<max){t.cd-=dt;if(t.cd<=0){t.ch=max;t.cd=0;sparkle(t.x,t.y,'#ffb347',5)}}
+ if(t.ch<=0||t.gap>0)return;
+ if(!G.enemies.some(e=>!e.dead&&!isFly(e)&&Math.hypot(e.x-t.x,e.y-t.y)<=.4))return;
+ t.ch--;t.gap=.7;t.cd=1/s.rate;t.fireT=.12;const src={D,s,t},fr=lvl(t,'chill');
+ for(const e of G.enemies)if(e.sh>0&&!e.dead&&dist(e,t)<=s.range+.2)shieldHit(e,s.dmg,'trap');
+ explode(t.x,t.y,s.range,s.dmg,src,null);
+ if(fr){for(const e of G.enemies)if(!e.dead&&!isFly(e)&&dist(e,t)<=s.range+.15&&!(e.frzCd>0)){e.frz=Math.max(e.frz,e.def.boss?.3:.6+.4*fr);e.frzCd=e.frz+1.6}G.booms.push({x:t.x,y:t.y,r:s.range,life:.45,max:.45,col:'#9fe6ff',ring:1,nova:1})}
+ if(t.leg)lava(t.x,t.y,{D,s:{...s,dmg:s.dmg*.35},t})}
+function stepMagnet(t,D,s,dt){
+ t.cd-=dt;if(t.cd>0)return;
+ const tg=G.enemies.filter(e=>targetable(e,{},t)&&dist(e,t)<=s.range);if(!tg.length){t.cd=0;return}
+ t.cd=1/s.rate;t.fireT=.12;const src={D,s,t},rp=lvl(t,'strip'),cr=lvl(t,'crush');
+ for(const e of tg){
+  if(e.def.fly){if(!(e.mag>0))sparkle(e.x,e.y,'#ff8fa3',5);e.mag=2.4+.3*cr;e.slowT=Math.max(e.slowT,1.6);e.slowA=Math.max(e.slowT>0?e.slowA:0,.5)}
+  if(e.armor){e.strip=Math.max(e.stripT>0?e.strip:0,2+1.5*rp);e.stripT=3.5}
+  if(e.sh>0)shieldHit(e,e.shM*(.16+.1*rp)*(e.guard?.4:1),'magnet');
+  hit(e,s.dmg*(1+.35*cr),src,true);if(cr&&!e.dead)e.stun=Math.max(e.stun,e.def.boss?.1:.15+.12*cr)}
+ G.booms.push({x:t.x,y:t.y,r:s.range,life:.4,max:.4,col:'#ff8fa3',ring:1,pull:1});sfx('magnet')}
+// shields: who is covered right now (monsters just behind a Shieldbearer on the same road)
+function coverStep(){
+ const S=G.enemies.filter(e=>e.sh>0&&!e.dead);for(const e of G.enemies)e.cov=null;
+ for(const s of S)for(const e of G.enemies){if(e===s||e.dead||e.def.shield||e.def.boss||isFly(e)||e.back||!sameRoad(e,s.road,s.d))continue;const g=s.d-e.d;if(g>=-.1&&g<=SHD_.back*(s.guard?1.6:1))e.cov=s}}
+function shieldHit(e,a,k){if(!(e.sh>0))return;const x=Math.min(e.sh,a);e.sh-=a;G.dmgBy[k]=(G.dmgBy[k]||0)+x;e.shT=G.t+.12;
+ if(e.sh<=0){e.sh=0;META.shields++;pop(e.x,e.y-.5,'SHIELD DOWN!','#c4f1ff',true);debris(e.x,e.y,'#56B4E9',7,1.2);impStar(e.x,e.y,8,'#c4f1ff',.14);sfx('clang');e.stun=Math.max(e.stun,.5)}}
+function steal(e){
+ const g=Math.min(G.gold,Math.max(25,Math.min(60+8*effW(),Math.round(G.gold*.2))));G.gold-=g;e.carry=g;e.back=1;e.pushed=0;e.d=MP.len-.05;META.stolen+=g;setPos(e);
+ pop(e.x,e.y-.6,g?'STOLEN!':'NO GOLD!','#ffcf7a',true);if(g)addText(MP.end.x,MP.end.y-1.2,'-'+g+' gold','#ff8fa3',1.4);sparkle(e.x,e.y,'#F0C94A',14);sfx('steal');
+ if(!G.seen.steal){G.seen.steal=1;banner('Stop, thief!',`${ic('thief0',1)} It took ${g} ${ic('coin',1)}. Beat it before it gets back to the portal and you get it all back!`,{red:1,ms:5000})}}
+function thiefAway(e){e.dead=true;e.w.alive--;G.booms.push({x:e.x,y:e.y,r:.8,life:.4,max:.4,col:'#9a4dff',ring:1});if(e.carry)addText(e.x,e.y+.6,e.carry+' gold gone!','#ff8fa3',1.6);sfx('leak')}
 function lava(x,y,src){
  for(const z of G.zones)if(z.k==='lava'&&Math.hypot(z.x-x,z.y-y)<.5){z.life=z.max;return}
  const own=G.zones.filter(z=>z.k==='lava'&&z.t===src.t);if(own.length>=5)own[0].life=0;
@@ -1088,9 +1276,9 @@ function plague(e){let n=0;for(const o of G.enemies){if(o===e||o.dead||dist(o,e)
 function stepZones(dt){
  for(const z of G.zones){z.life-=dt;
   if(z.k==='cloud'){for(const e of G.enemies){if(e.dead||Math.hypot(e.x-z.x,e.y-z.y)>z.r+.1)continue;e.poisD=Math.max(e.poisT>0?e.poisD:0,z.dps);e.poisT=Math.max(e.poisT,1.2);if(z.t.leg)e.plague=1}}
-  else if(z.k==='lava'){for(const e of G.enemies){if(e.dead||e.def.fly||Math.hypot(e.x-z.x,e.y-z.y)>z.r)continue;e.burnD=Math.max(e.burnT>0?e.burnD:0,z.dps);e.burnT=Math.max(e.burnT,.6)}}
-  else if(z.k==='tornado'){z.d-=z.sp*dt;if(z.d<=z.end)z.life=0;const p=posAt(Math.max(0,z.d));z.x=p.x;z.y=p.y;
-   for(const e of G.enemies){if(e.dead||e.def.fly||z.hit.has(e)||Math.abs(e.d-z.d)>.45)continue;z.hit.add(e);hit(e,z.dmg,z.src,true)}
+  else if(z.k==='lava'){for(const e of G.enemies){if(e.dead||isFly(e)||Math.hypot(e.x-z.x,e.y-z.y)>z.r)continue;e.burnD=Math.max(e.burnT>0?e.burnD:0,z.dps);e.burnT=Math.max(e.burnT,.6)}}
+  else if(z.k==='tornado'){z.d-=z.sp*dt;if(z.d<=z.end)z.life=0;const p=posAt(Math.max(0,z.d),z.rd);z.x=p.x;z.y=p.y;
+   for(const e of G.enemies){if(e.dead||e.def.fly||z.hit.has(e)||Math.abs(e.d-z.d)>.45||!sameRoad(e,z.rd,z.d))continue;z.hit.add(e);hit(e,z.dmg,z.src,true)}
    if(Math.random()<.5)G.parts.push({x:z.x+(Math.random()-.5)*.5,y:z.y,vx:(Math.random()-.5)*1.5,vy:-1,life:.4,max:.4,col:'#cffff4',sz:.05})}}
  G.zones=G.zones.filter(z=>z.life>0)}
 function pop(x,y,txt,col,big=false){const l=big?1.3:.6;G.texts.push({x,y,txt,col,life:l,max:l,big,pop:1,tiny:!big,rot:Math.random()*6.28,sl:Math.random()<.5?1:-1})}
@@ -1148,6 +1336,12 @@ const ART={
  sniper1:['.........r','........gG','.......gG.','..DDDDgG..','.DGggGGD..','DGgrrgGGD.','DGrpwrGGD.','DGgrrgGGD.','.DGggGGD..','..DDDDD...'],
  cloud:['...NNN....','..NnnnN...','.NnnnnnNN.','NnnwnnNnnN','NnnnnnnnnN','.NNNNNNNN.'],
  summon0:['....V....n','...VVV..nNn','...VVV...k.','..VVVVV..k.','.VVVVVVV.k.','...sss...k.','...sxs...k.','..VVVVVV.k.','.VVVVVVVVk.'],
+ // Jerry's version: the Rune Trap is a stone plate on the road (off: still resetting), the Magnet sparks between its tips
+ trap0:['..kkkkkkkk..','.kjjjjjjjjK.','kjjjffffjjjK','kjjfjFFjfjjK','kjfjFzzFjfjK','kjfjFzzFjfjK','kjjfjFFjfjjK','kjjjffffjjjK','.kjjjjjjjjK.','..KKKKKKKK..'],
+ trap1:['..kkkkkkkk..','.kjjjjjjjjK.','kjjjFFFFjjjK','kjjFjzzjFjjK','kjFjzYYzjFjK','kjFjzYYzjFjK','kjjFjzzjFjjK','kjjjFFFFjjjK','.kjjjjjjjjK.','..KKKKKKKK..'],
+ trapOff:['..KKKKKKKK..','.KjjjjjjjjK.','KjjjDDDDjjjK','KjjDjjjjDjjK','KjDjjDDjjDjK','KjDjjDDjjDjK','KjjDjjjjDjjK','KjjjDDDDjjjK','.KjjjjjjjjK.','..KKKKKKKK..'],
+ magnet0:['hhhy..yhhh','hWh.yy.hWg','rrr....rrR','rpr....rrR','rpr....rrR','rprr..rrrR','.rprrrrrR.','..rrrrrR..','...RRRR...'],
+ magnet1:['hhh.yy.hhh','hWhy..yhWg','rrr....rrR','rpr....rrR','rpr....rrR','rprr..rrrR','.rprrrrrR.','..rrrrrR..','...RRRR...'],
  // ---- monsters ----
  blob0:['...vvvv...','..vVVVVv..','.vVVVVVVV.','.VyyVVyyV.','.VyxVVyxV.','.VVVVVVVV.','VVVVVVVVVV','.VVV.VVVV.'],
  blob1:['..........','...vvvv...','.vvVVVVvv.','vVyyVVyyVV','vVyxVVyxVV','VVVVVVVVVV','VVVVVVVVVV','.VV.VVV.VV'],
@@ -1162,6 +1356,12 @@ const ART={
  split1:['............','..NNN..NNN..','.NEEENNEEEN.','NEyyEENyyEEN','NEyxEENyxEEN','NEEEEENEEEEN','NEEEEENEEEEN','.NN.NN.NN.N.'],
  mini0:['.NNNN.','NyNNyN','NxNNxN','NNNNNN','.N..N.'],
  mini1:['......','.NNNN.','NyNNyN','NxNNxN','NNNNNN'],
+ thief0:['...EEEEE...','..EeeeeeE..','.EeeeeeeeE.','.EsssssssE.','.xyyxxxyyx.','.xyxxxxyxx.','..sssssss..','.rrrrrrrrrr','.EeeooeeE.r','.EeeeeeeE..','..KK...KK..'],
+ thief1:['...EEEEE...','..EeeeeeE..','.EeeeeeeeE.','.EsssssssE.','.xyyxxxyyx.','.xyxxxxyxx.','..sssssss..','.rrrrrrrrr.','.EeeooeeErr','.EeeeeeeE..','...KK.KK...'],
+ shield0:['...VVVVVV...','..VvvvvvvV..','.VvyyvvyyvV.','.VvyxvvyxvV.','hbbbbbbbbbbg','hbccBwwBccBg','hbcBBwwBBcBg','hbwwwwwwwwBg','.hbcBwwBcBg.','..hbBwwBBg..','...hhhggg...'],
+ shield1:['............','...VVVVVV...','.VVvvvvvvVV.','.VvyyvvyyvV.','hbbbbbbbbbbg','hbccBwwBccBg','hbcBBwwBBcBg','hbwwwwwwwwBg','.hbcBwwBcBg.','..hbBwwBBg..','...hhhggg...'],
+ shieldB0:['...VVVVVV...','..VvvvvvvV..','.VvyyvvyyvV.','.VvyxvvyxvV.','.VvvvvvvvvV.','VVvvxxxxvvVV','VVvvvvvvvvVV','.VvvvvvvvvV.','..VVV..VVV..'],
+ shieldB1:['............','...VVVVVV...','.VVvvvvvvVV.','.VvyyvvyyvV.','.VvyxvvyxvV.','VVvvxxxxvvVV','VVvvvvvvvvVV','.VvvvvvvvvV.','...VV..VV...'],
  heal0:['...nnnn...','..nEEEEn..','.nEEnnEEn.','nEEEnnEEEn','nEnnnnnnEn','nEnnnnnnEn','nEyEnnEyEn','.nEEnnEEn.','..nEEEEn..','...nnnn...'],
  heal1:['..........','...nnnn...','.nnEnnEnn.','nEEEnnEEEn','nEnnnnnnEn','nEnnnnnnEn','nEyEnnEyEn','nEEEnnEEEn','.nnnnnnnn.','..........'],
  boss0:['....r..r....r..r....','...rr.rr....rr.rr...','..xxxxxxxxxxxxxxxx..','.xxxxxxxxxxxxxxxxxx.','.xxPPxxxxxxxxxxPPxx.','xxxrrrxxxxxxxxrrrxxx','xxxrwrPxxxxxxPrwrxxx','xxxrrrxxxxxxxxrrrxxx','xxxxxxxxxxxxxxxxxxxx','xxxxRRRRRRRRRRRRxxxx','xxxRwRwRwRwRwRwRRxxx','xxxRRRRRRRRRRRRRRxxx','.xxxRwRwRwRwRwRRxxx.','.xxxxxxxxxxxxxxxxxx.','..xxxxxxxxxxxxxxxx..','..xxx..xxxxxx..xxx..','.xxx....xxxx....xxx.'],
@@ -1208,6 +1408,8 @@ const ART={
  broken:['.rrr.rrr.','rwpr.rrrr','rprr.rrrr','rrr.rrrrR','.rrr.rrR.','..rr.rR..','...r.R...','....R....'],
  skull:['..hhhhh..','.hwwwwwh.','hwwwwwwwh','hwxxwxxwh','hwxxwxxwh','.hwwxwwh.','..hwwwh..','..h.h.h..'],
  lock:['..ggg...','.g...g..','.g...g..','oooooooo','oyyyyyyo','oyyOOyyo','oyyyOyyo','oooooooo'],
+ sshard:['....y....','...yYy...','...YwY...','..yYwYo..','.yyYwYyo.','.yYYwYyo.','..yYYyo..','...yyo...','....o....'],
+ chart:['.......hh','.......hW','....yy.hW','....yo.hW','bb..yo.hW','bB..yo.hW','bB..yo.hW','bB..yo.hW','ggggggggg'],
  eye:['....www....','..wwwwwww..','.wwwbBbwww.','wwwbB0Bbwww','.wwwbBbwww.','..wwwwwww..','....www....'],
  shard:['bbbbbbb','bcWcWcb','.bcWcb.','.bcWcb.','..bWb..','..bcb..','...b...'],
  target:['...rrrr...','..r....r..','.r.wwww.r.','r.w.rr.w.r','r.w.rr.w.r','.r.wwww.r.','..r....r..','...rrrr...'],
@@ -1280,6 +1482,7 @@ function buildArt(){
  mkSpr('starOff',ART.star,{y:'#4d3f86',Y:'#4d3f86',o:'#342a6b'});
  MAPS.forEach((M,i)=>mkSpr('deco0_'+i,ART.deco0,{A:M.deco,a:mix(M.deco,'#000000',.45)}));
  for(const k of ORDER){const b=mkSpr('base_'+k,ART.base,{A:TW[k].col});
+  if(TW[k].trap){TWS[k]=['trap0','trap1','trapOff'].map(n=>{const c=document.createElement('canvas');c.width=16;c.height=20;const top=SPR[n];c.getContext('2d').drawImage(top,8-(top.width>>1),12-(top.height>>1));return c});continue}
   TWS[k]=[0,1].map(f=>{const c=document.createElement('canvas');c.width=16;c.height=20;const g=c.getContext('2d');g.drawImage(b,1,20-b.height);const top=SPR[k+f];g.drawImage(top,Math.round(8-top.width/2),20-b.height-top.height+3);return c})}
  {const b=mkSpr('base_hero',ART.base,{A:'#ffd96a'}),c=document.createElement('canvas');c.width=16;c.height=20;const g=c.getContext('2d');g.drawImage(b,1,20-b.height);const top=SPR.hero0;g.drawImage(top,Math.round(8-top.width/2),20-b.height-top.height+3);TWS.hero=[c,c]}
 }
@@ -1300,7 +1503,7 @@ function iconURL(c,sc=6){return hdOf(c,sc).toDataURL()}
 const icW=c=>(c.width+2*Math.max(1,Math.round(6*.3))/6).toFixed(2),icH=c=>(c.height+2*Math.max(1,Math.round(6*.3))/6).toFixed(2);
 (function(){
  let css='';const add=(n,c)=>{css+=`.i-${n}{--im:url(${iconURL(c)});--iw:${icW(c)};--ih:${icH(c)}}`};
- for(const n of ['cloud','heart','coin','star','starOff','pause','play','ffwd','freeze','resume','trophy','book','sndOn','sndOff','restart','home','back','check','easy','normal','hard','sparkle','crown','broken','skull','lock','target','close','range','multi','dmg','boom','bounce','pierce','crit','bag','shield','more','wave','eye','shard','crystal','blob0','imp0','brute0','ghost0','bat0','split0','heal0','inv0','boss0','hero0','flag'])add(n,SPR[n]);
+ for(const n of ['cloud','heart','coin','star','starOff','pause','play','ffwd','freeze','resume','trophy','book','sndOn','sndOff','restart','home','back','check','easy','normal','hard','sparkle','crown','broken','skull','lock','target','close','range','multi','dmg','boom','bounce','pierce','crit','bag','shield','more','wave','eye','shard','crystal','blob0','imp0','brute0','ghost0','bat0','split0','heal0','inv0','thief0','shield0','boss0','hero0','flag','sshard','chart'])add(n,SPR[n]);
  for(const k of [...ORDER,'hero'])add('t-'+k,TWS[k][0]);
  css+=`.tb{--lockim:url(${iconURL(SPR.lock)})}`;
  const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
@@ -1349,8 +1552,8 @@ function ptext(c,txt,x,y,col,size=8,clamp=true){c.font=size+'px PS2P';c.textAlig
  c.fillStyle='#0a0614';for(const [dx,dy] of [[-o,0],[o,0],[0,-o],[0,o],[-o,-o],[o,o],[-o,o],[o,-o]])c.fillText(txt,x+dx,y+dy);c.fillStyle=col;c.fillText(txt,x,y)}
 function drawBg(){
  const c=bg.getContext('2d'),M=MP.M,cols=CW/TS,rows=CH/TS;RK=K;c.setTransform(K,0,0,K,0,0);c.imageSmoothingEnabled=false;c.clearRect(0,0,CW,CH);
- const [ox,oy]=M.pts[0],W=(i,j)=>land?[j,i]:[i,j];
- const isP=(i,j)=>{const [x,y]=W(i,j);return MP.path.has(x+','+y)||(x===ox&&y===oy)};
+ const starts=[M.pts[0]].concat(M.pts2?[M.pts2[0]]:[]),W=(i,j)=>land?[j,i]:[i,j];
+ const isP=(i,j)=>{const [x,y]=W(i,j);return MP.path.has(x+','+y)||starts.some(([ox,oy])=>x===ox&&y===oy)};
  const R=rng(MP.i*31+1),gA=M.g1,gB=mix(M.g1,'#ffffff',.035),ed=M.edge,INK='#0a0614';
  // grass: each tile is a slightly rounded raised slab with a lit top-left rim and a cel-shaded bottom-right rim
  c.fillStyle=mix(M.g1,INK,.55);c.fillRect(0,0,CW,CH);
@@ -1411,7 +1614,18 @@ function drawEye(c,cx,cy0,o,t,tw){const e=o*o*(3-2*o),st=e<.15?0:e<.45?1:e<.8?2:
  if(st>=2){const g=tw&&tw.eyeTg,ix=g?Math.max(-2,Math.min(2,Math.round((g.x-tw.x)*1.5))):Math.round(Math.sin(t*1.1)*1.5),ih=st===3?2:1;
   for(let dy=-ih;dy<=ih;dy++){const w=Math.abs(dy)===2?3:5;c.fillStyle=Math.abs(dy)===2||w===5&&false?'#CC79A7':'#CC79A7';c.fillRect(cx+ix-(w>>1),cy+dy,w,1);if(Math.abs(dy)<2){c.fillStyle='#ff3d6e';c.fillRect(cx+ix-1,cy+dy,3,1)}}
   c.fillStyle='#120818';c.fillRect(cx+ix,cy-(ih-1),1,2*ih-1);c.fillStyle='#ffffff';c.fillRect(cx+ix-1,cy-1,1,1)}}
+function drawTrap(c,x,y,t,lv,sel,ph,lg,tw){
+ const max=tw?1+lvl(tw,'twin'):1,ch=tw&&tw.ch!=null?tw.ch:max,on=ch>0;
+ if(on)glow(c,x+8,y+8,9,lg?'#ffd96a':'#ff8a3c',.28+.12*Math.sin(t*4+ph));
+ blit(c,TWS.trap[on?Math.floor(t*3+ph)%2:2],x,y-4);
+ if(tw&&ch<max){const f=1-Math.max(0,tw.cd)*stats(tw).rate;c.save();c.strokeStyle='#ffb347';c.lineWidth=1.2;c.beginPath();c.arc(x+8,y+8,6.4,-Math.PI/2,-Math.PI/2+6.2832*Math.max(0,Math.min(1,f)));c.stroke();c.restore()}
+ for(let i=0;max>1&&i<max;i++){c.fillStyle='#0a0614';c.fillRect(x+8-max*2+i*4,y-1,4,4);c.fillStyle=i<ch?'#ffd96a':'#4a3a2e';c.fillRect(x+9-max*2+i*4,y,2,2)}
+ if(lv>0)for(let i=0;i<8;i++){const n=Math.floor((lv-1-i)/8)+1;if(n<=0)continue;c.fillStyle=n===1?'#ffd96a':'#ff9ad5';c.fillRect(x+1+i*2,y+15,1,1)}
+ if(lg)spr(c,'crown',x+8,y+1+Math.round(Math.sin(t*3+ph)*.8));
+ if(sel){c.fillStyle=Math.floor(t*4)%2?'#ffffff':'#F0E442';for(const [px,py,sx,sy] of [[0,0,1,1],[15,0,-1,1],[0,15,1,-1],[15,15,-1,-1]])for(let q=0;q<3;q++){c.fillRect(x+px+sx*q,y+py,1,1);c.fillRect(x+px,y+py+sy*q,1,1)}}
+}
 function drawTower(c,k,x,y,t,lv,sel,ph=0,lg=0,tw=null){ // x,y = tile top-left
+ if(k==='trap'){drawTrap(c,x,y,t,lv,sel,ph,lg,tw);return}
  glow(c,x+8,y+9,9,TW[k].col,.2+Math.min(.3,lv*.015));if(lg)glow(c,x+8,y+6,13,'#ffd96a',.28+.08*Math.sin(t*3+ph));
  shadow(c,x+8.5,y+14,7.5,2.6,.8);blit(c,TWS[k][Math.floor(t*3+ph)%2],x,y-4);
  if(k==='bolt')for(let i=0;i<2;i++){const a=t*4+i*Math.PI;c.fillStyle=Math.sin(a)>0?'#fff7b0':'#CC79A7';c.fillRect(Math.round(x+8+Math.cos(a)*6),Math.round(y+4+Math.sin(a)*2),1,1)}
@@ -1421,9 +1635,9 @@ function drawTower(c,k,x,y,t,lv,sel,ph=0,lg=0,tw=null){ // x,y = tile top-left
  if(lg){spr(c,'crown',x+8,y-2+Math.round(Math.sin(t*3+ph)*.8));for(let i=0;i<2;i++){const a=t*2.5+ph+i*Math.PI;c.fillStyle=Math.sin(a)>0?'#ffffff':'#ffd96a';c.fillRect(Math.round(x+8+Math.cos(a)*8),Math.round(y+8+Math.sin(a)*3),1,1)}}
  if(sel){c.fillStyle=Math.floor(t*4)%2?'#ffffff':'#F0E442';for(const [px,py,sx,sy] of [[0,0,1,1],[15,0,-1,1],[0,15,1,-1],[15,15,-1,-1]])for(let q=0;q<3;q++){c.fillRect(x+px+sx*q,y+py,1,1);c.fillRect(x+px,y+py+sy*q,1,1)}}
 }
-const EFR={bat:10,imp:6};
+const EFR={bat:10,imp:6,thief:7};
 function drawEnemy(c,e,t){
- const d=e.def,[x,y]=S(e.x,e.y),n=e.type+(Math.floor(t*(EFR[e.type]||3)+e.ph)%2),s=SPR[n],hw=s.width>>1,hh=s.height>>1;
+ const d=e.def,[x,y]=S(e.x,e.y),fly=isFly(e),n=e.type+(d.shield&&!(e.sh>0)?'B':'')+(Math.floor(t*(fly||!d.fly?EFR[e.type]||3:3)+e.ph)%2),s=SPR[n],hw=s.width>>1,hh=s.height>>1;
  let a=1;const spot=e.inv&&!e.rev&&e.spot;if(e.inv&&!e.rev)a=spot?.92:.16+.1*Math.sin(t*6+e.ph);if(spot)glow(c,x,y,hw+8,'#ff9ad5',.42+.12*Math.sin(t*8));if(e.blinkTo&&!e.blinkTo.none)a*=.55+.45*Math.abs(Math.sin(t*22));if(d.ghost)a*=.85;
  if(e.elite&&a>.5){glow(c,x,y,hw+7,TRAITS[e.trait].col,.55+.15*Math.sin(t*5));if(e.trait==='swift'){c.fillStyle='#ffd94a';for(let i=0;i<3;i++)c.fillRect(x-hw-4-((t*20+i*3|0)%5),y-2+i*2,2,1)}
   if(e.blink){const g=Math.floor(t*9+e.ph)%3;c.fillStyle='#3ff0ff';c.fillRect(x-hw-2+g*2,y-hh+((g*5)%(hh*2+1)),1,1);c.fillRect(x+hw+1-g,y+hh-1-g*2,1,1);
@@ -1434,7 +1648,11 @@ function drawEnemy(c,e,t){
  const bob=e.frz>0||e.stun>0?0:Math.round(Math.sin(t*7+e.ph)*.7);
  let qx=x,qy=y+bob,dw=0,dh=0;if(e.sq>0){const k=e.sq/.14,kp=e.kp||1,[vx,vy]=land?[e.ky||0,e.kx||0]:[e.kx||0,e.ky||0];qx+=Math.round(vx*2*kp*k);qy+=Math.round(vy*2*kp*k);if(k>.45){dw=2*kp;dh=-2*kp}else{dw=-1;dh=1}}
  if(e.guard){dw+=s.width>>1;dh+=s.height>>1}
- c.globalAlpha=a;shadow(c,x+.5,y+hh+(d.fly?5:0),hw+(d.boss?4:1.5),d.boss?4:2.2,d.fly?.45:.85);sprSq(c,s,qx,qy,dw,dh);if(e.hitT>0){c.globalAlpha=a*(d.boss?.45:1);sprSq(c,s,qx,qy,dw,dh,'#ffffff')}c.globalAlpha=1;
+ c.globalAlpha=a;shadow(c,x+.5,y+hh+(fly?5:0),hw+(d.boss?4:1.5),d.boss?4:2.2,fly?.45:.85);sprSq(c,s,qx,qy,dw,dh);if(e.hitT>0){c.globalAlpha=a*(d.boss?.45:1);sprSq(c,s,qx,qy,dw,dh,'#ffffff')}c.globalAlpha=1;
+ if(e.shT>G.t&&e.sh>0){c.globalAlpha=.55;sprSq(c,s,qx,qy,dw,dh,'#c4f1ff');c.globalAlpha=1}
+ if(e.cov){c.globalAlpha=a*(.4+.15*Math.sin(t*6+e.ph));pring(c,x-.5,y-.5,Math.max(hw,hh)+3,'#56B4E9',.35,t*2,1.2);c.globalAlpha=1}
+ if(e.mag>0){c.globalAlpha=.8;for(const q of [-1,1])pline(c,x+q*(hw+2),y-3,x+q*(hw+2),y+2,'#ff5f7a',1.2);c.globalAlpha=1}
+ if(e.carry>0){glow(c,x,y,hw+7,'#F0C94A',.45+.15*Math.sin(t*8));blit(c,SPR.bag,Math.round(x+hw-3),Math.round(y-4+bob),8,8)}
  if(e.gild){c.globalAlpha=a*(e.gildT>0?.8:.45);sprSq(c,s,qx,qy,dw,dh,'#ffd96a');c.globalAlpha=1;if(Math.floor(t*6+e.ph)%4===0){c.fillStyle='#ffffff';c.fillRect(x-hw+((t*7+e.ph)*3|0)%(hw*2+1),y-hh+1,1,1)}}
  if(e.frz>0&&!(e.gildT>0)){const bx=x-hw-1,by=y-hh-1,bw=hw*2+3,bh=hh*2+3;c.fillStyle='rgba(160,225,255,.45)';c.fillRect(bx,by,bw,bh);c.fillStyle='#e4f7ff';c.fillRect(bx,by,bw,1);c.fillRect(bx,by+bh-1,bw,1);c.fillRect(bx,by,1,bh);c.fillRect(bx+bw-1,by,1,bh);c.fillStyle='#ffffff';c.fillRect(bx+2,by+2,2,1);c.fillRect(bx+2,by+3,1,1)}
  else if(e.slowT>0){c.fillStyle='rgba(140,210,255,.9)';for(let i=-hw;i<=hw;i+=2)c.fillRect(x+i,y+hh+1,1,1)}
@@ -1442,6 +1660,7 @@ function drawEnemy(c,e,t){
  if(e.stun>0)for(let i=0;i<3;i++){const q=t*6+i*2.1;c.fillStyle='#F0E442';c.fillRect(Math.round(x+Math.cos(q)*hw*.8),Math.round(y-hh-2+Math.sin(q)),1,1)}
  if(spot&&G.t-(e.spotAt||-9)<.45){c.globalAlpha=.85*(1-(G.t-e.spotAt)/.45);sprSq(c,s,qx,qy,dw,dh,'#ffd0ef');c.globalAlpha=1}
  if(e.hp<e.max&&!d.boss&&!e.guard&&!(e.inv&&!e.rev&&!spot))hpBar(c,x,y-hh-4,Math.max(8,hw*2),e.hp/e.max);
+ if(e.sh>0)hpBar(c,x,e.guard?y+hh+4:y-hh-(e.hp<e.max?7:4),Math.max(8,hw*2),e.sh/e.shM,'#56B4E9');
  if(e.elite&&a>.5)spr(c,'crown',x,y-hh-(e.guard?(s.height>>1)+5:e.hp<e.max?9:5)+bob);
  if(e.doomT>0){const f=e.doomT/2;c.globalAlpha=.9;pring(c,x,y,hw+2+f*8,'#b04dff',.25,t*4,1.3);c.globalAlpha=.6+.4*Math.abs(Math.sin(t*8));spr(c,'skull',x,y-hh-(e.elite?16:9));c.globalAlpha=1}
 }
@@ -1537,8 +1756,8 @@ function draw(){
  c.drawImage(bg,0,0,CW,CH);
  // motes
  c.fillStyle=MP.M.edge;for(let i=0;i<12;i++){const a=t*.15+i*1.7,x=(i*1.37+Math.sin(a)*.8+COLS)%COLS,y=(i*2.91-t*.25*(1+i%3*.3)+ROWS*8)%ROWS;const [sx,sy]=S(x,y);c.globalAlpha=.3+.3*Math.sin(t*3+i);c.fillRect(sx,sy,1,1)}c.globalAlpha=1;
- {const pp=posAt(.6),[px,py]=S(pp.x,pp.y);drawPortal(c,px,py,t)}
- if(G.seen.bat||G.seen.batWarn||G.enemies.some(e=>e.def.fly)){const [ax,ay]=S(MP.start.x,MP.start.y),[bx,by]=S(MP.end.x,MP.end.y);c.globalAlpha=.5;pline(c,ax,ay,bx,by,'#CC79A7',1,8,Math.floor(-t*12));c.globalAlpha=1}
+ MP.roads.forEach((r,rd)=>{const pp=posAt(.6,rd),[px,py]=S(pp.x,pp.y);drawPortal(c,px,py,t+rd*2)});
+ if(G.seen.bat||G.seen.batWarn||G.enemies.some(e=>e.def.fly))for(const r of MP.roads){const [ax,ay]=S(r.start.x,r.start.y),[bx,by]=S(MP.end.x,MP.end.y);c.globalAlpha=.5;pline(c,ax,ay,bx,by,'#CC79A7',1,8,Math.floor(-t*12));c.globalAlpha=1}
  // ranges
  if(ui.sel&&G.towers.includes(ui.sel)){const s=stats(ui.sel);rangeCircle(c,ui.sel.x,ui.sel.y,s.range,TW[ui.sel.k].col,t)}
  if(ui.preview){const k=ui.buildSel,p=ui.preview,[x,y]=S(p.c,p.r);rangeCircle(c,p.c+.5,p.r+.5,TW[k].range,TW[k].col,t);c.globalAlpha=.5+.25*Math.sin(t*6);drawTower(c,k,x,y,t,0,true);c.globalAlpha=1;
@@ -1556,7 +1775,7 @@ function draw(){
    for(let i=0;i<3;i++){const q=-t*5+i*2.094;pdisc(c,hx+Math.cos(q)*8-.5,hy+Math.sin(q)*8-.5,.8,'#e3b8ff')}pline(c,hx-3,hy-3,hx+3,hy+3,'#e3b8ff',1.4);pline(c,hx+3,hy-3,hx-3,hy+3,'#e3b8ff',1.4);c.globalAlpha=1}
   if(tw.sees&&tw.k!=='shadow'){const ey=y-(tw.leg?11:8),op=Math.floor(t*1.3+tw.id)%6;c.fillStyle='#0a0614';c.fillRect(x+4,ey-1,8,op?5:3);c.fillStyle='#ffffff';if(op){c.fillRect(x+5,ey,6,3);c.fillStyle='#8f7dff';c.fillRect(x+7,ey,2,3)}else c.fillRect(x+5,ey+1,6,1)}}
  // guardians
- for(const tw of G.towers)if(tw.k==='summon')for(const m of tw.mins){if(m.hp<=0)continue;const p=posAt(m.d),[x,y]=S(p.x,p.y);
+ for(const tw of G.towers)if(tw.k==='summon')for(const m of tw.mins){if(m.hp<=0)continue;const p=posAt(m.d,m.road),[x,y]=S(p.x,p.y);
   if(m.champ){const g=SPR.guard,w=Math.round(g.width*1.6),h=Math.round(g.height*1.6),by=Math.round(Math.sin(t*4+m.d)*.8);glow(c,x,y-2,14,'#ffd96a',.35);shadow(c,x+.5,y+6,8,2.4,.85);blit(c,g,Math.round(x-w/2),Math.round(y-h/2-2+by),w,h);spr(c,'crown',x,y-h/2-6+by);hpBar(c,x,y-h/2-12,14,m.hp/m.max,'#ffd96a');continue}
   glow(c,x,y,8,'#56e39f',.3);shadow(c,x+.5,y+5,5,1.8,.8);spr(c,'guard',x,y+Math.round(Math.sin(t*5+m.d)*.6));hpBar(c,x,y-9,10,m.hp/m.max,'#56e39f')}
  {const [ex,ey]=S(MP.end.x,MP.end.y);drawCrystal(c,ex,ey+6,t,G.hurt>0)}
@@ -1581,7 +1800,7 @@ function draw(){
   for(let i=0;i<n;i++){c.globalAlpha=.55;pline(c,pts[i][0],pts[i][1],pts[i+1][0],pts[i+1][1],b.col,3);c.globalAlpha=1;pline(c,pts[i][0],pts[i][1],pts[i+1][0],pts[i+1][1],'#ffffff',1)}}
  c.restore();
  // explosions and heal rings
- for(const b of G.booms){if(b.xh){drawXH(c,b);continue}if(b.ring){const [sx,sy]=S(b.x,b.y),f=1-b.life/b.max,ef=b.nova?Math.min(1,f*2.2):f;c.globalAlpha=.85*(1-f);if(b.hex){const R=b.r*TS*Math.min(1,f*2.5);c.globalAlpha=.32*(1-f);pdisc(c,sx,sy,R,'#1a0533');c.globalAlpha=.9*(1-f);pring(c,sx,sy,R,'#b04dff',0,0,2);pring(c,sx,sy,Math.max(1,R-3),'#e3b8ff',.3,f*6);c.globalAlpha=1;continue}pring(c,sx,sy,b.r*TS*ef,b.col);if(b.nova){pring(c,sx,sy,Math.max(1,b.r*TS*ef-1),'#ffffff');c.fillStyle='#e4f7ff';for(let i=0;i<10;i++){const a=i*.628+b.x,rr=b.r*TS*ef*(.55+.3*((i*7)%3)/2);c.fillRect(Math.round(sx+Math.cos(a)*rr),Math.round(sy+Math.sin(a)*rr),1,1)}}c.globalAlpha=1}else drawBoom(c,b)}
+ for(const b of G.booms){if(b.xh){drawXH(c,b);continue}if(b.ring){const [sx,sy]=S(b.x,b.y),f=1-b.life/b.max,ef=b.nova?Math.min(1,f*2.2):b.pull?1-f:f;c.globalAlpha=.85*(1-f);if(b.hex){const R=b.r*TS*Math.min(1,f*2.5);c.globalAlpha=.32*(1-f);pdisc(c,sx,sy,R,'#1a0533');c.globalAlpha=.9*(1-f);pring(c,sx,sy,R,'#b04dff',0,0,2);pring(c,sx,sy,Math.max(1,R-3),'#e3b8ff',.3,f*6);c.globalAlpha=1;continue}pring(c,sx,sy,b.r*TS*ef,b.col);if(b.nova){pring(c,sx,sy,Math.max(1,b.r*TS*ef-1),'#ffffff');c.fillStyle='#e4f7ff';for(let i=0;i<10;i++){const a=i*.628+b.x,rr=b.r*TS*ef*(.55+.3*((i*7)%3)/2);c.fillRect(Math.round(sx+Math.cos(a)*rr),Math.round(sy+Math.sin(a)*rr),1,1)}}c.globalAlpha=1}else drawBoom(c,b)}
  // particles
  c.save();c.globalCompositeOperation='lighter';
  for(const p of G.parts){if(p.deb)continue;const [sx,sy]=S(p.x,p.y),s=Math.max(1,Math.round(p.sz*TS));c.globalAlpha=Math.max(0,p.life/p.max);if(p.streak){const [vx,vy]=land?[p.vy,p.vx]:[p.vx,p.vy],L=Math.hypot(vx,vy)||1;pline(c,sx,sy,sx-vx/L*3,sy-vy/L*3,p.col,1);continue}c.fillStyle=p.col;if(p.star){c.fillRect(sx-s,sy,s*2+1,1);c.fillRect(sx,sy-s,1,s*2+1)}else{c.beginPath();c.arc(sx+.5-(s&1?0:.5),sy+.5-(s&1?0:.5),s*.62,0,6.2832);c.fill()}}
@@ -1611,12 +1830,13 @@ function buildBar(){
 }
 function refreshBar(){
  if(!G)return;
- for(const b of $('#bar').children){const k=b.dataset.k;if(k==='hero'){b.style.display=G.hero?'':'none';continue}const D=TW[k],un=G.unl.includes(k);
+ $('#bar').classList.toggle('cl',!!G.classic);
+ for(const b of $('#bar').children){const k=b.dataset.k;if(k==='hero'){b.style.display=G.hero?'':'none';continue}const D=TW[k],un=G.unl.includes(k);b.style.display=G.classic&&D.jt?'none':'';
   b.classList.toggle('lock',!un);b.classList.toggle('sel',ui.buildSel===k);b.classList.toggle('poor',un&&G.gold<D.cost);b.classList.toggle('new',ui.fresh.has(k));
   const txt=un?String(D.cost):lockTxt(k);const c=b.querySelector('.c');if(c.textContent!==txt)c.textContent=txt}
  heroKey='';heroBtn();
 }
-const lockTxt=k=>{const w=unlockAt(k);return w<99?'Wave '+w:'Ch '+(chapOf(k)+1)};
+const lockTxt=k=>{const w=unlockAt(k);return w<99?(!land&&innerWidth<360?'W ':'Wave ')+w:'Ch '+(chapOf(k)+1)};
 let heroKey='';
 function heroBtn(){const h=G&&G.hero;if(!h)return;const b=$('#bar .tb.hero');if(!b)return;const key=[h.lvl,Math.ceil(h.down),Math.round(h.hp/h.max*20),ui.hero].join('|');if(key===heroKey)return;heroKey=key;
  b.classList.toggle('sel',!!ui.hero);b.classList.toggle('down',h.down>0);b.querySelector('.c').textContent=h.down>0?Math.ceil(h.down)+'s':'Lv '+h.lvl;b.querySelector('.hp i').style.width=(h.down>0?0:Math.round(h.hp/h.max*100))+'%'}
@@ -1662,10 +1882,12 @@ function refreshUp(){
  let info;if(D.eco)info=`+${Math.round((20+15*lvl(t,'cash')+(t.leg?50:0))*DF().gold)} gold per wave`;else if(D.aura&&t.leg)info='+80% speed · +80% damage · see invisible';else if(D.aura){const pw=lvl(t,'power')+lvl(t,'boost'),sg=lvl(t,'sight');info=sg?`Nearby towers see invisible${sg>1?' · +'+(sg-1)*10+'% range':''} · +20% speed`:`Boost: ${Math.round((.2+.1*pw)*100)}% speed · ${Math.round((.12+.12*pw)*100)}% damage`}
  else if(D.nova)info=`${ic('dmg',1)}${nf(s.dmg)} ${ic('ffwd',1)}${s.rate.toFixed(1)}/s · slow ${Math.round(s.slow*100)}%`;
  else if(D.summon)info=`${t.leg?'Champion'+(lvl(t,'more')?' + '+lvl(t,'more')+' guardian'+(lvl(t,'more')>1?'s':''):''):(1+lvl(t,'more'))+' guardian'+(lvl(t,'more')?'s':'')} · strength ${1+lvl(t,'guard')}`;
+ else if(D.trap)info=`${ic('dmg',1)}${nf(s.dmg)} blast ${ic('range',1)}${s.range.toFixed(1)} · resets in ${(1/s.rate).toFixed(1)}s`;
+ else if(D.mag)info=`${ic('dmg',1)}${nf(s.dmg)} ${ic('ffwd',1)}${s.rate.toFixed(1)}/s ${ic('range',1)}${s.range.toFixed(1)} · -${2+1.5*lvl(t,'strip')} armor`;
  else info=`${ic('dmg',1)}${nf(s.dmg)}${s.n>1?' ×'+s.n:''} ${ic('ffwd',1)}${s.rate.toFixed(1)}/s ${ic('range',1)}${s.range.toFixed(1)}`;
  if(G.adapt[t.k]>0)info+=` <span class="rs">${ic('shield',1)}-${Math.round(G.adapt[t.k]*100)}%</span>`;
  const ui0=$('#uInfo');if(ui0.dataset.h!==info){ui0.dataset.h=info;ui0.innerHTML=info}
- const showT=!(D.eco||D.aura||D.summon),uT=$('#uT');uT.style.display=showT?'':'none';if(uT.dataset.m!==String(t.mode)){uT.dataset.m=t.mode;uT.innerHTML=ic('target')+TARG[t.mode]}
+ const showT=!(D.eco||D.aura||D.summon||D.trap||D.mag),uT=$('#uT');uT.style.display=showT?'':'none';if(uT.dataset.m!==String(t.mode)){uT.dataset.m=t.mode;uT.innerHTML=ic('target')+TARG[t.mode]}
  if(!$('#uSell').dataset.sure)$('#uSell').textContent='Sell +'+Math.floor(t.spent*.7);
  const ups=upsFor(t.k),g=$('#ug'),P=UPS[t.k].path,ch=pathOf(t);
  if(g.dataset.k!==t.k+'|'+t.id){g.dataset.k=t.k+'|'+t.id;g.innerHTML='';for(const u of ups){const b=document.createElement('button');b.className='ub'+(P.includes(u)?' path':'');if(P.includes(u)){b.style.gridRow='2';b.style.gridColumn=u===P[0]?'1 / span 2':'3 / span 2'}b.dataset.u=u;b.innerHTML=`${ic(UG(t.k,u).e)}<span class="n">${UG(t.k,u).n}</span><span class="pc"><span class="p"></span><span class="c"></span></span>`;b.onclick=()=>{const T=ui.sel;
@@ -1717,7 +1939,8 @@ cv.addEventListener('pointerdown',ev=>{
  const tw=G.towers.find(t=>t.c===c&&t.r===rr);
  if(tw){ui.sel=ui.sel===tw?null:tw;ui.buildSel=null;ui.preview=null;if(ui.sel)tip(`${ic('t-'+tw.k,1)} <b>${TW[tw.k].name}:</b> ${TW[tw.k].desc}`,5000);refreshPanel();return}
  if(ui.buildSel){
-  if(!canBuild(c,rr)){addText(c+.5,rr+.2,MP.path.has(c+','+rr)?'Not on the road!':'Can’t build here','#ff8fa3',.9);sfx('no');ui.preview=null;return}
+  const bk=ui.buildSel,onR=MP.path.has(c+','+rr);
+  if(!canBuild(c,rr,bk)){addText(c+.5,rr+.2,TW[bk].trap?(onR?'Too close!':'Put it on the road!'):onR?'Not on the road!':'Can’t build here','#ff8fa3',.9);sfx('no');ui.preview=null;return}
   if(ui.preview&&ui.preview.c===c&&ui.preview.r===rr){const k=ui.buildSel;if(G.gold<TW[k].cost){addText(c+.5,rr+.2,'Need '+TW[k].cost+' gold!','#ff8fa3',.9);sfx('no');return}build(k,c,rr);ui.preview=null;if(G.gold<TW[k].cost)ui.buildSel=null;refreshPanel();return}
   ui.preview={c,r:rr};refreshPanel();return;
  }
@@ -1744,6 +1967,25 @@ $('#tPlay').onclick=()=>{buildMapList();openOv('oMap')};
 $('#tCamp').onclick=()=>openCamp();
 $('#tCont').onclick=()=>{const w=contWhat();if(w==='camp'){resumeCamp();return}const s=ls.get('sg.save2',null);if(s){loadGame(s);ls.set('sg.last','free');closeOv();banner('Welcome back!',`Wave ${s.wave} on <b>${MAPS[s.map].name}</b>.`)}};
 $('#tScores').onclick=()=>{showScores();openOv('oScores')};
+// Jerry's version: hero boosts, stats and the Classic switch
+function syncTitle(){$('#tHero').innerHTML=ic('sshard')+'Hero '+(META.shards?META.shards:'')}
+function renderHero(){$('#hShards').innerHTML=ic('sshard')+META.shards;
+ $('#hList').innerHTML=Object.entries(BOOSTS).map(([k,B])=>{const L=boostLvl(k),mx=L>=BMAX,c=boostCost(k);return `<div class="bst">${ic(B.e)}<div><b>${B.n}</b><small>+${Math.round(L*BSTEP*100)}% ${B.d}</small><span class="p">${'<i class="on"></i>'.repeat(L)+'<i></i>'.repeat(BMAX-L)}</span></div><button data-k="${k}" aria-label="${mx?B.n+' is maxed':'Upgrade '+B.n+' for '+c+' star shards'}"${mx||META.shards<c?' disabled':''}>${mx?'MAX':ic('sshard',1)+c}</button></div>`}).join('');
+ $('#hList').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(buyBoost(b.dataset.k)){sfx('up');renderHero();syncTitle()}else sfx('no')})}
+$('#tHero').onclick=()=>{renderHero();openOv('oHero')};
+$('#tStats').onclick=()=>{renderStats();openOv('oStats')};
+const big=n=>n>=1e6?(n/1e6).toFixed(n>=1e7?0:1)+'M':n>=1e4?Math.round(n/1e3)+'k':Math.round(n).toLocaleString();
+function renderStats(){const M=META,tm=M.time>=3600?(M.time/3600).toFixed(1)+' h':Math.round(M.time/60)+' min',sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
+ const box=[[M.games,'games started'],[M.waves,'waves cleared'],[M.wins,'Free Play wins'],[M.chaps,'chapters won'],[sum(M.kills),'monsters beaten'],[M.heads,'headshots'],[M.combos,'magic combos'],[M.shields,'shields broken'],[M.leaks,'hearts lost'],[M.saved+' / '+M.stolen,'stolen gold won back'],[M.heroKills,'beaten by your hero'],[M.heroKO,'times hero knocked out'],[M.earned,'star shards earned'],[tm,'time in battle']];
+ const top=ORDER.concat('hero').map(k=>[k,M.dmg[k]||0]).filter(q=>q[1]>0).sort((a,b)=>b[1]-a[1]),mx=top.length?top[0][1]:1;
+ const row=(m,i)=>`<tr><td>${m.name}</td>${[0,1,2].map(d=>{const b=M.best[i+'-'+d];return `<td${b?'':' class="no"'}>${b?(b>=30?ic('crown',1):b):'-'}</td>`}).join('')}</tr>`;
+ $('#stBody').innerHTML=`<div class="stg">${box.map(([v,l])=>`<div><b>${typeof v==='number'?big(v):v}</b><small>${l}</small></div>`).join('')}</div>`
+  +`<h3>Monsters beaten</h3><div class="stk">${Object.keys(EN).map(k=>`<div>${k==='mini'?ic('split0',1):ic(k+'0',k==='boss'?1:0)}${k==='mini'?'mini ':''}${big(M.kills[k]||0)}</div>`).join('')}</div>`
+  +`<h3>Damage by tower</h3>${top.length?top.map(([k,v])=>`<div class="stb">${ic('t-'+k,1)}<span class="nm">${k==='hero'?HERO.name:TW[k].name}</span><span class="br"><i style="width:${Math.max(2,v/mx*100).toFixed(1)}%;background:${k==='hero'?'#ffd96a':TW[k].col}"></i></span><span class="v">${big(v)}</span></div>`).join(''):'<p>Nothing yet. Go play!</p>'}`
+  +`<h3>Best wave in Free Play</h3><table class="stm"><tr><th>Map</th><th>Easy</th><th>Normal</th><th>Hard</th></tr>${MAPS.map((m,i)=>m.camp?'':row(m,i)).join('')}</table>`}
+function syncClassic(){const on=!!prefs.classic,b=$('#clBtn');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.innerHTML=`<span class="sw"></span><span><b>Classic ${on?'on':'off'}</b><small>${on?"Jack's rules: no hero, boosts, or new towers and monsters. Fair for comparing scores.":'Turn on to play by Jack\'s original rules and compare scores.'}</small></span>`;
+ document.querySelectorAll('#mapList .mapb').forEach(q=>q.style.display=on&&q.dataset.jt?'none':'')}
+$('#clBtn').onclick=()=>{prefs.classic=!prefs.classic;savePrefs();syncClassic();sfx('pop')};
 $('#tHelp').onclick=()=>openOv('oHelp');$('#pHelp').onclick=()=>openOv('oHelp');
 $('#pRes').onclick=closeOv;
 $('#pRestart').onclick=()=>{if(G.camp!=null){if(G.rep)startReplay(G.camp);else startChapter();return}const m=G.map,d=G.diff;ls.set('sg.save2',null);newGame(m,d);closeOv()};
@@ -1752,31 +1994,32 @@ $('#rGo').onclick=()=>{G.lives=10;saveHearts();for(const e of G.enemies){e.d=Mat
 $('#eAgain').onclick=()=>{const m=G.map,d=G.diff;newGame(m,d);closeOv()};
 $('#eTitleB').onclick=toTitle;
 document.querySelectorAll('#diffSeg button').forEach(b=>b.onclick=()=>{prefs.diff=+b.dataset.d;savePrefs();document.querySelectorAll('#diffSeg button').forEach(x=>x.classList.toggle('on',x===b))});
-function toTitle(){setTimeout(titleArt,50);$('#tCont').style.display=contWhat()?'':'none';G=null;openOvFresh('oTitle')}
+function toTitle(){setTimeout(titleArt,50);metaSave();syncTitle();$('#tCont').style.display=contWhat()?'':'none';G=null;openOvFresh('oTitle')}
 function openOvFresh(id){ovStack=[];openOv(id)}
 function buildMapList(){
  document.querySelectorAll('#diffSeg button').forEach(x=>x.classList.toggle('on',+x.dataset.d===prefs.diff));
- const L=$('#mapList');if(L.children.length)return;
- MAPS.forEach((M,i)=>{if(M.camp)return;const b=document.createElement('button');b.className='mapb';b.innerHTML=`<canvas width="${COLS}" height="${ROWS}"></canvas><div><b>${M.name}</b><small>${ic('star',1).repeat(M.stars)}${ic('starOff',1).repeat(5-M.stars)}</small><em>${M.blurb}</em></div>`;
+ const L=$('#mapList');if(L.children.length){syncClassic();return}
+ MAPS.forEach((M,i)=>{if(M.camp)return;const b=document.createElement('button');b.className='mapb';if(M.jt)b.dataset.jt=1;b.innerHTML=`<canvas width="${COLS}" height="${ROWS}"></canvas><div><b>${M.name}</b><small>${ic('star',1).repeat(M.stars)}${ic('starOff',1).repeat(5-M.stars)}</small><em>${M.blurb}</em></div>`;
   const c=b.querySelector('canvas').getContext('2d'),mp=buildMap(i);c.fillStyle=M.g1;c.fillRect(0,0,COLS,ROWS);
   for(const key of mp.path){const [x,y]=key.split(',').map(Number);c.fillStyle=M.edge;c.fillRect(x,y,1,1)}
   for(const [key,kind] of mp.deco){const [x,y]=key.split(',').map(Number);c.fillStyle=kind?'#55507a':M.deco;c.fillRect(x,y,1,1)}
-  const [sx,sy]=M.pts[0],[ex,ey]=M.pts[M.pts.length-1];c.fillStyle='#9a4dff';c.fillRect(Math.max(0,Math.min(COLS-1,sx)),Math.max(0,Math.min(ROWS-1,sy)),1,1);c.fillStyle='#ffffff';c.fillRect(ex,ey,1,1);
+  const [ex,ey]=M.pts[M.pts.length-1];c.fillStyle='#9a4dff';for(const [sx,sy] of [M.pts[0]].concat(M.pts2?[M.pts2[0]]:[]))c.fillRect(Math.max(0,Math.min(COLS-1,sx)),Math.max(0,Math.min(ROWS-1,sy)),1,1);c.fillStyle='#ffffff';c.fillRect(ex,ey,1,1);
   b.onclick=()=>{ls.set('sg.save2',null);ls.set('sg.last','free');newGame(i,prefs.diff);closeOv();banner(M.name,`${DIFFS[prefs.diff].name}. Pick a tower below, tap the map to build it, then press <b>${ic('play',1)} Start</b>!`,{ms:6000})};L.appendChild(b)});
+ syncClassic();
 }
 function scores(){return ls.get('sg.scores',[])}
-function showScores(){const s=scores();$('#scT').innerHTML=s.length?s.map((o,i)=>`<tr><td>${i+1}. ${o.win?ic('crown',1)+' ':''}${o.camp?'Campaign':MAPS[o.map].name}<br><small>${o.camp?CAMPD[o.cd].n+' · '+(o.win?'all chapters':'chapter '+(o.wave+1)):DIFFS[o.diff].name+' · wave '+o.wave} · ${o.date}</small></td><td>${o.s.toLocaleString()}</td></tr>`).join(''):'<tr><td colspan=2 style="text-align:center;color:var(--dim)">No scores yet. Go play!</td></tr>'}
-function recordScore(win){const s=scores();const d=new Date();const o={s:G.score,map:G.map,diff:G.diff,wave:G.cleared,win,date:`${d.getMonth()+1}/${d.getDate()}/${String(d.getFullYear()).slice(2)}`};if(G.camp!=null)Object.assign(o,{camp:1,cd:G.cd,wave:G.camp});s.push(o);s.sort((a,b)=>b.s-a.s);const rank=s.indexOf(o);ls.set('sg.scores',s.slice(0,10));return rank}
+function showScores(){const s=scores();$('#scT').innerHTML=s.length?s.map((o,i)=>`<tr><td>${i+1}. ${o.win?ic('crown',1)+' ':''}${o.camp?'Campaign':MAPS[o.map].name}<br><small>${o.camp?CAMPD[o.cd].n+' · '+(o.win?'all chapters':'chapter '+(o.wave+1)):(o.cl?'Classic · ':'')+DIFFS[o.diff].name+' · wave '+o.wave} · ${o.date}</small></td><td>${o.s.toLocaleString()}</td></tr>`).join(''):'<tr><td colspan=2 style="text-align:center;color:var(--dim)">No scores yet. Go play!</td></tr>'}
+function recordScore(win){const s=scores();const d=new Date();const o={s:G.score,map:G.map,diff:G.diff,wave:G.cleared,win,date:`${d.getMonth()+1}/${d.getDate()}/${String(d.getFullYear()).slice(2)}`};if(G.camp!=null)Object.assign(o,{camp:1,cd:G.cd,wave:G.camp});if(G.classic)o.cl=1;s.push(o);s.sort((a,b)=>b.s-a.s);const rank=s.indexOf(o);ls.set('sg.scores',s.slice(0,10));return rank}
 const bestMsg=rank=>rank===0?ic('trophy',1)+' NEW HIGH SCORE!':rank<10?'#'+(rank+1)+' on your high score list!':'';
 function victory(){
- G.over=true;G.score+=Math.round((G.lives*150+3000)*SM());if(G.retry)G.score=Math.round(G.score*.8);
+ G.over=true;metaEnd(1);G.score+=Math.round((G.lives*150+3000)*SM());if(G.retry)G.score=Math.round(G.score*.8);
  const rank=recordScore(true);ls.set('sg.save2',null);sfx('win');
  for(let i=0;i<6;i++)setTimeout(()=>G&&sparkle(Math.random()*COLS,Math.random()*ROWS,['#F0E442','#56B4E9','#CC79A7','#2fd3a0'][i%4],30),i*250);
- setTimeout(()=>{$('#eTitle').innerHTML=ic('crown')+'You saved the Crystal Spire!';$('#eMsg').textContent=`${MAPS[G.map].name} · ${DIFFS[G.diff].name} · ${G.lives} lives left`;$('#eScore').innerHTML=ic('star')+G.score.toLocaleString();$('#eBest').innerHTML=bestMsg(rank);openOvFresh('oEnd')},1800);
+ setTimeout(()=>{$('#eTitle').innerHTML=ic('crown')+'You saved the Crystal Spire!';$('#eMsg').textContent=`${MAPS[G.map].name} · ${DIFFS[G.diff].name} · ${G.lives} lives left`;$('#eScore').innerHTML=ic('star')+G.score.toLocaleString();$('#eBest').innerHTML=bestMsg(rank);$('#eShard').innerHTML=shardLine();openOvFresh('oEnd')},1800);
 }
 function gameOver(){
- G.over=true;if(G.retry)G.score=Math.round(G.score*.8);const rank=recordScore(false);ls.set('sg.save2',null);sfx('lose');
- setTimeout(()=>{$('#eTitle').innerHTML=ic('broken')+'The Crystal fell...';$('#eMsg').textContent=`You made it to wave ${G.wave} on ${MAPS[G.map].name}. Try again!`;$('#eScore').innerHTML=ic('star')+G.score.toLocaleString();$('#eBest').innerHTML=bestMsg(rank);openOvFresh('oEnd')},900);
+ G.over=true;metaEnd(0);if(G.retry)G.score=Math.round(G.score*.8);const rank=recordScore(false);ls.set('sg.save2',null);sfx('lose');
+ setTimeout(()=>{$('#eTitle').innerHTML=ic('broken')+'The Crystal fell...';$('#eMsg').textContent=`You made it to wave ${G.wave} on ${MAPS[G.map].name}. Try again!`;$('#eScore').innerHTML=ic('star')+G.score.toLocaleString();$('#eBest').innerHTML=bestMsg(rank);$('#eShard').innerHTML=shardLine();openOvFresh('oEnd')},900);
 }
 // ---------------- campaign flow ----------------
 let CS=ls.get('sg.camp',null),campPick=1,campSure=0,chapGo=null,chapAlt=null;
@@ -1799,9 +2042,9 @@ function contWhat(){const camp=!!(CS&&!CS.done),free=!!ls.get('sg.save2',null);i
 // Each chapter is a region painted with the ground, road colours and decorations of its own level.
 const WM={W:160,H:128,T:8,sel:0,walk:null,run:0,bg:null,key:'',
  // the road spirals around the land to Titan's Throne in the middle
- N:[[20,103],[106,113],[140,73],[114,24],[32,30],[77,63]],
+ N:[[20,103],[106,113],[140,73],[114,24],[32,30],[27,74],[77,63]],
  // road control points; a number is that chapter's stop
- P:[[-8,118],0,[44,124],[78,125],1,[136,116],[152,94],2,[150,48],3,[82,11],[56,14],4,[13,50],[29,79],[56,87],5],
+ P:[[-8,118],0,[44,124],[78,125],1,[136,116],[152,94],2,[150,48],3,[82,11],[56,14],4,[12,50],5,[52,88],6],
  river:[[168,96],[147,89],[128,97],[110,90],[95,99]]};
 // a smooth curve through points, with n samples per span
 function wmSpline(P,n){const o=[];for(let s=0;s<P.length-1;s++){const p0=P[Math.max(0,s-1)],p1=P[s],p2=P[s+1],p3=P[Math.min(P.length-1,s+2)];
@@ -1826,7 +2069,7 @@ function wmSetup(){if(WM.pts)return;const {W,H,T,N}=WM,cols=W/T,rows=H/T;
   if(!ok)return;WM.free[k].push([x,y]);if(hash(q*7+3)<.2&&!WM.rv.some(p=>Math.hypot(p.x-x,p.y-y)<6))WM.deco.push({x,y,k,kind:hash(q*11+4)<.68?0:1})});
  WM.deco.sort((a,b)=>a.y-b.y);
  const pick=(k,n,s)=>WM.free[k].slice().sort((a,b)=>hash(a[0]*7+a[1]*13+s)-hash(b[0]*7+b[1]*13+s)).slice(0,n),far=(k,m)=>WM.free[k].filter(([x,y])=>x>m&&x<W-m&&y>m&&y<H-m).sort((a,b)=>dT(b[0],b[1])-dT(a[0],a[1]))[0]||N[k];
- WM.ff=pick(0,7,1);WM.emb=pick(5,9,2);WM.sw=far(4,12);WM.batC=far(3,18);
+ WM.ff=pick(0,7,1);WM.emb=pick(6,9,2);WM.sw=far(4,12);WM.batC=far(3,18);
  const R=rng(99);WM.cracks=pick(3,3,3).map(([x,y])=>{const l=[[x,y]];let a=R()*6.28;for(let i=0;i<4;i++){a+=(R()-.5)*1.6;const [px,py]=l[l.length-1];l.push([px+Math.cos(a)*3.2,py+Math.sin(a)*2.4])}return l});
  const bb=WM.free[1];WM.fogB=bb.length?[Math.min(...bb.map(p=>p[0])),Math.min(...bb.map(p=>p[1])),Math.max(...bb.map(p=>p[0])),Math.max(...bb.map(p=>p[1]))]:[90,90,150,130];
 }
@@ -1956,14 +2199,14 @@ function startReplay(k){ls.set('sg.last','camp');const rec=recOn();
  if(rec)Object.assign(G,{rec:1,pool0:CS.lost[k],recLost:0,h0:G.lives});chapIntro()}
 function resumeCamp(){const s=ls.get('sg.campSave',null);ls.set('sg.last','camp');
  if(s&&s.camp===CS.ch){loadGame(s);closeOv();banner('Welcome back!',`Chapter ${CS.ch+1}: <b>${CAMP[CS.ch].n}</b>, wave ${s.wave}.`)}else startChapter()}
-function chapCard(title,body,go,alt){$('#cTitle').innerHTML=title;$('#cBody').innerHTML=body;$('#cGo').innerHTML=go[0];chapGo=go[1];const a=$('#cAlt');a.style.display=alt?'':'none';if(alt){a.innerHTML=alt[0];chapAlt=alt[1]}openOvFresh('oChap')}
+function chapCard(title,body,go,alt){$('#cTitle').innerHTML=title;$('#cBody').innerHTML=body+(G&&G.over?shardLine():'');$('#cGo').innerHTML=go[0];chapGo=go[1];const a=$('#cAlt');a.style.display=alt?'':'none';if(alt){a.innerHTML=alt[0];chapAlt=alt[1]}openOvFresh('oChap')}
 $('#cGo').onclick=()=>chapGo&&chapGo();$('#cAlt').onclick=()=>chapAlt&&chapAlt();
 function chapIntro(){const C=CHP(),i=G.camp,nw=G.rep?[]:Object.keys(C.tw).filter(k=>!CAMP.slice(0,i).some(P=>P.tw[k]));
  const P=G.pool0||0,rt=G.rec?`${P?`Clear it without losing a heart to win back <b>${pl(P)}</b>. `:''}You play with your own ${pl(G.lives)}. <b>Any you lose are gone too</b>, and wait here to be won back. You can use every tower you have unlocked, and your hero keeps all the XP it earns.`:'A practice run with 20 hearts and every tower you have unlocked. Your campaign hearts are safe, and your hero keeps all the XP it earns.';
  chapCard(G.rep?(P?`${ic('heart')}Win back ${pl(P)}`:`${ic('restart')}Replay chapter ${i+1}`):`${ic('flag')}Chapter ${i+1}`,`<p class="cname">${C.n}</p><p>${G.rep?rt:C.goal}</p>${nw.length?`<div class="ctw">${nw.map(k=>`<span>${ic('t-'+k)}${TW[k].name}${C.tw[k]>1?`<small>wave ${C.tw[k]}</small>`:''}</span>`).join('')}</div>`:''}<div class="cstat"><span>${ic('heart',1)}${G.lives}</span><span>${ic('hero0',1)}Lv ${G.hero.lvl}</span><span>${ic('wave',1)}${C.waves} waves</span></div>`,
   [ic('play')+'Start!',()=>{closeOv();banner(C.n,`Build towers, then press <b>${ic('play',1)} Start</b>. To move your hero, tap ${ic('hero0',1)} and then the map.`,{ms:6000})}],G.rec?[ic('back')+'Back to map',()=>{toTitle();openCamp(null,i)}]:null)}
 function chapterWon(){
- G.over=true;const C=CHP(),i=G.camp,lost=(G.rep?20:CS.start)-G.lives,L0=heroLvl(G.xp0||0),x0=G.xp0||0;
+ G.over=true;metaEnd(1);const C=CHP(),i=G.camp,lost=(G.rep?20:CS.start)-G.lives,L0=heroLvl(G.xp0||0),x0=G.xp0||0;
  heroXP(lost?20:30);
  if(G.rep){CS.xp=G.hero.xp;let msg='',won=0;
   if(G.rec){if(!G.recLost&&G.pool0>0){won=G.pool0;CS.lost[i]-=won;heartsAdd(won)}else if(G.recLost)msg=`You lost ${pl(G.recLost)}. ${G.recLost>1?'They wait':'It waits'} here to be won back (${CS.lost[i]} in all). `;else msg='No hearts lost! ';
@@ -1981,7 +2224,7 @@ function chapterWon(){
  setTimeout(()=>{if(fin)chapCard(`${ic('crown')}You beat the campaign!`,`<p class="cname">The Crystal Spire is safe!</p><p>${CAMPD[CS.cd].n} campaign, ${G.lives} hearts left.</p>${stat}<p class="best">${bestMsg(rank)}</p>`,[ic('home')+'Title',toTitle],[ic('trophy')+'High Scores',()=>{toTitle();showScores();openOv('oScores')}]);
   else chapCard(`${ic('crown')}Chapter ${i+1} cleared!`,`<p class="cname">${C.n}</p><p>${lost>0?`You lost ${pl(lost)}.${recOn()?` Win ${lost>1?'them':'it'} back later from the map.`:''}`:'No hearts lost!'} Your hero got ${G.hero.xp-x0} XP.${lv}</p>${stat}`,[ic('flag')+'Onward!',()=>{toTitle();openCamp(i)}],[ic('home')+'Title',toTitle])},1800)}
 function chapterLost(){
- G.over=true;const i=G.camp;CS.xp=G.hero.xp;
+ G.over=true;metaEnd(0);const i=G.camp;CS.xp=G.hero.xp;
  if(G.rep){let msg='It was only a replay, so your campaign hearts are safe.';
   if(G.rec){// every heart brought is lost (counted as they leaked); keep 5 to carry on, taken from this chapter's stash first
    const give=Math.max(0,5-curHearts()),take=Math.min(give,CS.lost[i]);CS.lost[i]-=take;heartsAdd(give);
@@ -2035,12 +2278,12 @@ if(window.visualViewport){let zt=0;visualViewport.addEventListener('resize',()=>
 // boot
 MP=buildMap(0);
 G=null;resize();
-$('#tCont').style.display=contWhat()?'':'none';syncSnd();titleArt();
+$('#tCont').style.display=contWhat()?'':'none';syncSnd();syncTitle();titleArt();
 requestAnimationFrame(frame);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 // test hooks
 window.__dc=drawCrystal;
-window.SG={startReplay,xpTxt,get HPX(){return HPX},set HPX(v){HPX=v},WM,wmDraw,get G(){return G},get CS(){return CS},set CS(v){CS=v},CAMP,newCamp,startChapter,resumeCamp,openCamp,heroXP,unlockAt,loadGame,snapshot,get FX(){return FX},pop,hitStop,impStar,debris,get MP(){return MP},TW,EN,MAPS,newGame,build,upgrade,callWave,step,stats,sell,ui,refreshPanel};
+window.SG={META,spawn,addShards,boost,buyBoost,renderStats,renderHero,canBuild,buyLegend,isFly,ls,prefs,startReplay,xpTxt,get HPX(){return HPX},set HPX(v){HPX=v},WM,wmDraw,get G(){return G},get CS(){return CS},set CS(v){CS=v},CAMP,newCamp,startChapter,resumeCamp,openCamp,heroXP,unlockAt,loadGame,snapshot,get FX(){return FX},pop,hitStop,impStar,debris,get MP(){return MP},TW,EN,MAPS,newGame,build,upgrade,callWave,step,stats,sell,ui,refreshPanel};
 </script>
 </body>
 </html>
